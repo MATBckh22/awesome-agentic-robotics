@@ -683,6 +683,7 @@
     hubSel.append("text").attr("class", "category-marker-label").attr("y", 40).text((d) => d.iconLabel);
     hubSel.append("title").text((d) => d.label);
     new ResizeObserver(renderGlobe).observe(els.svg.parentElement);
+    document.fonts.ready.then(renderGlobe);
 
     updateHighlight();
     fitToViewport();

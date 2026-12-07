@@ -4,6 +4,14 @@
  * Warm-paper scientific instrumentation design system (following multi-sensor-drone/project2_q1 DESIGN.md)
  */
 
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("fonts/source-serif-4-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+}
+
 :root {
   --paper: #f8f7f3;
   --surface: #ffffff;
@@ -18,7 +26,7 @@
   --green: #507557;
   --red: #b63127;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
-  --sans: "Helvetica Neue", Arial, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --masthead-h: 64px;
   --card-w: 412px;
 }
@@ -34,7 +42,7 @@ body {
   padding: 0;
   background: var(--paper);
   color: var(--ink);
-  font: 14px/1.55 var(--sans);
+  font: 14px/1.55 var(--serif);
   -webkit-font-smoothing: antialiased;
   overflow: hidden;
 }
@@ -545,7 +553,7 @@ a {
 }
 
 .node-label {
-  font: 500 12px var(--sans);
+  font: 500 12px var(--serif);
   fill: var(--ink);
   pointer-events: none;
   user-select: none;
@@ -600,7 +608,7 @@ a {
 }
 
 .hud-keys {
-  font: 11px var(--sans);
+  font: 11px var(--serif);
   color: var(--muted);
 }
 
@@ -887,7 +895,7 @@ a {
 }
 
 .category-chip {
-  font-family: var(--sans);
+  font-family: var(--serif);
   font-weight: 600;
   font-size: 11.5px;
 }
