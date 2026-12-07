@@ -1,0 +1,50 @@
+name: Suggest a Paper, Harness, or Talk
+description: Propose a new paper, open-source robot harness, benchmark, or workshop talk for Awesome Agentic Robotics.
+title: "[Resource] "
+labels: ["enhancement", "resource"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Target Category
+      options:
+        - Tutorials, Taxonomies, and Overviews
+        - Robot-Use Agents and Embodied Harnesses
+        - Code as Policies and Programmatic Control
+        - Self-Verification, Skill Evolution, and Data Curation
+        - Vision-Language-Action and Visuomotor Policy Foundations
+        - World Models and World Action Models
+        - Early Embodied LLM Planning and Reasoning
+        - AI4SE Roots: Coding Agents, Interfaces, and Benchmarks
+        - YouTube Videos, CoRL Workshops, and Talks
+        - Other / New Category
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title / Short Name
+      placeholder: "e.g., Fast-RUA: Post-Training a Real-Time Robot-Use Agent"
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Primary Link (arXiv / GitHub / YouTube / Workshop)
+      placeholder: "https://arxiv.org/abs/..."
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Publication Date (Month Year)
+      placeholder: "e.g., Dec 2026"
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: One-Line Takeaway
+      description: Concise, factual summary of why this resource belongs in the list.
+    validations:
+      required: true
