@@ -47,6 +47,11 @@ body {
   overflow: hidden;
 }
 
+body {
+  display: flex;
+  flex-direction: column;
+}
+
 button,
 input,
 select {
@@ -93,6 +98,7 @@ a {
   border-bottom: 1px solid var(--line);
   position: relative;
   z-index: 60;
+  flex-shrink: 0;
 }
 
 .brand {
@@ -104,20 +110,18 @@ a {
 }
 
 .brand-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 6px;
+  width: 24px;
+  height: 24px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  /* Gradient reserved exclusively for the brand icon per DESIGN.md */
-  background: linear-gradient(135deg, #ffb66c 0%, #ed663d 42%, #bf3c61 76%, #6c5aab 100%);
+  color: var(--ink);
   flex-shrink: 0;
 }
 
 .brand-icon svg {
-  width: 18px;
-  height: 18px;
+  width: 24px;
+  height: 24px;
 }
 
 .brand-title {
@@ -325,8 +329,13 @@ a {
   background: var(--hover-bg);
 }
 
-.picker-option[aria-selected="true"] {
+.picker-option[aria-pressed="true"] {
   background: var(--orange-tint);
+}
+
+.picker-option:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
 
 .picker-option-label {
@@ -351,7 +360,7 @@ a {
   text-align: right;
 }
 
-.picker-option[aria-selected="true"] .picker-option-check {
+.picker-option[aria-pressed="true"] .picker-option-check {
   opacity: 1;
 }
 
@@ -444,7 +453,8 @@ a {
 .stage {
   position: relative;
   width: 100%;
-  height: calc(100vh - var(--masthead-h));
+  flex: 1;
+  min-height: 0;
   display: flex;
   overflow: hidden;
   background: var(--paper);
@@ -1057,9 +1067,6 @@ a {
     flex: 1;
     min-width: 160px;
   }
-  .stage {
-    height: calc(100vh - 104px);
-  }
   .stage.card-open .hud-bottom-right {
     right: 16px;
   }
@@ -1077,7 +1084,46 @@ a {
 
 .category-icon { cursor: pointer; }
 .category-icon circle { stroke: var(--paper); stroke-width: 2.5px; }
-.category-icon:hover circle, .category-icon:focus-visible circle { stroke: var(--ink); }
+.category-icon:hover circle, .category-icon:focus-visible circle, .category-icon.is-expanded circle { stroke: var(--ink); }
+.category-icon.no-match { opacity: 0.45; }
 .category-icon text { text-anchor: middle; pointer-events: none; font-weight: 700; }
 .category-number { fill: white; font-size: 15px; }
 .category-name { fill: var(--ink); stroke: var(--paper); stroke-width: 4px; paint-order: stroke; font-size: 12px; }
+
+.repository-spokes,
+.membership-spokes {
+  pointer-events: none;
+}
+
+.repository-spokes line {
+  stroke: var(--muted);
+  stroke-opacity: 0.55;
+  stroke-width: 1.25px;
+}
+
+.membership-spokes line {
+  stroke-opacity: 0.22;
+  stroke-width: 1px;
+}
+
+.repository-node {
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.repository-node rect {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1.25px;
+}
+
+.repository-node:hover rect,
+.repository-node:focus-visible rect {
+  fill: var(--hover-bg);
+  stroke-width: 2px;
+}
+
+.repository-node text {
+  fill: currentColor;
+  font: 650 12px var(--serif);
+}

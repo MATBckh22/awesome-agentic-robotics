@@ -5,13 +5,14 @@
   "use strict";
 
   const DATA_URL = "data/graph.json";
+  const REPO_URL = "https://github.com/MATBckh22/awesome-agentic-robotics";
 
   const state = {
     raw: null,
     categoriesById: new Map(),
     nodes: [],
     links: [],
-    activeCategory: "all",
+    expandedCategories: new Set(),
     searchQuery: "",
     activeEdgeKinds: new Set(["see-also", "shared-author", "shared-label", "shared-class"]),
     selectedId: null,
@@ -33,7 +34,6 @@
     catPicker: document.getElementById("category-picker"),
     catTrigger: document.getElementById("category-trigger"),
     catMenu: document.getElementById("category-menu"),
-    catSwatch: document.getElementById("category-swatch"),
     catLabel: document.getElementById("category-label"),
     edgePicker: document.getElementById("edge-picker"),
     edgeTrigger: document.getElementById("edge-trigger"),
@@ -50,6 +50,8 @@
 
   let linkSel = null;
   let nodeSel = null;
+  let memberships = null;
+  let labelBounds = [];
 
   function cleanMath(str) {
     return String(str ?? "")
@@ -93,10 +95,7 @@
     return state.links.filter((l) => state.activeEdgeKinds.has(l.kind));
   }
 
-  function matchesFilters(node) {
-    if (state.activeCategory !== "all" && node.category !== state.activeCategory) {
-      return false;
-    }
+  function matchesSearch(node) {
     const q = state.searchQuery.trim().toLowerCase();
     if (!q) return true;
     const haystack = [
@@ -153,21 +152,12 @@
       counts.set(n.category, (counts.get(n.category) || 0) + 1);
     }
 
-    const activeCatObj = state.categoriesById.get(state.activeCategory);
-    if (state.activeCategory === "all" || !activeCatObj) {
-      els.catSwatch.style.background = "#282924";
-      els.catLabel.textContent = `All categories (${state.nodes.length})`;
-    } else {
-      els.catSwatch.style.background = activeCatObj.color || "#245bb9";
-      els.catLabel.textContent = activeCatObj.label;
-    }
+    const expanded = state.expandedCategories;
+    els.catLabel.textContent = expanded.size ? `Categories (${expanded.size} open)` : "Categories";
 
     const opts = [
-      `<button class="picker-option" role="option" type="button" data-cat="all" aria-selected="${state.activeCategory === "all"}">
-        <span class="swatch" style="background:#282924"></span>
-        <span class="picker-option-label">All categories</span>
-        <span class="picker-option-count">${state.nodes.length}</span>
-        <span class="picker-option-check" aria-hidden="true">✓</span>
+      `<button class="picker-option" type="button" data-cat="all" ${expanded.size ? "" : "disabled"}>
+        <span class="picker-option-label">Collapse all</span>
       </button>`,
     ];
 
@@ -176,7 +166,7 @@
       const count = counts.get(c.id) || 0;
       if (!count) continue;
       opts.push(
-        `<button class="picker-option" role="option" type="button" data-cat="${escapeHtml(c.id)}" aria-selected="${state.activeCategory === c.id}">
+        `<button class="picker-option" type="button" data-cat="${escapeHtml(c.id)}" aria-pressed="${expanded.has(c.id)}">
           <span class="swatch" style="background:${escapeHtml(c.color || "#245bb9")}"></span>
           <span class="picker-option-label">${escapeHtml(c.label)}</span>
           <span class="picker-option-count">${count}</span>
@@ -187,8 +177,16 @@
 
     els.catMenu.innerHTML = opts.join("");
     els.catMenu.querySelectorAll(".picker-option").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        setCategory(btn.dataset.cat);
+      btn.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const category = btn.dataset.cat;
+        if (category === "all") {
+          collapseCategories();
+          els.catTrigger.focus();
+        } else {
+          toggleCategory(category);
+          els.catMenu.querySelector(`[data-cat="${CSS.escape(category)}"]`)?.focus();
+        }
       });
     });
   }
@@ -376,35 +374,36 @@
 
   /* ── Viewport Zoom & Focus ──────────────────────────────────────────────── */
 
-  function setCategory(category) {
-    state.activeCategory = category;
+  function refreshCategories() {
     state.hoveredId = null;
-    closeCard();
+    const selected = state.nodes.find((node) => node.id === state.selectedId);
+    if (selected && !state.expandedCategories.has(selected.category)) closeCard();
     renderCategoryPicker();
-    closeAllPickers();
-    const focus = category !== "all";
-    const simulation = state.simulation;
-    if (simulation) {
-      simulation.stop();
-      simulation.force("collide").radius((d) =>
-        d._radius + (focus && d.category === category ? 30 : 11)
-      );
-      simulation.alpha(0.7);
-      for (let i = 0; i < 110; i += 1) simulation.tick();
-      state.draw();
-    }
+    updateHighlight();
     fitToViewport();
+  }
+
+  function toggleCategory(category) {
+    const expanded = state.expandedCategories;
+    if (!expanded.delete(category)) expanded.add(category);
+    refreshCategories();
+  }
+
+  function collapseCategories() {
+    state.expandedCategories.clear();
+    closeAllPickers();
+    refreshCategories();
   }
 
   function fitToViewport(duration = 450) {
     if (!state.svg || !state.zoomBehavior || !state.nodes.length) return;
     const rect = els.svg.getBoundingClientRect();
     const width = rect.width || window.innerWidth;
-    const height = rect.height || window.innerHeight - 64;
+    const height = (rect.height || window.innerHeight - 64) - 38;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    const points = state.activeCategory === "all"
-      ? state.hubs.data().map((category) => state.clusterCenter.get(category.id))
-      : state.nodes.filter((node) => node.category === state.activeCategory);
+    const points = [...state.clusterCenter.values(), ...labelBounds, ...state.nodes.filter(
+      (node) => state.expandedCategories.has(node.category) && matchesSearch(node)
+    )];
     for (const n of points) {
       if (n.x == null || n.y == null) continue;
       if (n.x < minX) minX = n.x;
@@ -413,11 +412,11 @@
       if (n.y > maxY) maxY = n.y;
     }
     if (!isFinite(minX)) return;
-    const padX = 85;
-    const padY = 65;
+    const padX = 48;
+    const padY = 46;
     const bw = Math.max(120, maxX - minX + padX * 2);
     const bh = Math.max(120, maxY - minY + padY * 2);
-    const scale = Math.min(state.activeCategory === "all" ? 1.02 : 1.22, width / bw, height / bh);
+    const scale = Math.min(1.08, width / bw, height / bh);
     const cx = (minX + maxX) / 2;
     const cy = (minY + maxY) / 2;
     const tx = width / 2 - cx * scale;
@@ -446,10 +445,13 @@
   function selectNode(nodeId, { focus = false } = {}) {
     const node = state.nodes.find((n) => n.id === nodeId);
     if (!node) return;
-    if (state.activeCategory !== "all" && node.category !== state.activeCategory) {
+    if (!matchesSearch(node)) {
       state.searchQuery = "";
       els.searchInput.value = "";
-      setCategory(node.category);
+    }
+    if (!state.expandedCategories.has(node.category)) {
+      state.expandedCategories.add(node.category);
+      refreshCategories();
     }
     state.selectedId = node.id;
     openCard(node);
@@ -459,16 +461,57 @@
 
   /* ── Highlight & Smart Label Decluttering ───────────────────────────────── */
 
-  function updateHighlight() {
+  function placeLabels(visibleNodes) {
+    const margin = 3;
+    const labelHeight = 14;
+    const obstacles = visibleNodes.data().map((node) => ({
+      left: node.x - node._radius, top: node.y - node._radius,
+      right: node.x + node._radius, bottom: node.y + node._radius,
+    }));
+    for (const hub of state.clusterCenter.values()) {
+      obstacles.push({ left: hub.x - 35, top: hub.y - 22, right: hub.x + 35, bottom: hub.y + 42 });
+    }
+    const center = state.repositoryCenter;
+    obstacles.push({ left: center.x - 80, top: center.y - 20, right: center.x + 80, bottom: center.y + 20 });
+    labelBounds = [];
+    visibleNodes.each(function (node) {
+      const label = this.querySelector(".node-label");
+      const width = label.getComputedTextLength();
+      const offset = node._radius + 5;
+      const candidates = [
+        [offset, -7], [-offset - width, -7],
+        [-width / 2, offset], [-width / 2, -offset - labelHeight],
+      ];
+      const position = candidates.find(([x, y]) => {
+        const left = node.x + x, top = node.y + y;
+        return !obstacles.some((box) =>
+          left < box.right + margin && left + width > box.left - margin
+          && top < box.bottom + margin && top + labelHeight > box.top - margin
+        );
+      });
+      this.classList.toggle("label-visible", Boolean(position));
+      const [x, y] = position || candidates[0];
+      label.setAttribute("x", x);
+      label.setAttribute("y", y + 11);
+      if (position) {
+        const left = node.x + x, top = node.y + y;
+        obstacles.push({ left, top, right: left + width, bottom: top + labelHeight });
+        labelBounds.push({ x: left, y: top }, { x: left + width, y: top + labelHeight });
+      }
+    });
+  }
+
+  function updateHighlight({ reflowLabels = true } = {}) {
     if (!nodeSel || !linkSel) return;
-    const overview = state.activeCategory === "all";
-    const matches = state.nodes.filter(matchesFilters);
+    const expanded = state.expandedCategories;
+    const matches = state.nodes.filter(matchesSearch);
     const matchingCategories = new Set(matches.map((node) => node.category));
-    const visibleIds = new Set(overview ? [] : matches.map((node) => node.id));
-    const showCategory = (category) => overview && matchingCategories.has(category.id);
+    const visibleIds = new Set(matches.filter((node) => expanded.has(node.category)).map((node) => node.id));
     state.hubs
-      .attr("display", (category) => showCategory(category) ? null : "none")
-      .attr("tabindex", (category) => showCategory(category) ? 0 : null);
+      .classed("is-expanded", (category) => expanded.has(category.id))
+      .classed("no-match", (category) => !matchingCategories.has(category.id))
+      .attr("aria-expanded", (category) => String(expanded.has(category.id)));
+    memberships.attr("display", (node) => visibleIds.has(node.id) ? null : "none");
 
     const focusId = state.hoveredId || state.selectedId;
     const neighborSet = focusId ? new Set([focusId, ...getNeighbors(focusId).keys()]) : null;
@@ -478,8 +521,8 @@
       .attr("tabindex", (d) => visibleIds.has(d.id) ? 0 : null)
       .classed("selected", (d) => d.id === state.selectedId)
       .classed("neighbor", (d) => Boolean(neighborSet && neighborSet.has(d.id)))
-      .classed("dimmed", (d) => Boolean(neighborSet && !neighborSet.has(d.id)))
-      .classed("label-visible", (d) => visibleIds.has(d.id));
+      .classed("dimmed", (d) => Boolean(neighborSet && !neighborSet.has(d.id)));
+    if (reflowLabels) placeLabels(nodeSel.filter((d) => visibleIds.has(d.id)));
 
     let visibleLinkCount = 0;
     linkSel
@@ -495,10 +538,11 @@
     linkSel.classed("highlighted", touchesFocus)
       .classed("dimmed", (link) => Boolean(focusId && !touchesFocus(link)));
 
-    els.status.textContent = overview
-      ? `${matchingCategories.size} ${matchingCategories.size === 1 ? "category" : "categories"}`
+    const categoryCountLabel = state.searchQuery.trim() ? "matching " : "";
+    els.status.textContent = !expanded.size
+      ? `${matchingCategories.size} ${categoryCountLabel}${matchingCategories.size === 1 ? "category" : "categories"}`
       : `${visibleIds.size} ${visibleIds.size === 1 ? "item" : "items"} · ${visibleLinkCount} ${visibleLinkCount === 1 ? "edge" : "edges"}`;
-    els.hint.textContent = overview ? "Choose a category to expand it" : "Choose an item to open its details";
+    els.hint.textContent = expanded.size ? "Click a category to expand or collapse it" : "Click a category to expand it";
   }
 
   /* ── Force Graph Initialization ─────────────────────────────────────────── */
@@ -532,17 +576,22 @@
     const rect = els.svg.getBoundingClientRect();
     const width = rect.width || window.innerWidth;
     const height = rect.height || window.innerHeight - 64;
+    const center = { x: width / 2, y: height / 2 };
+    state.repositoryCenter = center;
 
-    const cats = [...(data.categories || [])].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    const cats = (data.categories || []).filter((category) => byCat.has(category.id))
+      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     const clusterCenter = new Map();
+    const childCenters = new Map();
     const ringX = Math.min(width * 0.32, height * 0.42);
     const ringY = Math.min(height * 0.3, width * 0.48);
     cats.forEach((c, idx) => {
       const angle = (idx / Math.max(1, cats.length)) * Math.PI * 2 - Math.PI / 2;
-      clusterCenter.set(c.id, {
-        x: width / 2 + Math.cos(angle) * ringX,
-        y: height / 2 + Math.sin(angle) * ringY,
-      });
+      const direction = { x: Math.cos(angle), y: Math.sin(angle) };
+      const hub = { x: center.x + direction.x * ringX, y: center.y + direction.y * ringY };
+      clusterCenter.set(c.id, hub);
+      const spread = 43 + 22 * Math.sqrt(byCat.get(c.id).length);
+      childCenters.set(c.id, { x: hub.x + direction.x * spread, y: hub.y + direction.y * spread });
     });
     state.clusterCenter = clusterCenter;
 
@@ -568,8 +617,18 @@
       if (event.target === els.svg) closeCard();
     });
 
+    rootG.append("g").attr("class", "repository-spokes").attr("aria-hidden", "true")
+      .selectAll("line").data(cats).join("line")
+      .attr("x1", center.x).attr("y1", center.y)
+      .attr("x2", (category) => clusterCenter.get(category.id).x)
+      .attr("y2", (category) => clusterCenter.get(category.id).y);
+    const membershipLayer = rootG.append("g").attr("class", "membership-spokes").attr("aria-hidden", "true");
     const linkG = rootG.append("g").attr("class", "links-layer");
     const nodeG = rootG.append("g").attr("class", "nodes-layer");
+    memberships = membershipLayer.selectAll("line").data(state.nodes).join("line")
+      .attr("x1", (node) => (clusterCenter.get(node.category) || center).x)
+      .attr("y1", (node) => (clusterCenter.get(node.category) || center).y)
+      .attr("stroke", nodeColor);
 
     linkSel = linkG
       .selectAll("line")
@@ -587,21 +646,21 @@
       .attr("aria-label", (d) => d.title)
       .on("mouseenter", (_, d) => {
         state.hoveredId = d.id;
-        updateHighlight();
+        updateHighlight({ reflowLabels: false });
       })
       .on("mouseleave", () => {
         state.hoveredId = null;
-        updateHighlight();
+        updateHighlight({ reflowLabels: false });
       })
       .on("click", (event, d) => {
         event.stopPropagation();
         closeAllPickers();
-        selectNode(d.id, { focus: true });
+        selectNode(d.id);
       })
       .on("keydown", (event, d) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          selectNode(d.id, { focus: true });
+          selectNode(d.id);
         }
       });
 
@@ -620,8 +679,6 @@
     nodeSel
       .append("text")
       .attr("class", "node-label")
-      .attr("dx", (d) => d._radius + 6)
-      .attr("dy", "0.35em")
       .text((d) => shortLabel(d));
     nodeSel.append("title").text((d) => cleanMath(d.title));
 
@@ -630,20 +687,19 @@
       verify: "Verification", bench: "Benchmarks", foundations: "Foundations",
     };
     const hubs = rootG.append("g").attr("class", "category-icons").selectAll("g")
-      .data(cats.filter((c) => byCat.has(c.id))).join("g")
+      .data(cats).join("g")
       .attr("class", "category-icon").attr("role", "button").attr("tabindex", 0)
-      .attr("aria-label", (d) => `Expand ${d.label}`)
+      .attr("aria-label", (d) => d.label)
       .attr("transform", (d) => {
         const point = clusterCenter.get(d.id);
         return `translate(${point.x},${point.y})`;
       })
-      .on("click", (event, d) => { event.stopPropagation(); setCategory(d.id); })
+      .on("click", (event, d) => { event.stopPropagation(); closeAllPickers(); toggleCategory(d.id); })
       .on("keydown", (event, d) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          setCategory(d.id);
-          const firstItem = nodeSel.filter((node) => matchesFilters(node)).node();
-          (firstItem || els.catTrigger).focus();
+          closeAllPickers();
+          toggleCategory(d.id);
         }
       });
     hubs.append("circle").attr("r", 21).attr("fill", (d) => d.color);
@@ -654,33 +710,47 @@
     hubs.append("title").text((d) => d.label);
     state.hubs = hubs;
 
+    const repo = rootG.append("a").attr("class", "repository-node")
+      .attr("href", REPO_URL).attr("target", "_blank").attr("rel", "noopener noreferrer")
+      .attr("aria-label", "Agentic Robotics on GitHub (opens in a new tab)")
+      .attr("transform", `translate(${center.x},${center.y})`);
+    repo.append("rect").attr("x", -80).attr("y", -20).attr("width", 160).attr("height", 40).attr("rx", 20);
+    repo.append("use").attr("href", "#robot-mark").attr("x", -69).attr("y", -10)
+      .attr("width", 20).attr("height", 20).attr("aria-hidden", "true");
+    repo.append("text").attr("x", -42).attr("dy", "0.35em").text("Agentic Robotics ↗");
+    nodeG.raise();
+
     const draw = () => {
       linkSel.attr("x1", (d) => d.source.x).attr("y1", (d) => d.source.y)
         .attr("x2", (d) => d.target.x).attr("y2", (d) => d.target.y);
+      memberships.attr("x2", (d) => d.x).attr("y2", (d) => d.y);
       nodeSel.attr("transform", (d) => `translate(${d.x},${d.y})`);
     };
-    state.draw = draw;
-    const simulation = d3
-      .forceSimulation(state.nodes)
+    const anchors = [
+      { fx: center.x, fy: center.y, _radius: 82 },
+      ...[...clusterCenter.values()].map((hub) => ({ fx: hub.x, fy: hub.y, _radius: 27 })),
+    ];
+    const simulation = d3.forceSimulation([...state.nodes, ...anchors])
       .force(
         "link",
         d3
           .forceLink(state.links)
           .id((d) => d.id)
           .distance((l) => (l.kind === "see-also" ? 88 : l.kind === "shared-author" ? 115 : 150))
-          .strength((l) => (l.kind === "see-also" ? 0.32 : l.kind === "shared-author" ? 0.14 : 0.05))
+          .strength((l) => l.source.category === l.target.category ? 0.14 : 0.025)
       )
-      .force("charge", d3.forceManyBody().strength(-165))
-      .force("collide", d3.forceCollide().radius((d) => d._radius + 11))
+      .force("charge", d3.forceManyBody().strength(-100))
+      .force("collide", d3.forceCollide().radius((d) => d._radius + (d.id ? 23 : 0)))
       .force(
         "x",
-        d3.forceX((d) => (clusterCenter.get(d.category) || { x: width / 2 }).x).strength(0.13)
+        d3.forceX((d) => (childCenters.get(d.category) || center).x).strength(0.24)
       )
       .force(
         "y",
-        d3.forceY((d) => (clusterCenter.get(d.category) || { y: height / 2 }).y).strength(0.13)
+        d3.forceY((d) => (childCenters.get(d.category) || center).y).strength(0.24)
       )
-      .on("tick", draw);
+      .on("tick", draw)
+      .on("end", updateHighlight);
 
     state.simulation = simulation;
 
@@ -703,13 +773,13 @@
         })
     );
 
-    // Pre-settle synchronously so first paint is crisp and centered
-    for (let i = 0; i < 180; i += 1) simulation.tick();
+    // Keep the cluster layout stable as categories open and close.
+    simulation.stop().tick(280);
     draw();
-    simulation.alpha(0.05).restart();
 
     updateHighlight();
     fitToViewport(0);
+    document.fonts.ready.then(() => updateHighlight());
     window.__graph = { selectNode, closeCard, fitToViewport, state };
   }
 
@@ -762,7 +832,6 @@
     els.zoomFit.addEventListener("click", () => fitToViewport(350));
 
     els.resetBtn.addEventListener("click", () => {
-      state.activeCategory = "all";
       state.searchQuery = "";
       els.searchInput.value = "";
       state.activeEdgeKinds = new Set(["see-also", "shared-author", "shared-label", "shared-class"]);
@@ -770,9 +839,8 @@
         cb.checked = true;
       });
       els.edgeCountBadge.textContent = "4/4";
-      closeAllPickers();
       closeCard();
-      setCategory("all");
+      collapseCategories();
     });
 
     window.addEventListener("keydown", (event) => {

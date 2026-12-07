@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awesome Agentic Robotics — Literature Graph</title>
   <meta name="description" content="Interactive literature graph of Agentic Robotics papers, robot-use harnesses, benchmarks, and CoRL workshops." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23dc4825%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273%27 fill=%27%23f8f7f3%27/%3E%3Ccircle cx=%2721%27 cy=%2711%27 r=%272.5%27 fill=%27%23f8f7f3%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%272.5%27 fill=%27%23f8f7f3%27/%3E%3Cpath d=%27M13.5 14.8L18.8 12.1M13.5 17.2L18.8 19.9%27 stroke=%27%23f8f7f3%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236856a9' stroke-width='1.6' stroke-linecap='round'%3E%3Crect x='4' y='7' width='16' height='13' rx='3'/%3E%3Cpath d='M12 3v4M2 12v3m20-3v3M9 16h6'/%3E%3Ccircle cx='8.5' cy='11.5' r='0.8' fill='%236856a9' stroke='none'/%3E%3Ccircle cx='15.5' cy='11.5' r='0.8' fill='%236856a9' stroke='none'/%3E%3C/svg%3E" />
   <link rel="preload" href="assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="assets/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
@@ -15,11 +15,14 @@
   <header class="masthead">
     <a class="brand" href="./" aria-label="Awesome Agentic Robotics — Literature Graph">
       <span class="brand-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none">
-          <circle cx="7.5" cy="12" r="2.3" fill="#f8f7f3"/>
-          <circle cx="16.5" cy="7.5" r="2" fill="#f8f7f3"/>
-          <circle cx="16.5" cy="16.5" r="2" fill="#f8f7f3"/>
-          <path d="M9.6 11L14.6 8.5M9.6 13L14.6 15.5" stroke="#f8f7f3" stroke-width="1.5" stroke-linecap="round"/>
+        <svg viewBox="0 0 24 24">
+          <symbol id="robot-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <rect x="4" y="7" width="16" height="13" rx="3" />
+            <path d="M12 3v4M2 12v3m20-3v3M9 16h6" />
+            <circle cx="8.5" cy="11.5" r="0.8" fill="currentColor" stroke="none" />
+            <circle cx="15.5" cy="11.5" r="0.8" fill="currentColor" stroke="none" />
+          </symbol>
+          <use href="#robot-mark" />
         </svg>
       </span>
       <span class="brand-title">Awesome Agentic Robotics</span>
@@ -38,14 +41,14 @@
       </div>
 
       <div class="picker" id="category-picker">
-        <button id="category-trigger" class="picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+        <button id="category-trigger" class="picker-trigger" type="button" aria-controls="category-menu" aria-expanded="false">
           <span class="picker-trigger-label">
             <span id="category-swatch" class="swatch" style="background:#282924"></span>
-            <span id="category-label">All categories</span>
+            <span id="category-label">Categories</span>
           </span>
           <span class="picker-chevron" aria-hidden="true">▾</span>
         </button>
-        <div id="category-menu" class="picker-menu" role="listbox" aria-label="Filter by category" hidden></div>
+        <div id="category-menu" class="picker-menu" role="group" aria-label="Expand or collapse categories" hidden></div>
       </div>
 
       <div class="picker" id="edge-picker">
@@ -92,7 +95,7 @@
       <div class="hud-bottom-left">
         <span id="graph-status" class="mono-readout" aria-live="polite">Loading graph…</span>
         <span class="hud-sep" aria-hidden="true">·</span>
-        <span id="graph-hint" class="hud-keys">Choose a category to expand it</span>
+        <span id="graph-hint" class="hud-keys">Click a category to expand it</span>
       </div>
 
       <div class="hud-bottom-right" role="group" aria-label="Zoom controls">
