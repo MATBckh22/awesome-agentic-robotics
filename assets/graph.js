@@ -11,7 +11,7 @@
     links: [],
     activeCategory: "all",
     searchQuery: "",
-    activeEdgeKinds: new Set(["see-also", "shared-author"]),
+    activeEdgeKinds: new Set(["see-also", "shared-author", "shared-label"]),
     selectedId: null,
     hoveredId: null,
     simulation: null,
@@ -207,7 +207,7 @@
       .filter((x) => x.node)
       .slice(0, 8);
 
-    const abstractText = node.abstract || "No abstract available yet.";
+    const abstractText = (node.abstract || "No abstract available yet.").replace(/^[\s—–-]+/, "");
     const needsExpand = abstractText.length > 340;
 
     els.cardBody.innerHTML = `
@@ -439,7 +439,7 @@
       .selectAll("g")
       .data(state.nodes, (d) => d.id)
       .join("g")
-      .attr("class", "node-group")
+      .attr("class", (d) => `node-group${isVideoNode(d) ? " is-video" : ""}`)
       .attr("tabindex", 0)
       .attr("role", "button")
       .attr("aria-label", (d) => d.title)
@@ -482,8 +482,8 @@
         d3
           .forceLink(state.links)
           .id((d) => d.id)
-          .distance((l) => (l.kind === "see-also" ? 85 : l.kind === "shared-author" ? 115 : 175))
-          .strength((l) => (l.kind === "see-also" ? 0.35 : l.kind === "shared-author" ? 0.14 : 0.02))
+          .distance((l) => (l.kind === "see-also" ? 85 : l.kind === "shared-author" ? 115 : 145))
+          .strength((l) => (l.kind === "see-also" ? 0.35 : l.kind === "shared-author" ? 0.16 : 0.06))
       )
       .force("charge", d3.forceManyBody().strength(-195))
       .force("collide", d3.forceCollide().radius((d) => d._radius + 14))

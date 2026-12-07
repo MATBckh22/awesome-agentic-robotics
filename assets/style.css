@@ -299,10 +299,15 @@ body {
   stroke-width: 1.1px;
 }
 
-.link.kind-shared-class {
-  stroke: #475569;
-  stroke-opacity: 0.14;
-  stroke-width: 0.8px;
+.link.kind-shared-label {
+  stroke: #38bdf8;
+  stroke-opacity: 0.22;
+  stroke-width: 1px;
+}
+
+.node-group.is-video .node-circle {
+  stroke: #e0f2fe;
+  stroke-width: 1.8px;
 }
 
 .link.dimmed {

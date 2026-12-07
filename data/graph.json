@@ -1,0 +1,3437 @@
+{
+ "generated": "2026-12-07",
+ "source": "https://github.com/MATBckh22/awesome-agentic-robotics",
+ "counts": {
+  "nodes": 87,
+  "papers": 72,
+  "talks": 15,
+  "links": 148
+ },
+ "categories": [
+  {
+   "id": "tutorials",
+   "label": "Tutorials, Taxonomies, and Overviews",
+   "color": "#8b5cf6",
+   "order": 0
+  },
+  {
+   "id": "talks",
+   "label": "YouTube Videos, CoRL Workshops, and Talks",
+   "color": "#06b6d4",
+   "order": 1
+  },
+  {
+   "id": "rua",
+   "label": "Robot-Use Agents and Embodied Harnesses",
+   "color": "#1f6feb",
+   "order": 2
+  },
+  {
+   "id": "cap",
+   "label": "Code as Policies and Programmatic Control",
+   "color": "#f59e0b",
+   "order": 3
+  },
+  {
+   "id": "verify",
+   "label": "Verification, Recovery, and Retention",
+   "color": "#10b981",
+   "order": 4
+  },
+  {
+   "id": "bench",
+   "label": "Benchmarks and Audits",
+   "color": "#ef4444",
+   "order": 5
+  },
+  {
+   "id": "wam",
+   "label": "World Models and World Action Models",
+   "color": "#a855f7",
+   "order": 6
+  },
+  {
+   "id": "vla",
+   "label": "Learned Policies: VLA, Diffusion, and Flow-Matching",
+   "color": "#ec4899",
+   "order": 7
+  },
+  {
+   "id": "foundations",
+   "label": "Foundations and Early Bridges",
+   "color": "#64748b",
+   "order": 8
+  }
+ ],
+ "nodes": [
+  {
+   "id": "2109.12098",
+   "title": "CLIPort: What and Where Pathways for Robotic Manipulation",
+   "authors": [
+    "Mohit Shridhar",
+    "Lucas Manuelli",
+    "Dieter Fox"
+   ],
+   "year": 2021,
+   "venue": "arXiv",
+   "arxiv": "2109.12098",
+   "url": "https://arxiv.org/abs/2109.12098",
+   "pdf": "https://arxiv.org/pdf/2109.12098",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "dexterity",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "How can we imbue robots with the ability to manipulate objects precisely but also to reason about them in terms of abstract concepts? Recent works in manipulation have shown that end-to-end networks can learn dexterous skills that require precise spatial reasoning, but these methods often fail to generalize to new goals or quickly learn transferable concepts across tasks. In parallel, there has been great progress in learning generalizable semantic representations for vision and language by training on large-scale internet data, however these representations lack the spatial understanding necessary for fine-grained manipulation. To this end, we propose a framework that combines the best of both worlds: a two-stream architecture with semantic and spatial pathways for vision-based manipulation. Specifically, we present CLIPort, a language-conditioned imitation-learning agent that combines the broad semantic understanding (what) of CLIP [1] with the spatial precision (where) of Transporter [2]. Our end-to-end framework is capable of solving a variety of language-specified tabletop tasks from packing unseen objects to folding cloths, all without any explicit representations of object poses, instance segmentations, memory, symbolic states, or syntactic structures. Experiments in simulated and real-world settings show that our approach is data efficient in few-shot settings and generalizes effectively to seen and unseen semantic concepts. We even learn one multi-task policy for 10 simulated and 9 real-world tasks that is better or comparable to single-task policies.",
+   "abstractChars": 1586,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2201.07207",
+   "title": "Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents",
+   "authors": [
+    "Wenlong Huang",
+    "Pieter Abbeel",
+    "Deepak Pathak",
+    "Igor Mordatch"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "arxiv": "2201.07207",
+   "url": "https://arxiv.org/abs/2201.07207",
+   "pdf": "https://arxiv.org/pdf/2201.07207",
+   "project": "https://huangwl18.github.io/language-planner",
+   "primaryClass": "cs.LG",
+   "category": "foundations",
+   "labels": [
+    "benchmark",
+    "generalization"
+   ],
+   "abstract": "Can world knowledge learned by large language models (LLMs) be used to act in interactive environments? In this paper, we investigate the possibility of grounding high-level tasks, expressed in natural language (e.g. \"make breakfast\"), to a chosen set of actionable steps (e.g. \"open fridge\"). While prior work focused on learning from explicit step-by-step examples of how to act, we surprisingly find that if pre-trained LMs are large enough and prompted appropriately, they can effectively decompose high-level tasks into mid-level plans without any further training. However, the plans produced naively by LLMs often cannot map precisely to admissible actions. We propose a procedure that conditions on existing demonstrations and semantically translates the plans to admissible actions. Our evaluation in the recent VirtualHome environment shows that the resulting method substantially improves executability over the LLM baseline. The conducted human evaluation reveals a trade-off between executability and correctness but shows a promising sign towards extracting actionable knowledge from language models. Website at https://huangwl18.github.io/language-planner",
+   "abstractChars": 1170,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2204.01691",
+   "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+   "authors": [
+    "Michael Ahn",
+    "Anthony Brohan",
+    "Noah Brown",
+    "Yevgen Chebotar",
+    "Omar Cortes",
+    "others"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "arxiv": "2204.01691",
+   "url": "https://arxiv.org/abs/2204.01691",
+   "pdf": "https://arxiv.org/pdf/2204.01691",
+   "project": "https://say-can.github.io/",
+   "primaryClass": "cs.RO",
+   "category": "foundations",
+   "labels": [
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "Large language models can encode a wealth of semantic knowledge about the world. Such knowledge could be extremely useful to robots aiming to act upon high-level, temporally extended instructions expressed in natural language. However, a significant weakness of language models is that they lack real-world experience, which makes it difficult to leverage them for decision making within a given embodiment. For example, asking a language model to describe how to clean a spill might result in a reasonable narrative, but it may not be applicable to a particular agent, such as a robot, that needs to perform this task in a particular environment. We propose to provide real-world grounding by means of pretrained skills, which are used to constrain the model to propose natural language actions that are both feasible and contextually appropriate. The robot can act as the language model's \"hands and eyes,\" while the language model supplies high-level semantic knowledge about the task. We show how low-level skills can be combined with large language models so that the language model provides high-level knowledge about the procedures for performing complex and temporally-extended instructions, while value functions associated with these skills provide the grounding necessary to connect this knowledge to a particular physical environment. We evaluate our method on a number of real-world robotic tasks, where we show the need for real-world grounding and that this approach is capable of completing long-horizon, abstract, natural language instructions on a mobile manipulator. The project's website and the video can be found at https://say-can.github.io/.",
+   "abstractChars": 1665,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2207.05608",
+   "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+   "authors": [
+    "Wenlong Huang",
+    "Fei Xia",
+    "Ted Xiao",
+    "Harris Chan",
+    "Jacky Liang",
+    "others"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "arxiv": "2207.05608",
+   "url": "https://arxiv.org/abs/2207.05608",
+   "pdf": "https://arxiv.org/pdf/2207.05608",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "foundations",
+   "labels": [
+    "manipulation"
+   ],
+   "abstract": "Recent works have shown how the reasoning capabilities of Large Language Models (LLMs) can be applied to domains beyond natural language processing, such as planning and interaction for robots. These embodied problems require an agent to understand many semantic aspects of the world: the repertoire of skills available, how these skills influence the world, and how changes to the world map back to the language. LLMs planning in embodied environments need to consider not just what skills to do, but also how and when to do them - answers that change over time in response to the agent's own choices. In this work, we investigate to what extent LLMs used in such embodied contexts can reason over sources of feedback provided through natural language, without any additional training. We propose that by leveraging environment feedback, LLMs are able to form an inner monologue that allows them to more richly process and plan in robotic control scenarios. We investigate a variety of sources of feedback, such as success detection, scene description, and human interaction. We find that closed-loop language feedback significantly improves high-level instruction completion on three domains, including simulated and real table top rearrangement tasks and long-horizon mobile manipulation tasks in a kitchen environment in the real world.",
+   "abstractChars": 1340,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2209.07753",
+   "title": "Code as Policies: Language Model Programs for Embodied Control",
+   "authors": [
+    "Jacky Liang",
+    "Wenlong Huang",
+    "Fei Xia",
+    "Peng Xu",
+    "Karol Hausman",
+    "others"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "arxiv": "2209.07753",
+   "url": "https://arxiv.org/abs/2209.07753",
+   "pdf": "https://arxiv.org/pdf/2209.07753",
+   "project": "https://code-as-policies.github.io",
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "benchmark",
+    "sim2real",
+    "generalization"
+   ],
+   "abstract": "Large language models (LLMs) trained on code completion have been shown to be capable of synthesizing simple Python programs from docstrings [1]. We find that these code-writing LLMs can be re-purposed to write robot policy code, given natural language commands. Specifically, policy code can express functions or feedback loops that process perception outputs (e.g.,from object detectors [2], [3]) and parameterize control primitive APIs. When provided as input several example language commands (formatted as comments) followed by corresponding policy code (via few-shot prompting), LLMs can take in new commands and autonomously re-compose API calls to generate new policy code respectively. By chaining classic logic structures and referencing third-party libraries (e.g., NumPy, Shapely) to perform arithmetic, LLMs used in this way can write robot policies that (i) exhibit spatial-geometric reasoning, (ii) generalize to new instructions, and (iii) prescribe precise values (e.g., velocities) to ambiguous descriptions (\"faster\") depending on context (i.e., behavioral commonsense). This paper presents code as policies: a robot-centric formulation of language model generated programs (LMPs) that can represent reactive policies (e.g., impedance controllers), as well as waypoint-based policies (vision-based pick and place, trajectory-based control), demonstrated across multiple real robot platforms. Central to our approach is prompting hierarchical code-gen (recursively defining undefined functions), which can write more complex code and also improves state-of-the-art to solve 39.8% of problems on the HumanEval [1] benchmark. Code and videos are available at https://code-as-policies.github.io",
+   "abstractChars": 1709,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2210.02747",
+   "title": "Flow Matching for Generative Modeling",
+   "authors": [
+    "Yaron Lipman",
+    "Ricky T. Q. Chen",
+    "Heli Ben-Hamu",
+    "Maximilian Nickel",
+    "Matt Le"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "arxiv": "2210.02747",
+   "url": "https://arxiv.org/abs/2210.02747",
+   "pdf": "https://arxiv.org/pdf/2210.02747",
+   "project": null,
+   "primaryClass": "cs.LG",
+   "category": "vla",
+   "labels": [
+    "diffusion",
+    "flow-matching",
+    "generalization"
+   ],
+   "abstract": "We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability paths for transforming between noise and data samples -- which subsumes existing diffusion paths as specific instances. Interestingly, we find that employing FM with diffusion paths results in a more robust and stable alternative for training diffusion models. Furthermore, Flow Matching opens the door to training CNFs with other, non-diffusion probability paths. An instance of particular interest is using Optimal Transport (OT) displacement interpolation to define the conditional probability paths. These paths are more efficient than diffusion paths, provide faster training and sampling, and result in better generalization. Training CNFs using Flow Matching on ImageNet leads to consistently better performance than alternative diffusion-based methods in terms of both likelihood and sample quality, and allows fast and reliable sample generation using off-the-shelf numerical ODE solvers.",
+   "abstractChars": 1297,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2212.06817",
+   "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+   "authors": [
+    "Anthony Brohan",
+    "Noah Brown",
+    "Justice Carbajal",
+    "Yevgen Chebotar",
+    "Joseph Dabis",
+    "others"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "arxiv": "2212.06817",
+   "url": "https://arxiv.org/abs/2212.06817",
+   "pdf": "https://arxiv.org/pdf/2212.06817",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "verification",
+    "sim2real",
+    "generalization"
+   ],
+   "abstract": "By transferring knowledge from large, diverse, task-agnostic datasets, modern machine learning models can solve specific downstream tasks either zero-shot or with small task-specific datasets to a high level of performance. While this capability has been demonstrated in other fields such as computer vision, natural language processing or speech recognition, it remains to be shown in robotics, where the generalization capabilities of the models are particularly critical due to the difficulty of collecting real-world robotic data. We argue that one of the keys to the success of such general robotic models lies with open-ended task-agnostic training, combined with high-capacity architectures that can absorb all of the diverse, robotic data. In this paper, we present a model class, dubbed Robotics Transformer, that exhibits promising scalable model properties. We verify our conclusions in a study of different model classes and their ability to generalize as a function of the data size, model size, and data diversity based on a large-scale data collection on real robots performing real-world tasks. The project's website and videos can be found at robotics-transformer1.github.io",
+   "abstractChars": 1191,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2303.03378",
+   "title": "PaLM-E: An Embodied Multimodal Language Model",
+   "authors": [
+    "Danny Driess",
+    "Fei Xia",
+    "Mehdi S. M. Sajjadi",
+    "Corey Lynch",
+    "Aakanksha Chowdhery",
+    "others"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "arxiv": "2303.03378",
+   "url": "https://arxiv.org/abs/2303.03378",
+   "pdf": "https://arxiv.org/pdf/2303.03378",
+   "project": null,
+   "primaryClass": "cs.LG",
+   "category": "foundations",
+   "labels": [
+    "vil",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "Large language models excel at a wide range of complex tasks. However, enabling general inference in the real world, e.g., for robotics problems, raises the challenge of grounding. We propose embodied language models to directly incorporate real-world continuous sensor modalities into language models and thereby establish the link between words and percepts. Input to our embodied language model are multi-modal sentences that interleave visual, continuous state estimation, and textual input encodings. We train these encodings end-to-end, in conjunction with a pre-trained large language model, for multiple embodied tasks including sequential robotic manipulation planning, visual question answering, and captioning. Our evaluations show that PaLM-E, a single large embodied multimodal model, can address a variety of embodied reasoning tasks, from a variety of observation modalities, on multiple embodiments, and further, exhibits positive transfer: the model benefits from diverse joint training across internet-scale language, vision, and visual-language domains. Our largest model, PaLM-E-562B with 562B parameters, in addition to being trained on robotics tasks, is a visual-language generalist with state-of-the-art performance on OK-VQA, and retains generalist language capabilities with increasing scale.",
+   "abstractChars": 1318,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2303.04137",
+   "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+   "authors": [
+    "Cheng Chi",
+    "Zhenjia Xu",
+    "Siyuan Feng",
+    "Eric Cousineau",
+    "Yilun Du",
+    "others"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "arxiv": "2303.04137",
+   "url": "https://arxiv.org/abs/2303.04137",
+   "pdf": "https://arxiv.org/pdf/2303.04137",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "vil",
+    "diffusion",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot's visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 12 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details is publicly available diffusion-policy.cs.columbia.edu",
+   "abstractChars": 1410,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2304.13705",
+   "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+   "authors": [
+    "Tony Z. Zhao",
+    "Vikash Kumar",
+    "Sergey Levine",
+    "Chelsea Finn"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "arxiv": "2304.13705",
+   "url": "https://arxiv.org/abs/2304.13705",
+   "pdf": "https://arxiv.org/pdf/2304.13705",
+   "project": "https://tonyzhaozh.github.io/aloha/",
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "manipulation"
+   ],
+   "abstract": "Fine manipulation tasks, such as threading cable ties or slotting a battery, are notoriously difficult for robots because they require precision, careful coordination of contact forces, and closed-loop visual feedback. Performing these tasks typically requires high-end robots, accurate sensors, or careful calibration, which can be expensive and difficult to set up. Can learning enable low-cost and imprecise hardware to perform these fine manipulation tasks? We present a low-cost system that performs end-to-end imitation learning directly from real demonstrations, collected with a custom teleoperation interface. Imitation learning, however, presents its own challenges, particularly in high-precision domains: errors in the policy can compound over time, and human demonstrations can be non-stationary. To address these challenges, we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences. ACT allows the robot to learn 6 difficult tasks in the real world, such as opening a translucent condiment cup and slotting a battery with 80-90% success, with only 10 minutes worth of demonstrations. Project website: https://tonyzhaozh.github.io/aloha/",
+   "abstractChars": 1229,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2307.15818",
+   "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+   "authors": [
+    "Anthony Brohan",
+    "Noah Brown",
+    "Justice Carbajal",
+    "Yevgen Chebotar",
+    "Xi Chen",
+    "others"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "arxiv": "2307.15818",
+   "url": "https://arxiv.org/abs/2307.15818",
+   "pdf": "https://arxiv.org/pdf/2307.15818",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "vil",
+    "benchmark",
+    "generalization"
+   ],
+   "abstract": "We study how vision-language models trained on Internet-scale data can be incorporated directly into end-to-end robotic control to boost generalization and enable emergent semantic reasoning. Our goal is to enable a single end-to-end trained model to both learn to map robot observations to actions and enjoy the benefits of large-scale pretraining on language and vision-language data from the web. To this end, we propose to co-fine-tune state-of-the-art vision-language models on both robotic trajectory data and Internet-scale vision-language tasks, such as visual question answering. In contrast to other approaches, we propose a simple, general recipe to achieve this goal: in order to fit both natural language responses and robotic actions into the same format, we express the actions as text tokens and incorporate them directly into the training set of the model in the same way as natural language tokens. We refer to such category of models as vision-language-action models (VLA) and instantiate an example of such a model, which we call RT-2. Our extensive evaluation (6k evaluation trials) shows that our approach leads to performant robotic policies and enables RT-2 to obtain a range of emergent capabilities from Internet-scale training. This includes significantly improved generalization to novel objects, the ability to interpret commands not present in the robot training data (such as placing an object onto a particular number or icon), and the ability to perform rudimentary reasoning in response to user commands (such as picking up the smallest or largest object, or the one closest to another object). We further show that incorporating chain of thought reasoning allows RT-2 to perform multi-stage semantic reasoning, for example figuring out which object to pick up for use as an improvised hammer (a rock), or which type of drink is best suited for someone who is tired (an energy drink).",
+   "abstractChars": 1918,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2310.08864",
+   "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+   "authors": [
+    "Open X-Embodiment Collaboration",
+    "Abby O'Neill",
+    "Abdul Rehman",
+    "Abhinav Gupta",
+    "Abhiram Maddukuri",
+    "others"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "arxiv": "2310.08864",
+   "url": "https://arxiv.org/abs/2310.08864",
+   "pdf": "https://arxiv.org/pdf/2310.08864",
+   "project": "https://robotics-transformer-x.github.io",
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "manipulation"
+   ],
+   "abstract": "Large, high-capacity models trained on diverse datasets have shown remarkable successes on efficiently tackling downstream applications. In domains from NLP to Computer Vision, this has led to a consolidation of pretrained models, with general pretrained backbones serving as a starting point for many applications. Can such a consolidation happen in robotics? Conventionally, robotic learning methods train a separate model for every application, every robot, and even every environment. Can we instead train generalist X-robot policy that can be adapted efficiently to new robots, tasks, and environments? In this paper, we provide datasets in standardized data formats and models to make it possible to explore this possibility in the context of robotic manipulation, alongside experimental results that provide an example of effective X-robot policies. We assemble a dataset from 22 different robots collected through a collaboration between 21 institutions, demonstrating 527 skills (160266 tasks). We show that a high-capacity model trained on this data, which we call RT-X, exhibits positive transfer and improves the capabilities of multiple robots by leveraging experience from other platforms. More details can be found on the project website https://robotics-transformer-x.github.io.",
+   "abstractChars": 1294,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2312.13139",
+   "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
+   "authors": [
+    "Hongtao Wu",
+    "Ya Jing",
+    "Chilam Cheang",
+    "Guangzeng Chen",
+    "Jiafeng Xu",
+    "others"
+   ],
+   "year": 2023,
+   "venue": "arXiv",
+   "arxiv": "2312.13139",
+   "url": "https://arxiv.org/abs/2312.13139",
+   "pdf": "https://arxiv.org/pdf/2312.13139",
+   "project": "https://GR1-Manipulation.github.io",
+   "primaryClass": "cs.RO",
+   "category": "wam",
+   "labels": [
+    "verification",
+    "benchmark",
+    "sim2real",
+    "manipulation"
+   ],
+   "abstract": "Generative pre-trained models have demonstrated remarkable effectiveness in language and vision domains by learning useful representations. In this paper, we extend the scope of this effectiveness by showing that visual robot manipulation can significantly benefit from large-scale video generative pre-training. We introduce GR-1, a straightforward GPT-style model designed for multi-task language-conditioned visual robot manipulation. GR-1 takes as inputs a language instruction, a sequence of observation images, and a sequence of robot states. It predicts robot actions as well as future images in an end-to-end manner. Thanks to a flexible design, GR-1 can be seamlessly finetuned on robot data after pre-trained on a large-scale video dataset. We perform extensive experiments on the challenging CALVIN benchmark and a real robot. On CALVIN benchmark, our method outperforms state-of-the-art baseline methods and improves the success rate from 88.9% to 94.9%. In the setting of zero-shot unseen scene generalization, GR-1 improves the success rate from 53.3% to 85.4%. In real robot experiments, GR-1 also outperforms baseline methods and shows strong potentials in generalization to unseen scenes and objects. We provide inaugural evidence that a unified GPT-style transformer, augmented with large-scale video generative pre-training, exhibits remarkable generalization to multi-task visual robot manipulation. Project page: https://GR1-Manipulation.github.io",
+   "abstractChars": 1468,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2403.12945",
+   "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+   "authors": [
+    "Alexander Khazatsky",
+    "Karl Pertsch",
+    "Suraj Nair",
+    "Ashwin Balakrishna",
+    "Sudeep Dasari",
+    "others"
+   ],
+   "year": 2024,
+   "venue": "arXiv",
+   "arxiv": "2403.12945",
+   "url": "https://arxiv.org/abs/2403.12945",
+   "pdf": "https://arxiv.org/pdf/2403.12945",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "The creation of large, diverse, high-quality robot manipulation datasets is an important stepping stone on the path toward more capable and robust robotic manipulation policies. However, creating such datasets is challenging: collecting robot manipulation data in diverse environments poses logistical and safety challenges and requires substantial investments in hardware and human labour. As a result, even the most general robot manipulation policies today are mostly trained on data collected in a small number of environments with limited scene and task diversity. In this work, we introduce DROID (Distributed Robot Interaction Dataset), a diverse robot manipulation dataset with 76k demonstration trajectories or 350 hours of interaction data, collected across 564 scenes and 84 tasks by 50 data collectors in North America, Asia, and Europe over the course of 12 months. We demonstrate that training with DROID leads to policies with higher performance and improved generalization ability. We open source the full dataset, policy learning code, and a detailed guide for reproducing our robot hardware setup.",
+   "abstractChars": 1115,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2405.12213",
+   "title": "Octo: An Open-Source Generalist Robot Policy",
+   "authors": [
+    "Octo Model Team",
+    "Dibya Ghosh",
+    "Homer Walke",
+    "Karl Pertsch",
+    "Kevin Black",
+    "others"
+   ],
+   "year": 2024,
+   "venue": "arXiv",
+   "arxiv": "2405.12213",
+   "url": "https://arxiv.org/abs/2405.12213",
+   "pdf": "https://arxiv.org/pdf/2405.12213",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "Large policies pretrained on diverse robot datasets have the potential to transform robotic learning: instead of training new policies from scratch, such generalist robot policies may be finetuned with only a little in-domain data, yet generalize broadly. However, to be widely applicable across a range of robotic learning scenarios, environments, and tasks, such policies need to handle diverse sensors and action spaces, accommodate a variety of commonly used robotic platforms, and finetune readily and efficiently to new domains. In this work, we aim to lay the groundwork for developing open-source, widely applicable, generalist policies for robotic manipulation. As a first step, we introduce Octo, a large transformer-based policy trained on 800k trajectories from the Open X-Embodiment dataset, the largest robot manipulation dataset to date. It can be instructed via language commands or goal images and can be effectively finetuned to robot setups with new sensory inputs and action spaces within a few hours on standard consumer GPUs. In experiments across 9 robotic platforms, we demonstrate that Octo serves as a versatile policy initialization that can be effectively finetuned to new observation and action spaces. We also perform detailed ablations of design decisions for the Octo model, from architecture to training data, to guide future research on building generalist robot models.",
+   "abstractChars": 1404,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2406.09246",
+   "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+   "authors": [
+    "Moo Jin Kim",
+    "Karl Pertsch",
+    "Siddharth Karamcheti",
+    "Ted Xiao",
+    "Ashwin Balakrishna",
+    "others"
+   ],
+   "year": 2024,
+   "venue": "arXiv",
+   "arxiv": "2406.09246",
+   "url": "https://arxiv.org/abs/2406.09246",
+   "pdf": "https://arxiv.org/pdf/2406.09246",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "vla",
+   "labels": [
+    "verification",
+    "vil",
+    "diffusion",
+    "manipulation"
+   ],
+   "abstract": "Large policies pretrained on a combination of Internet-scale vision-language data and diverse robot demonstrations have the potential to change how we teach robots new skills: rather than training new behaviors from scratch, we can fine-tune such vision-language-action (VLA) models to obtain robust, generalizable policies for visuomotor control. Yet, widespread adoption of VLAs for robotics has been challenging as 1) existing VLAs are largely closed and inaccessible to the public, and 2) prior work fails to explore methods for efficiently fine-tuning VLAs for new tasks, a key component for adoption. Addressing these challenges, we introduce OpenVLA, a 7B-parameter open-source VLA trained on a diverse collection of 970k real-world robot demonstrations. OpenVLA builds on a Llama 2 language model combined with a visual encoder that fuses pretrained features from DINOv2 and SigLIP. As a product of the added data diversity and new model components, OpenVLA demonstrates strong results for generalist manipulation, outperforming closed models such as RT-2-X (55B) by 16.5% in absolute task success rate across 29 tasks and multiple robot embodiments, with 7x fewer parameters. We further show that we can effectively fine-tune OpenVLA for new settings, with especially strong generalization results in multi-task environments involving multiple objects and strong language grounding abilities, and outperform expressive from-scratch imitation learning methods such as Diffusion Policy by 20.4%. We also explore compute efficiency; as a separate contribution, we show that OpenVLA can be fine-tuned on consumer GPUs via modern low-rank adaptation methods and served efficiently via quantization without a hit to downstream success rate. Finally, we release model checkpoints, fine-tuning notebooks, and our PyTorch codebase with built-in support for training VLAs at scale on Open X-Embodiment datasets.",
+   "abstractChars": 1910,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2410.24164",
+   "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
+   "authors": [
+    "Kevin Black",
+    "Noah Brown",
+    "Danny Driess",
+    "Adnan Esmail",
+    "Michael Equi",
+    "others"
+   ],
+   "year": 2024,
+   "venue": "arXiv",
+   "arxiv": "2410.24164",
+   "url": "https://arxiv.org/abs/2410.24164",
+   "pdf": "https://arxiv.org/pdf/2410.24164",
+   "project": null,
+   "primaryClass": "cs.LG",
+   "category": "vla",
+   "labels": [
+    "vil",
+    "flow-matching",
+    "benchmark",
+    "dexterity"
+   ],
+   "abstract": "Robot learning holds tremendous promise to unlock the full potential of flexible, general, and dexterous robot systems, as well as to address some of the deepest questions in artificial intelligence. However, bringing robot learning to the level of generality required for effective real-world systems faces major obstacles in terms of data, generalization, and robustness. In this paper, we discuss how generalist robot policies (i.e., robot foundation models) can address these challenges, and how we can design effective generalist robot policies for complex and highly dexterous tasks. We propose a novel flow matching architecture built on top of a pre-trained vision-language model (VLM) to inherit Internet-scale semantic knowledge. We then discuss how this model can be trained on a large and diverse dataset from multiple dexterous robot platforms, including single-arm robots, dual-arm robots, and mobile manipulators. We evaluate our model in terms of its ability to perform tasks in zero shot after pre-training, follow language instructions from people and from a high-level VLM policy, and its ability to acquire new skills via fine-tuning. Our results cover a wide variety of tasks, such as laundry folding, table cleaning, and assembling boxes.",
+   "abstractChars": 1260,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2504.16054",
+   "title": "$\\pi_0.5$: a Vision-Language-Action Model with Open-World Generalization",
+   "authors": [
+    "Physical Intelligence",
+    "Kevin Black",
+    "Noah Brown",
+    "James Darpinian",
+    "Karan Dhabalia",
+    "others"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "arxiv": "2504.16054",
+   "url": "https://arxiv.org/abs/2504.16054",
+   "pdf": "https://arxiv.org/pdf/2504.16054",
+   "project": null,
+   "primaryClass": "cs.LG",
+   "category": "vla",
+   "labels": [
+    "vil",
+    "dexterity",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "In order for robots to be useful, they must perform practically relevant tasks in the real world, outside of the lab. While vision-language-action (VLA) models have demonstrated impressive results for end-to-end robot control, it remains an open question how far such models can generalize in the wild. We describe $π_{0.5}$, a new model based on $π_{0}$ that uses co-training on heterogeneous tasks to enable broad generalization. $π_{0.5}$\\ uses data from multiple robots, high-level semantic prediction, web data, and other sources to enable broadly generalizable real-world robotic manipulation. Our system uses a combination of co-training and hybrid multi-modal examples that combine image observations, language commands, object detections, semantic subtask prediction, and low-level actions. Our experiments show that this kind of knowledge transfer is essential for effective generalization, and we demonstrate for the first time that an end-to-end learning-enabled robotic system can perform long-horizon and dexterous manipulation skills, such as cleaning a kitchen or bedroom, in entirely new homes.",
+   "abstractChars": 1111,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2505.12705",
+   "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
+   "authors": [
+    "Joel Jang",
+    "Seonghyeon Ye",
+    "Zongyu Lin",
+    "Jiannan Xiang",
+    "Johan Bjorck",
+    "others"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "arxiv": "2505.12705",
+   "url": "https://arxiv.org/abs/2505.12705",
+   "pdf": "https://arxiv.org/pdf/2505.12705",
+   "project": "https://github.com/NVIDIA/GR00T-Dreams",
+   "primaryClass": "cs.RO",
+   "category": "wam",
+   "labels": [
+    "recovery",
+    "world-model",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "We introduce DreamGen, a simple yet highly effective 4-stage pipeline for training robot policies that generalize across behaviors and environments through neural trajectories - synthetic robot data generated from video world models. DreamGen leverages state-of-the-art image-to-video generative models, adapting them to the target robot embodiment to produce photorealistic synthetic videos of familiar or novel tasks in diverse environments. Since these models generate only videos, we recover pseudo-action sequences using either a latent action model or an inverse-dynamics model (IDM). Despite its simplicity, DreamGen unlocks strong behavior and environment generalization: a humanoid robot can perform 22 new behaviors in both seen and unseen environments, while requiring teleoperation data from only a single pick-and-place task in one environment. To evaluate the pipeline systematically, we introduce DreamGen Bench, a video generation benchmark that shows a strong correlation between benchmark performance and downstream policy success. Our work establishes a promising new axis for scaling robot learning well beyond manual data collection. Code available at https://github.com/NVIDIA/GR00T-Dreams.",
+   "abstractChars": 1212,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2508.05635",
+   "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
+   "authors": [
+    "Yue Liao",
+    "Pengfei Zhou",
+    "Siyuan Huang",
+    "Donglin Yang",
+    "Shengcong Chen",
+    "others"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "arxiv": "2508.05635",
+   "url": "https://arxiv.org/abs/2508.05635",
+   "pdf": "https://arxiv.org/pdf/2508.05635",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "wam",
+   "labels": [
+    "diffusion",
+    "benchmark",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "We introduce Genie Envisioner (GE), a unified world foundation platform for robotic manipulation that integrates policy learning, evaluation, and simulation within a single video-generative framework. At its core, GE-Base is a large-scale, instruction-conditioned video diffusion model that captures the spatial, temporal, and semantic dynamics of real-world robotic interactions in a structured latent space. Built upon this foundation, GE-Act maps latent representations to executable action trajectories through a lightweight, flow-matching decoder, enabling precise and generalizable policy inference across diverse embodiments with minimal supervision. To support scalable evaluation and training, GE-Sim serves as an action-conditioned neural simulator, producing high-fidelity rollouts for closed-loop policy development. The platform is further equipped with EWMBench, a standardized benchmark suite measuring visual fidelity, physical consistency, and instruction-action alignment. Together, these components establish Genie Envisioner as a scalable and practical foundation for instruction-driven, general-purpose embodied intelligence. All code, models, and benchmarks will be released publicly.",
+   "abstractChars": 1206,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2511.14759",
+   "title": "$\\pi^*_0.6$: a VLA That Learns From Experience",
+   "authors": [
+    "Physical Intelligence",
+    "Ali Amin",
+    "Raichelle Aniceto",
+    "Ashwin Balakrishna",
+    "Kevin Black",
+    "others"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "arxiv": "2511.14759",
+   "url": "https://arxiv.org/abs/2511.14759",
+   "pdf": "https://arxiv.org/pdf/2511.14759",
+   "project": null,
+   "primaryClass": "cs.LG",
+   "category": "vla",
+   "labels": [
+    "recovery",
+    "vil",
+    "latency",
+    "reinforcement-learning"
+   ],
+   "abstract": "We study how vision-language-action (VLA) models can improve through real-world deployments via reinforcement learning (RL). We present a general-purpose method, RL with Experience and Corrections via Advantage-conditioned Policies (RECAP), that provides for RL training of VLAs via advantage conditioning. Our method incorporates heterogeneous data into the self-improvement process, including demonstrations, data from on-policy collection, and expert teleoperated interventions provided during autonomous execution. RECAP starts by pre-training a generalist VLA with offline RL, which we call $π^{*}_{0.6}$, that can then be specialized to attain high performance on downstream tasks through on-robot data collection. We show that the $π^{*}_{0.6}$ model trained with the full RECAP method can fold laundry in real homes, reliably assemble boxes, and make espresso drinks using a professional espresso machine. On some of the hardest tasks, RECAP more than doubles task throughput and roughly halves the task failure rate.",
+   "abstractChars": 1025,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2601.19510",
+   "title": "ALRM: Agentic LLM for Robotic Manipulation",
+   "authors": [
+    "Vitor Gaboardi dos Santos",
+    "Ibrahim Khadraoui",
+    "Ibrahim Farhat",
+    "Hamza Yous",
+    "Samy Teffahi",
+    "Hakim Hacid"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2601.19510",
+   "url": "https://arxiv.org/abs/2601.19510",
+   "pdf": "https://arxiv.org/pdf/2601.19510",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "Large Language Models (LLMs) have recently empowered agentic frameworks to exhibit advanced reasoning and planning capabilities. However, their integration in robotic control pipelines remains limited in two aspects: (1) prior \\ac{llm}-based approaches often lack modular, agentic execution mechanisms, limiting their ability to plan, reflect on outcomes, and revise actions in a closed-loop manner; and (2) existing benchmarks for manipulation tasks focus on low-level control and do not systematically evaluate multistep reasoning and linguistic variation. In this paper, we propose Agentic LLM for Robot Manipulation (ALRM), an LLM-driven agentic framework for robotic manipulation. ALRM integrates policy generation with agentic execution through a ReAct-style reasoning loop, supporting two complementary modes: Code-asPolicy (CaP) for direct executable control code generation, and Tool-as-Policy (TaP) for iterative planning and tool-based action execution. To enable systematic evaluation, we also introduce a novel simulation benchmark comprising 56 tasks across multiple environments, capturing linguistically diverse instructions. Experiments with ten LLMs demonstrate that ALRM provides a scalable, interpretable, and modular approach for bridging natural language reasoning with reliable robotic execution. Results reveal Claude-4.1-Opus as the top closed-source model and Falcon-H1-7B as the top open-source model under CaP.",
+   "abstractChars": 1438,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2602.15922",
+   "title": "World Action Models are Zero-shot Policies",
+   "authors": [
+    "Seonghyeon Ye",
+    "Yunhao Ge",
+    "Kaiyuan Zheng",
+    "Shenyuan Gao",
+    "Sihyun Yu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2602.15922",
+   "url": "https://arxiv.org/abs/2602.15922",
+   "pdf": "https://arxiv.org/pdf/2602.15922",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "wam",
+   "labels": [
+    "vil",
+    "diffusion",
+    "sim2real",
+    "latency"
+   ],
+   "abstract": "State-of-the-art Vision-Language-Action (VLA) models excel at semantic generalization but struggle to generalize to unseen physical motions in novel environments. We introduce DreamZero, a World Action Model (WAM) built upon a pretrained video diffusion backbone. Unlike VLAs, WAMs learn physical dynamics by predicting future world states and actions, using video as a dense representation of how the world evolves. By jointly modeling video and action, DreamZero learns diverse skills effectively from heterogeneous robot data without relying on repetitive demonstrations. This results in over 2x improvement in generalization to new tasks and environments compared to state-of-the-art VLAs in real robot experiments. Crucially, through model and system optimizations, we enable a 14B autoregressive video diffusion model to perform real-time closed-loop control at 7Hz. Finally, we demonstrate two forms of cross-embodiment transfer: video-only demonstrations from other robots or humans yield a relative improvement of over 42% on unseen task performance with just 10-20 minutes of data. More surprisingly, DreamZero enables few-shot embodiment adaptation, transferring to a new embodiment with only 30 minutes of play data while retaining zero-shot generalization.",
+   "abstractChars": 1269,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2603.22435",
+   "title": "CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation",
+   "authors": [
+    "Letian Fu",
+    "Justin Yu",
+    "Karim El-Refai",
+    "Ethan Kou",
+    "Haoru Xue",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2603.22435",
+   "url": "https://arxiv.org/abs/2603.22435",
+   "pdf": "https://arxiv.org/pdf/2603.22435",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "harness",
+    "verification",
+    "recovery"
+   ],
+   "abstract": "\"Code-as-Policy\" considers how executable code can complement data-intensive Vision-Language-Action (VLA) methods, yet their effectiveness as autonomous controllers for embodied manipulation remains underexplored. We present CaP-X, an open-access framework for systematically studying Code-as-Policy agents in robot manipulation. At its core is CaP-Gym, an interactive environment in which agents control robots by synthesizing and executing programs that compose perception and control primitives. Building on this foundation, CaP-Bench evaluates frontier language and vision-language models across varying levels of abstraction, interaction, and perceptual grounding. Across 12 models, CaP-Bench reveals a consistent trend: performance improves with human-crafted abstractions but degrades as these priors are removed, exposing a dependence on designer scaffolding. At the same time, we observe that this gap can be mitigated through scaling agentic test-time computation--through multi-turn interaction, structured execution feedback, visual differencing, automatic skill synthesis, and ensembled reasoning--substantially improves robustness even when agents operate over low-level primitives. These findings allow us to derive CaP-Agent0, a training-free framework that recovers human-level reliability on several manipulation tasks in simulation and on real embodiments. We further introduce CaP-RL, showing reinforcement learning with verifiable rewards improves success rates and transfers from sim2real with minimal gap. Together, CaP-X provides a principled, open-access platform for advancing embodied coding agents.",
+   "abstractChars": 1626,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2606.19980",
+   "title": "ENPIRE: Agentic Robot Policy Self-Improvement in the Real World",
+   "authors": [
+    "Wenli Xiao",
+    "Jia Xie",
+    "Tonghe Zhang",
+    "Haotian Lin",
+    "Letian \"Max\" Fu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2606.19980",
+   "url": "https://arxiv.org/abs/2606.19980",
+   "pdf": "https://arxiv.org/pdf/2606.19980",
+   "project": null,
+   "primaryClass": "cs.AI",
+   "category": "verify",
+   "labels": [
+    "harness",
+    "verification",
+    "recovery",
+    "benchmark"
+   ],
+   "abstract": "Achieving dexterous robotic manipulation in the real world heavily relies on human supervision and algorithm engineering, which becomes a central bottleneck in the pursuit of general physical intelligence. Although emerging coding agents can generate code to automate algorithm search, their successes remain largely confined in digital environments. We conjecture that the missing abstraction to automate robotics research is a repeatable feedback loop for real-world policy improvement: reset the scene, execute a policy, verify the outcome, and refine the next iteration. To bridge this gap, we introduce ENPIRE, a harness framework for coding agents that instantiates this physical feedback routine with four core modules: an Environment module (EN) for automatic reset and verification, a Policy Improvement module (PI) that launches policy refinement, a Rollout module (R) to evaluate policies with one or multiple physical robots operating in parallel, and an Evolution module (E) in which coding agents analyze logs, consult literature, improve training infrastructure and algorithm code to address failure modes. This closed-loop system transforms real-world manipulation learning into a controllable optimization procedure, minimizing human effort while allowing fair ablations across training recipe and agent variants. Powered by ENPIRE, frontier coding agents can autonomously train a policy to achieve a 99% success rate on challenging, dexterous manipulation tasks, such as organizing a pin box, fastening a zip tie, and tool use, a process that further accelerates when we dispatch an agent team on a robot fleet. Our results suggest a practical and scalable path toward deploying coding agents to autonomously advancing robotics in the physical world.",
+   "abstractChars": 1768,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2607.00272",
+   "title": "ASPIRE: Agentic /Skills Discovery for Robotics",
+   "authors": [
+    "Runyu Lu",
+    "Yubo Wu",
+    "Ethan Kou",
+    "Haotian Lin",
+    "Letian Fu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2607.00272",
+   "url": "https://arxiv.org/abs/2607.00272",
+   "pdf": "https://arxiv.org/pdf/2607.00272",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "code-generation",
+    "verification",
+    "recovery",
+    "vil"
+   ],
+   "abstract": "Traditional robot programming is notoriously challenging: it requires orchestrating multimodal perception, managing physical contact dynamics, and handling diverse environment configurations and execution failures. We introduce ASPIRE (Agentic Skill Programming through Iterative Robot Exploration), a continual learning system that autonomously writes and refines robot control programs in a code-as-policy paradigm while compounding experience into a reusable skill library. ASPIRE operates in an open-ended learning loop, consisting of three components: (1) a closed-loop robot execution engine that exposes fine-grained multimodal traces, enabling the agent to autonomously diagnose failures, synthesize repairs, and validate outcomes; (2) a continually expanding skill library that distills validated fixes into reusable, transferable robotic knowledge; and (3) an evolutionary search procedure that generates diverse programs, systematically debugging them to explore beyond single-trajectory refinement. ASPIRE surpasses prior methods by up to 77% on manipulation tasks under perturbation, 72% on Robosuite's bimanual handover task, and up to 32% on long-horizon household tasks. The accumulated skill library further enables zero-shot generalization: on representative unseen long-horizon tasks, ASPIRE achieves 31% success, outperforming the 4% success rate of prior methods. Performance scales with the capabilities of frontier models. With Claude Opus 5.5, ASPIRE nearly saturates these benchmarks, achieving 99% average success across all 80 LIBERO-Pro tasks and 100% success on representative Robosuite and BEHAVIOR-1K tasks. Beyond simulation, skills discovered in simulation reduce real-world robot programming effort across embodiments and robot APIs, while skills acquired through online interaction with physical robots enable ASPIRE to solve a Rubik's Cube with progressively improving efficiency.",
+   "abstractChars": 1916,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2607.05369",
+   "title": "GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks",
+   "authors": [
+    "Kaiyuan Chen",
+    "Shuangyu Xie",
+    "Letian Fu",
+    "Justin Yu",
+    "William Pacini",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2607.05369",
+   "url": "https://arxiv.org/abs/2607.05369",
+   "pdf": "https://arxiv.org/pdf/2607.05369",
+   "project": "https://graph-robots.github.io/gap",
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "harness",
+    "verification",
+    "benchmark",
+    "latency"
+   ],
+   "abstract": "For robots to work reliably in commercial and industrial applications, recent advances in agentic coding systems have potential to combine interpretable robot programming with the open-world adaptability of model-free policies. We focus on \"Variational Automation\" (VA), a class of tasks that have larger variations in object geometry and pose than fixed automation. Model-free policies often struggle to close the reliability gap for VA tasks, which must be executed persistently and reliably in commercial and industrial applications. Motivated by prior work on Task and Motion Planning (TAMP) and the Robot Operating System (ROS), we introduce Graph-as-Policy (GaP), a multi-agent coding harness that generates directed computation graphs with perception, planning, and control nodes from a Modular Open Robot Skill Library (MORSL). GaP generates an internal simulation environment to rehearse task instances with different graphs in parallel to iteratively refine the graph structure and parameters to improve success rates and throughput. Evaluation with 8 new open VA task benchmarks, 4 in simulation and 4 in real-world, suggests that GaP can achieve success rates that significantly outperform baselines. Details, code, and data: https://graph-robots.github.io/gap",
+   "abstractChars": 1272,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2607.08448",
+   "title": "Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents",
+   "authors": [
+    "Yixian Zhang",
+    "Huanming Zhang",
+    "Feng Gao",
+    "Xiao Li",
+    "Zhihao Liu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2607.08448",
+   "url": "https://arxiv.org/abs/2607.08448",
+   "pdf": "https://arxiv.org/pdf/2607.08448",
+   "project": "https://github.com/RLinf/RPent",
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "recovery",
+    "vil",
+    "dexterity"
+   ],
+   "abstract": "Language-conditioned manipulation requires both precise contact-rich control and robust reasoning over language, scenes, and long horizons. End-to-end Vision-Language-Action (VLA) models provide strong local visuomotor skills, but they are trained on in-distribution task trajectories and often fail under deployment perturbations such as semantic retargeting, goal re-binding, spatial-layout shifts, and unstable local contacts. LLM coding agents provide complementary semantic and compositional reasoning, but purely analytic primitives struggle with irregular grasping, constrained placement, and articulated-object interaction. We present Harness VLA, a memory-augmented agentic framework that exposes a frozen VLA as a retryable contact-rich primitive and composes it with a small fixed library of analytic primitives for grounding, staging, transport, navigation, and release. Rather than expanding the skill library, the harness learns the operating range of these fixed primitives from task-specific execution traces, global success rules, and failure models. By lifting semantic re-grounding, non-contact execution, and VLA re-staging to the planner while reserving the frozen VLA for local contact-rich phases, Harness VLA extends pretrained VLAs beyond their original trajectory distribution without finetuning. Across perturbed tabletop, household kitchen, and clean-to-randomized bimanual manipulation, Harness VLA improves over the strongest relevant baselines by 38.6 and 25.4 percentage points on LIBERO-Pro and RoboCasa365, respectively, and reaches 58.4% on RoboTwin C2R. Real-world demonstrations on dual-Franka robots further show target redirection, grasp recovery, and new task compositions with the same frozen VLA. Code is available at https://github.com/RLinf/RPent.",
+   "abstractChars": 1791,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.10522",
+   "title": "Show-Harness: Just a VLM Agent Can Play Robots",
+   "authors": [
+    "Yanzhe Chen",
+    "Zechen Bai",
+    "Zhijun Cao",
+    "Wenzheng Zeng",
+    "Kevin Qinghong Lin",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.10522",
+   "url": "https://arxiv.org/abs/2609.10522",
+   "pdf": "https://arxiv.org/pdf/2609.10522",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "vil",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "Foundation vision-language models (VLMs) exhibit broad intelligence about the world, yet translating this intelligence into robot control remains challenging. We present Show-Harness, an Embodied Harness that enables VLMs to \"play\" robots through a compact semantic interface linking intent to action. Show-Harness exposes discrete semantic action units that VLMs can naturally reason over, while embodiment-specific interpreters deterministically ground them into local robot actions, keeping the VLM directly responsible for fine-grained physical decisions. Through the same interface, Show-Harness demonstrates the feasibility of (1) directly unlocking closed-source frontier VLMs for zero-shot robot control, and (2) adapting small-scale open-source VLMs for low-cost deployment with just a few GPU-hours of fine-tuning. We further develop GUMI (GUI Manipulation Interface), which extends the same semantic action space to GUI-based demonstration collection, allowing humans and agents to \"play\" robots across embodiments without specialized teleoperation hardware. Extensive experiments show that Show-Harness-equipped VLM agents generalize robustly across tasks, embodiments, and environments, outperforming representative agentic and VLA paradigms. These results suggest that the right interface can unlock substantial embodied capability from foundation VLMs, without requiring additional model capacity or costly embodiment-specific pretraining.",
+   "abstractChars": 1454,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.12541",
+   "title": "Agent as Policy for Robotic Manipulation",
+   "authors": [
+    "Mengzhao Jia",
+    "Yang Lin",
+    "Xixin Zhang",
+    "Zhihan Zhang",
+    "Meng Jiang"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.12541",
+   "url": "https://arxiv.org/abs/2609.12541",
+   "pdf": "https://arxiv.org/pdf/2609.12541",
+   "project": null,
+   "primaryClass": "cs.CL",
+   "category": "rua",
+   "labels": [
+    "code-generation",
+    "harness",
+    "verification",
+    "industrial"
+   ],
+   "abstract": "We demonstrate that a general-purpose coding agent can directly drive a physical robot throughout task execution without any task-specific or environment-specific training. We introduce Agent as Policy (AGP), which places task planning and execution under the agent's control. Given a task and a robot interface, the agent interprets visual evidence, writes executable programs, issues motion commands, and revises its actions in response to physical outcomes. This brings the agent's reasoning and programming capabilities into continuous interaction with the physical world. We study AGP across multiple real-world manipulation tasks spanning precision manipulation, dynamic motions, and deformable objects. These include assembly from human videos, block construction from goal images, dice flipping, targeted throwing, and bimanual towel folding. AGP achieves success rates of at least 80% in seven of eight task configurations and significantly outperforms previous agentic robot systems. We further study efficiency through task experience accumulation and find that reusing saved procedures and programs shortens execution time across repeated trials. These findings support a path for general-purpose agents to act as robot policies, extending their autonomy to physical manipulation through runtime reasoning, programming, and interaction.",
+   "abstractChars": 1348,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.29166",
+   "title": "HarnessPAI: An Evolving Harness for Physical AI",
+   "authors": [
+    "Xin Wang",
+    "Wenhao Wu",
+    "Menghao Zhang",
+    "Zhi Wang",
+    "Kun Shao",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.29166",
+   "url": "https://arxiv.org/abs/2609.29166",
+   "pdf": "https://arxiv.org/pdf/2609.29166",
+   "project": "https://darwin-agent.github.io/HarnessPAI",
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "code-generation",
+    "harness",
+    "verification",
+    "recovery"
+   ],
+   "abstract": "Physical AI aims to build embodied agents that perceive the world, understand and reason about it, and decide how to act. Yet the field has focused primarily on the last component: the action model that maps observations to low-level controls. The prevailing training recipe can erode the perceptual and reasoning capabilities needed for robust behavior, leaving even strong action models vulnerable to scene perturbations and long-horizon tasks. We introduce HarnessPAI, a model- and embodiment-agnostic Harness framework for Physical AI that treats code as the executable and evolvable interface that organizes the underlying action primitive. The framework separates two timescales: within a rollout, it executes open-loop at the program level, with a fixed program guiding and checking execution; across rollouts, it evolves closed-loop, using execution feedback to revise the program and distill failures into reusable skills. Across desktop robot arms, household robots, a robot vacuum, and a legged walking agent, HarnessPAI demonstrates consistent improvements against baselines. Beyond the harness, the converged program also acts as a low-cost, reliable source of expert data: it generates training data for fine-tuning VLA and WAM models on tasks where it is hard for these models to obtain successful trajectories on their own. Our results suggest that the frontier of Physical AI depends not only on stronger action models, but also on executable harnesses that integrate perception, task understanding and reasoning, and action execution into a unified, verifiable, and feedback-driven system. Website: https://darwin-agent.github.io/HarnessPAI",
+   "abstractChars": 1658,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.29389",
+   "title": "Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation",
+   "authors": [
+    "Zexi Li",
+    "Yehang Zhang",
+    "Wenqian Li",
+    "Haojian Huang",
+    "Chenxu Wang",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.29389",
+   "url": "https://arxiv.org/abs/2609.29389",
+   "pdf": "https://arxiv.org/pdf/2609.29389",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "vil",
+    "manipulation"
+   ],
+   "abstract": "Vision-language models (VLMs) understand manipulation scenes and instructions, yet as robot-use agents they struggle to turn 2D observations into the 3D relations that motion requires. We introduce Robo-Harness K1, a robot-use agent harness built on perception as tools. K1 offers region grounding, calibrated depth and geometry, persistent visual anchors, and projected grasp candidates as callable tools. The VLM calls them to measure the scene, chooses its next motion from the results, and measures again after it acts. On LIBERO-PRO, K1 raises Gemini 3.7 Flash from 16.7% to 71.7% and GPT-6 Astra from 63.3% to 93.3%, with the largest gains on spatial tasks. Without fine-tuning, the Gemini agent transfers to three RoboSuite arms, dual-arm RoboTwin tasks, and mobile manipulation in RoboCasa. In real-world experiments on a Piper arm, K1 completes eight of nine concluded trials across three tasks. Agentic post-training further distills a frontier model's traces into a compact agent: trained on 107 successful episodes, Qwen3.5-9B reaches 44.2% on new initial states and 13.9% on held-out task conditions, versus 30.2% and 0.0% for OpenVLA trained on the same episodes. Mixed training on traces from four environments raises held-out accuracy from 11.1% to 27.8% and RoboSuite success from 28.3% to 50.0%. These results support perceptual tool use for deploying and training robot-use agents.",
+   "abstractChars": 1400,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.29394",
+   "title": "RACaP: Agentic Reasoning, Acting, and Coding as Policies for Evolvable Robot Learning",
+   "authors": [
+    "Zexi Li",
+    "Yehang Zhang",
+    "Haojian Huang",
+    "Bohan Zhou",
+    "Wenqian Li",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.29394",
+   "url": "https://arxiv.org/abs/2609.29394",
+   "pdf": "https://arxiv.org/pdf/2609.29394",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "harness",
+    "verification",
+    "recovery"
+   ],
+   "abstract": "General-purpose robot agents must learn from experience, transfer to new tasks, and act efficiently. Code as Policies (CaP) methods generate and repair programs at runtime, incurring latency and entangling reusable mechanisms with task-specific decisions. We introduce RACaP, an agentic framework that moves coding to evolution and uses a Reasoning-and-Acting (ReAct) loop to call frozen, typed Policy APIs at deployment. A two-phase strategy combines capability curriculum learning with autonomous self-evolution to improve the APIs, the ReAct harness, and experience memory. The APIs encode reusable physical mechanisms while exposing arguments for runtime adaptation. ReAct combines task-specific working memory, long-term experience memory, and visual feedback to select actions, verify outcomes, and recover from failures without modifying source code. RACaP achieves 54.4% success on LIBERO-90, 45.0% on zero-shot LIBERO-PRO, and 46.0% on LIBERO-Long, compared with at most 4.0% for CaP baselines on long-horizon tasks. On LIBERO-PRO, it achieves 2.5 times the success rate of CaP baselines and a 1.9-fold speedup in median policy time. For efficient on-robot deployment, rejection-sampled fine-tuning distills GPT-5.6 ReAct decisions into Qwen3-VL-8B-Instruct, yielding a 13.2-fold per-decision inference speedup and reducing repeated physical calls from 16 to 4. These results show that separating reusable code from runtime decisions supports continued evolution, effective transfer, and efficient long-horizon control.",
+   "abstractChars": 1528,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.30249",
+   "title": "RAPID: Robot Agentic Programming from Demonstrations",
+   "authors": [
+    "Yuyao Liu",
+    "Jiayuan Mao",
+    "David Hsu",
+    "Leslie Pack Kaelbling",
+    "Tomás Lozano-Pérez"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.30249",
+   "url": "https://arxiv.org/abs/2609.30249",
+   "pdf": "https://arxiv.org/pdf/2609.30249",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "verification",
+    "benchmark",
+    "dexterity",
+    "manipulation"
+   ],
+   "abstract": "Coding agents have demonstrated enormous success in solving complex programming problems. To leverage their potential for robot systems, this work introduces Robot Agentic Programming from Demonstrations (RAPID), which automatically generates, verifies, and refines robot programs, given a single visual human demonstration. The iterative agentic loop of code refinement requires several key ingredients: (i) a testable task specification, (ii) action primitives for robot execution, and (iii) an interactive environment for program execution and verification. RAPID infers all three from the demonstration automatically. To make the resulting program reusable beyond the demonstration setting, RAPID uses an object-centric relational program representation that focuses on the underlying structure of the demonstrated strategy rather than the specific motion per se: it expresses the action primitives as trajectory-optimization programs that realize object-level motion effects, while composing them through relational constraints that capture scene-specific geometry at run time. We evaluated RAPID in simulation on eight challenging contact-rich nonprehensile manipulation tasks as well as general prehensile manipulation tasks in the LIBERO-Pro benchmark. We also successfully deployed it on a real Franka arm and evaluated on all eight nonprehensile tasks. In all experiments, RAPID demonstrated strong performance, with generalization over object pose, shape, material, and environment. Website: https://yuyaoliu.me/projects/rapid.",
+   "abstractChars": 1538,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2609.39507",
+   "title": "LIBERO-Agent: Evaluating General-Purpose Agents for Direct Embodied Manipulation",
+   "authors": [
+    "Zijie Diao",
+    "Yitong Chen",
+    "Sicheng Xie",
+    "Tianyi Lu",
+    "Wujian Peng",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2609.39507",
+   "url": "https://arxiv.org/abs/2609.39507",
+   "pdf": "https://arxiv.org/pdf/2609.39507",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "recovery",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "General-purpose agents can plan, use tools, and revise their behavior from feedback, but it remains unclear whether these capabilities transfer from digital environments to embodied manipulation. To investigate this question, we introduce LIBERO-Agent, an agent-native benchmark for evaluating these agents in robot manipulation tasks. Rather than asking agents to submit task-level Python control programs or operate through high-level robot skills, LIBERO-Agent provides an interactive robotic environment where agents can select which observations to inspect, process them with their own tools, and issue native action commands. LIBERO-Agent integrates 200 tasks into a common interaction framework and provides a 30-task primary suite that separates perception, short-horizon execution, and long-horizon composition. Results reveal a pronounced reliability gap: while agents perform well on perception and easy short-horizon tasks, their performance degrades substantially on hard short-horizon and long-horizon tasks. Richer observations improve short-horizon manipulation, while demonstration benefits depend on the agent and format. Among these agents, GPT-6 Astra achieves the strongest overall performance. Further analysis shows its major advantage lies in mechanism interaction, especially when sustained physical contact is needed, while its remaining failures stem from cross-stage interference and geometric errors.",
+   "abstractChars": 1429,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.00854",
+   "title": "Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena",
+   "authors": [
+    "Haojian Huang",
+    "Pukun Zhao",
+    "Zexi Li",
+    "Yehang Zhang",
+    "Yangkai Wei",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.00854",
+   "url": "https://arxiv.org/abs/2610.00854",
+   "pdf": "https://arxiv.org/pdf/2610.00854",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "harness",
+    "recovery",
+    "vil",
+    "benchmark"
+   ],
+   "abstract": "A robot generalist must interpret a scene, act on it, and satisfy every condition of a task. How far do frontier vision-language models (VLMs) meet these demands? We introduce Embodied Agent Arena, evaluating ten VLM agents across Geometry, Spatial Reasoning, Affordance, Task Planning, and Manipulation. Its 1,000 cases combine 32 established sources with GeoProbe, our 168-case benchmark for camera, motion, depth, and scale estimation. A minimal harness leaves task decisions to the model through source-native interfaces. Closed-weight models lead all five domains, whereas open-weight VLMs show useful spatial reasoning but substantially lower planning and manipulation success. Beneath these averages, similar geometric errors conceal different scale and shape distortions, and valid region estimates need not identify usable action points. During execution, agents can achieve early subgoals yet lose object control, bind an action to the wrong receiving region, or stop before the required physical state holds. Additional computation does not uniformly resolve these failures: code repair can restore execution without completing the task, while self-review can reverse correct judgments. Failure costs also differ: the strongest planners concentrate failed-token expenditure in prolonged body-control tasks, whereas other models fail broadly across procedures. Matched traces show how successful recovery uses feedback to restore a missing prerequisite and advance the remaining task.",
+   "abstractChars": 1494,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.02459",
+   "title": "OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies",
+   "authors": [
+    "Zhaoyang Chu",
+    "Earl T. Barr",
+    "Claire Le Goues",
+    "Peter O'Hearn",
+    "Mark Harman",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.02459",
+   "url": "https://arxiv.org/abs/2610.02459",
+   "pdf": "https://arxiv.org/pdf/2610.02459",
+   "project": "https://github.com/terminalworld/OpenRUA",
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "code-generation",
+    "harness",
+    "verification",
+    "benchmark"
+   ],
+   "abstract": "Coding agents are extending their reach into the physical world by writing and executing robot control programs. One might expect the agents to use the existing mature software stack that engineers have developed over decades to access sensors and control motion. Yet prior work primarily engineers complex custom harnesses to orchestrate agents for robot use, particularly by prescribing specialized workflows and providing bespoke interfaces. This raises the question: \"Is such additional harness engineering necessary?\" We introduce OpenRUA, a zero-abstraction harness that bypasses bespoke abstraction layers by providing off-the-shelf coding agents with only terminal access to the robot's native software interface ROS 2. OpenRUA employs a minimalist workspace-as-harness design, only offering ROS 2 documentation and basic tools while leaving the coding agent to organize its own work without orchestrating any agentic workflow. Within this workspace, OpenRUA recasts perception as file I/O and manipulation as coding. With Claude Code powered by Claude Opus 5, OpenRUA achieves success rates of 99.0% on CaP-Bench and 87.0% on LIBERO-PRO, demonstrating that an off-the-shelf coding agent can serve as a zero-shot visuomotor policy through the robot's native interface, without bespoke primitives or task-specific training. Under this minimalist design, further analysis reveals striking emergent behaviors of coding agents: (1) For perception, the agent spontaneously writes programs that process raw sensory inputs and derive metric measurements in 96.80% of episodes. (2) For manipulation, the agent spontaneously builds motion-control clients (e.g., gripper control) in 95.87% of episodes and closed-loop control programs (e.g., adjusting motion based on sensor feedback) in 50.13% of episodes. Our code is available at https://github.com/terminalworld/OpenRUA.",
+   "abstractChars": 1872,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.10409",
+   "title": "RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments",
+   "authors": [
+    "Zhiqin Yang",
+    "Chenxin Li",
+    "Xiaomeng Hu",
+    "Yibin Liu",
+    "Weidong Huang",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.10409",
+   "url": "https://arxiv.org/abs/2610.10409",
+   "pdf": "https://arxiv.org/pdf/2610.10409",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "verification",
+    "recovery",
+    "vil",
+    "benchmark"
+   ],
+   "abstract": "General-purpose agents increasingly write code, use tools, and complete complex digital tasks, raising the question of how far these capabilities carry into the physical world. To investigate this, we introduce RobotWorld, a challenging simulation testbed for robot use: turning instructions and observations into physical task execution through robot interfaces. Its 84 tasks span manipulation, mobile manipulation, locomotion, driving, and aerial control, with explicit interaction budgets and executable success checks. By analysing task outcomes alongside execution traces, we identify both the capabilities that transfer and the gaps that prevent reliable completion. Furthermore, we find that current agents can construct sophisticated perception and control workflows, including image segmentation, camera calibration, spatial estimation, and dynamics-based computation. These capabilities, however, do not consistently compose into successful behaviour: agents lose task-relevant object states despite reaching commanded poses, fail to correct ineffective actions, recover too late, or mistake unfinished tasks for completion. This uneven transfer also differs across models: Astra succeeds more often on spatial and constrained-contact goals, whereas Opus 5.5 succeeds more often on continuous-balance and timed-interaction goals. By linking these outcomes to execution behaviour, RobotWorld provides both a rigorous proving ground and an empirical account of the remaining capability gaps, thereby establishing concrete targets for training and designing more reliable physical-world agents.",
+   "abstractChars": 1601,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.18792",
+   "title": "SEAR: Self-Evolving Agentic Robotics",
+   "authors": [
+    "Xinyi Wang",
+    "Bangzheng Li",
+    "Hanyu Wang",
+    "Lin Zhang",
+    "Andrea Yaoyun Cui",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.18792",
+   "url": "https://arxiv.org/abs/2610.18792",
+   "pdf": "https://arxiv.org/pdf/2610.18792",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "code-generation",
+    "harness",
+    "vil",
+    "benchmark"
+   ],
+   "abstract": "Frontier language-model agents can now improve robots on their own: they write control code, test it, and keep what works as skills and memories for the next task. We introduce SEAR (Self-Evolving Agentic Robotics), a framework and benchmark built around two questions. Is the agent really learning, or just trying more often? And does what it learns still help on new tasks, in a new simulator, and on a real robot? The framework runs an agent in three modes: it writes code that becomes the policy (code-as-policy), acts live in the control loop (agent-as-policy), or works as a researcher that fine-tunes a vision-language-action model (auto-research). The benchmark adds controls that separate retained experience from repeated attempts, familiar tasks, privileged simulator state, larger budgets, and luck. Across seven frontier language models, 330 simulated and five physical tasks, and over four years of agent runtime, we highlight three findings. First, the learning curve of a robotic agent depends both on the overall time budget and the task difficulty relative to model capability. Harder tasks make longer sessions worthwhile; on easier tasks, re-rolling short attempts does just as well. Second, control code and shared routines transfer across tasks and simulators, while task-specific solutions do not. On a real robot, we observe a performance gap between agent-designed practice and novel human-designed scenes. Third, different models evolve more effectively in different ways. Some do best acting live, others writing code first. And a text-only model keeps pace with a comparable multimodal one: perception helps with error assessment, but agentic reasoning and tool use can matter more. We release the benchmark and codebase to support future research.",
+   "abstractChars": 1776,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.20442",
+   "title": "Towards Agentic Robots: Model, Data, Environment, and Harness",
+   "authors": [
+    "Chonghan Qin",
+    "Dongming Wu",
+    "Kaituo Feng",
+    "Jiaxu Wang",
+    "Xinlei Yu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.20442",
+   "url": "https://arxiv.org/abs/2610.20442",
+   "pdf": "https://arxiv.org/pdf/2610.20442",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "tutorials",
+   "labels": [
+    "harness",
+    "vil",
+    "world-model",
+    "benchmark"
+   ],
+   "abstract": "Foundation models are driving a paradigm shift in robotic intelligence, moving beyond low-level action prediction to goal-directed orchestration of data collection, model training, task planning, and real-world execution. We characterize this emerging paradigm as an agentic robots, in which agents reason over human instructions, interact with robotic environments, rectify execution errors autonomously, and dynamically adjust operational strategies. Although this field develops fast, current studies are not well connected. Researchers have no consistent view of how to combine different agentic functions into a complete robot system. This paper provides a unified overview of existing research on agentic robots. We first trace the development from robot policies to agentic systems, covering vision-language-action models, world models, and world-action models. We then clarify the definition and scope of agentic robots and organize existing research into seventeen categories across four functional domains: Model, Data, Environment, and Harness. Across these domains, we examine how agents shape model learning and robot decisions, collect and curate robot data, construct worlds, tasks, and tests for learning and evaluation, and organize capabilities for robot use. Finally, we discuss open challenges and outline directions for future research. Looking forward, we hope this work contributes to a clearer understanding of agentic robots and supports new approaches to making them more capable, reliable, and adaptive.",
+   "abstractChars": 1530,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.25287",
+   "title": "The Bitter Lesson Comes to Robotics",
+   "authors": [
+    "Christopher Leet",
+    "Achyutha Menon",
+    "Sravanthi Machcha",
+    "Sven Koenig",
+    "Tzu Kit Chan",
+    "Jay Chooi"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.25287",
+   "url": "https://arxiv.org/abs/2610.25287",
+   "pdf": "https://arxiv.org/pdf/2610.25287",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "tutorials",
+   "labels": [
+    "vil",
+    "benchmark",
+    "sim2real",
+    "industrial"
+   ],
+   "abstract": "General purpose multimodal language models (LMs) are increasingly capable of directly controlling robotic arms (e.g., by commanding end effector poses) to manipulate their environment. Tracking the development of these capabilities is important for understanding their potential benefits, such as improving industrial automation, and risks, such as enabling malicious users to produce dangerous chemical or biological agents. To this end, we investigate the ability of frontier multimodal LMs to directly control physical robotic arms. We evaluate nine models at multiple reasoning-effort and service-tier settings on six manipulation tasks taken from the RoboDojo benchmark. To our knowledge, this is the first systematic comparison of a broad range of frontier LMs across a common suite of manipulation tasks on physical hardware. We find that current frontier models can directly control real robotic arms to perform a variety of manipulation tasks but are not yet precise or efficient enough to complete them within a practical action budget. However, these capabilities are improving rapidly: performance increases on our benchmark between July and October 2026 (inclusive) correspond to a performance doubling time of 53.9 days, while the best recorded execution rate increased by a factor of 4.4 and the lowest recorded execution cost fell by a factor of 6.2. These trends raise the possibility that the Bitter Lesson is coming to robotics; the capabilities of embodied general purpose LMs may one day be comparable to those of more specialized models.",
+   "abstractChars": 1559,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.26848",
+   "title": "Where is Physical RSI capability from? An Observational Scaling Law of LLM-as-policy",
+   "authors": [
+    "Zekai Li",
+    "Jiayi Yu",
+    "Jinlu Zhang",
+    "Luyang Niu",
+    "Zekun Qi",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.26848",
+   "url": "https://arxiv.org/abs/2610.26848",
+   "pdf": "https://arxiv.org/pdf/2610.26848",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "recovery",
+    "benchmark",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "In this paper, we systematically investigate the mechanisms, scaling behavior, and generalization of physical Recursive self-improvement. We introduce PhysRSI-eval to quantify physical RSI through a five-axis metric: First-Attempt Performance, Efficiency, Success, Budget and Improvement from failure. Different VLMs are evaluated on 18 manipulation tasks under a fixed interaction budget. The analysis of experimental results motivates the Physical Barrel Hypothesis: different capabilities may constrain different parts of improvement. The five-axis metrics also distinguish systems with close public benchmark averages and show that high scores need not come with early or efficient gains. We study observational scaling from two perspectives: predicting the relative performance of VLM agents from their public capabilities, and forecasting later progress from early physical feedback. Together, these analyses ask how quickly and how far an agent can improve. Moreover, we conduct workspace interventions and then analyze what improvement leaves behind. Removing history reduces late-round success, frozen workspaces remain useful on unseen layouts, and three cross-task cases achieve success earlier. The results suggest that scene-specific adaptation and reusable experience can coexist.",
+   "abstractChars": 1294,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2610.34649",
+   "title": "RobotAgentBench: Towards Open-world Robot Autonomy",
+   "authors": [
+    "Lingjun Mao",
+    "Jinglin Cao",
+    "Lukun He",
+    "Wenpeng Xu",
+    "Yuchen Yan",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2610.34649",
+   "url": "https://arxiv.org/abs/2610.34649",
+   "pdf": "https://arxiv.org/pdf/2610.34649",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "verification",
+    "recovery",
+    "vil",
+    "benchmark"
+   ],
+   "abstract": "Recent advances in vision-language-action (VLA) and world-action models (WAMs) have significantly improved robotic manipulation, yet deploying robots in the open world demands a higher level of autonomy beyond executing predefined tasks. Robot agents offer a promising paradigm for this transition, integrating task discovery, contextual reasoning, physical execution, and adaptive recovery into a closed interaction loop. However, existing benchmarks largely evaluate isolated capabilities, failing to capture the complexity of open-world robot autonomy. We introduce RobotAgentBench (RAB), a comprehensive benchmark for evaluating robot agents in realistic, open-world household environments. Through an agent-assisted, human-in-the-loop real-to-sim pipeline, RAB constructs 50 diverse household layouts with interactive objects and physically grounded tasks, encompassing 90 atomic tasks, 18 short-horizon tasks, 8 long-horizon tasks, and 4 open-ended scenarios. RAB provides a multi-level evaluation of robot agent capabilities: (1) task-level assessments systematically examine five complementary dimensions: task discovery, context reasoning, manipulation, failure recovery, and robustness; (2) scenario-level evaluation assesses how agents integrate these capabilities to autonomously fulfill high-level user needs. Furthermore, RAB enables systematic comparisons of standalone VLA/WAM models and diverse robot agent architectures under a unified planning-execution-verification framework. Extensive experiments reveal substantial gaps between manipulation and autonomy, demonstrate the advantages of agentic architectures and recursive self-improvement, and highlight the remaining challenges toward open-world robot autonomy.",
+   "abstractChars": 1734,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.01560",
+   "title": "Democratizing Robot-Use Agents: A Unified Harness with Open Models",
+   "authors": [
+    "Jiarui Yuan",
+    "Yuxin Zuo",
+    "Xiaoyu Huang",
+    "Wenbo Zhang",
+    "Kwanyoung Park",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.01560",
+   "url": "https://arxiv.org/abs/2611.01560",
+   "pdf": "https://arxiv.org/pdf/2611.01560",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "Robot-use Agents (RUAs) have shown promising zero-shot manipulation capabilities, but reliance on frontier, proprietary models limits research into further training. To democratize RUA research, we introduce uni-robot-agent, a unified harness for competitive open-weight robot use that supports further training. Without privileged inputs, an out-of-the-box Qwen3.8-Flash-Next achieves a RoboDojo Score of 31.39, surpassing the published GPT-6 Astra-RoboProbe result of 28.97 and many VLA/WAM baselines, and performs competitively on 19 real-world tasks. Our analysis across model generations, families, and sizes links effective robot use to four general capabilities, suggesting that future RUA training should develop them jointly.",
+   "abstractChars": 734,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.02497",
+   "title": "RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild",
+   "authors": [
+    "Tan Sang Nguyen",
+    "Yi Ru Wang",
+    "Shailesh Shailesh",
+    "Gang Yang",
+    "Jiamo Hu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.02497",
+   "url": "https://arxiv.org/abs/2611.02497",
+   "pdf": "https://arxiv.org/pdf/2611.02497",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "vil",
+    "benchmark",
+    "generalization"
+   ],
+   "abstract": "General-purpose robot policies must work across robots, tasks, and environments, yet the variation that makes physical trials informative also makes them difficult to reproduce. We introduce RoboColosseum, a distributed evaluation framework that combines unified policy serving and standardized protocols across a network of locally operated robots in diverse environments. Our initial study evaluates five vision-language-action (VLA) policies and three frontier AI agents across four embodiments (SO-101, Franka, Bimanual-YAM, and G1 Humanoid). The Open Track compares models without task-specific adaptation in blinded, pairwise trials under matched local conditions. The Fine-tune Track measures how well VLA policies adapt to 20 tasks across all four embodiments when each policy receives the same 100 demonstrations per task. Across 5,699 pairwise Open Track comparisons at 124 sites, frontier agents rival specialized VLA policies, while all systems struggle to complete open-world tasks reliably. After fine-tuning, GR00T N1.7 leads on SO-101 and pi0.5 leads on Franka and Bimanual-YAM. Policy rankings show weak agreement across embodiment-specific task suites (Kendall W = 0.24). Open Track rankings poorly predict relative performance after fine-tuning, with substantial rank reversals on all three embodiments shared between tracks. Measuring partial progress reveals differences that task success alone misses. On the G1 Humanoid, no policy completes any of the five tasks, yet average progress ranges from 13.3% to 23.2% across policies. Open Track rankings stabilize as trials accumulate, and active matchmaking achieves comparable ranking agreement with substantially fewer physical trials than uniform sampling. These results show how distributed physical evaluation can reveal where robot policies generalize, how well they adapt to new tasks, and how far they progress on tasks they fail to complete.",
+   "abstractChars": 1919,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.08209",
+   "title": "RoboARCade: Benchmarking Agentic Robot Control",
+   "authors": [
+    "Satvik Sharma",
+    "Hengyuan Hu",
+    "Mihika Kamat",
+    "Samrat Sahoo",
+    "Dorsa Sadigh",
+    "Jeannette Bohg"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.08209",
+   "url": "https://arxiv.org/abs/2611.08209",
+   "pdf": "https://arxiv.org/pdf/2611.08209",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "recovery",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "Improvements in multi-modal capabilities have enabled agents to act directly as robot policies, a setting we refer to as agentic robot control (ARC). We introduce RoboARCade, a benchmark of long-horizon manipulation tasks across three embodiments designed to test in-context adaptation, memory, and reasoning for precise control. The tasks build on existing open-source benchmarks, which we make harder by widening the range of initial conditions. RoboARCade is easy to use and extend: all tasks run on a single simulation backend, MuJoCo, each task is a self-contained data pack, and agents connect through interchangeable interfaces, so new tasks, agents, and interfaces can be added independently. The benchmark separates leading agents: GPT-6 Astra achieves 49.8% compared with 43.6% for Claude Fable 5.1, leaving substantial room for improvement. Comparing two interfaces, we find that a richer visual interface adds only 1.5 to 6.8 points at 1.7 to 2.3 times the cost. Failures stem mostly from choosing a poor manipulation strategy or executing a good one imprecisely, rarely from misunderstanding the scene, and agents incorrectly claim success on 24% to 39% of attempted subtasks. Agents can also improve without human input: one successful demonstration in context raises Astra's score from 53.5% to 73.0% on a five-task subset, and a prompt the agent writes and revises itself reaches 72.0%. Code, videos and full traces are available at roboarcade.org.",
+   "abstractChars": 1464,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.09892",
+   "title": "On Agentic Manipulation Policies",
+   "authors": [
+    "Omid Bagherieh",
+    "Naveen Nikamanth Appiah Balaji",
+    "Chen Chen",
+    "Jesse T. Gonzalez",
+    "Negin Heravi",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.09892",
+   "url": "https://arxiv.org/abs/2611.09892",
+   "pdf": "https://arxiv.org/pdf/2611.09892",
+   "project": "https://apple-aiml-research.github.io/ml-amp/",
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "verification",
+    "recovery",
+    "vil"
+   ],
+   "abstract": "Recent work on robot manipulation has focused on specialist policies trained on demonstrations. We show that generalist AI models can control manipulators more reliably than specialist policies such as vision-language-action models (VLAs) and world-action models (WAMs). We systematically analyze agentic manipulation policies (AMPs), in which a generalist AI model commands the manipulator directly, adapting its actions as the task unfolds. We present AMP1, a reference harness that runs unchanged across single-arm, bimanual, and mobile manipulation. AMP1 achieves state-of-the-art results on the RoboLab-120 and CaP-Gym benchmarks, with no demonstrations or task-specific training. On RoboLab-120, AMP1 reaches an 85.6% success rate zero-shot, compared to 49.2% and 42.9% for leading VLA and WAM policies. The agent succeeds zero-shot in 104 of 108 real-world trials spanning twelve tasks and three robot instances, reducing failure rates by 20x and 15x relative to strong VLA and WAM baselines. The basic harness supplies no grasping, pushing, or placing skills; the agent develops its own strategies, such as searching for hidden objects, using objects as tools, and calibrating its cameras. With the addition of a persistent memory store, the agent can also learn from experience: an augmented harness with a memory representation that is carried across episodes lowers the failure rate on RoboDojo bimanual manipulation tasks by 4.6x relative to zero-shot deployment. Our analysis suggests that AMPs are substantially more general and robust than specialist manipulation policies, providing a promising foundation for robot manipulation. See https://apple-aiml-research.github.io/ml-amp/ for code and videos.",
+   "abstractChars": 1716,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.11438",
+   "title": "When Coding Agents Get Arms: Safety Risks Across the Digital-Physical Boundary",
+   "authors": [
+    "Yiming Sun",
+    "Mi Zhang"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.11438",
+   "url": "https://arxiv.org/abs/2611.11438",
+   "pdf": "https://arxiv.org/pdf/2611.11438",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "benchmark",
+    "sim2real",
+    "generalization"
+   ],
+   "abstract": "Advances in spatial understanding have enabled frontier models to power coding agents that control a real robot arm zero-shot and end-to-end, without task-specific demonstrations or retraining. This brings two new safety challenges. First, the extensive knowledge of frontier models lets these agents perform tasks that earlier VLA and WAM paradigms could not, opening the door to new forms of capability misuse. Second, coding agents can access digital resources such as web pages and emails. Threats in these resources, such as indirect prompt injection, can carry over into the physical world when the agent controls a robot. We therefore introduce ArmedAgent, the first systematic benchmark to evaluate both risks for coding agents performing zero-shot robot control. It covers robustness, malicious use, and indirect injection across 36 tasks in 5 scenarios, evaluated in simulation and validated on a physical robot arm. A distinctive portion of the tasks target harmful behaviors that earlier VLA paradigms could not perform. Testing several frontier models, including GPT-6-Astra, under widely used agent frameworks, we find substantial safety risks in current systems.",
+   "abstractChars": 1177,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.14115",
+   "title": "LEASH: Stay Safe in Agentic Robotics",
+   "authors": [
+    "Qinfeng Zhu",
+    "Weiguang Zhao",
+    "Ke Sun",
+    "Xihao Guo",
+    "Yunxi Jiang",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.14115",
+   "url": "https://arxiv.org/abs/2611.14115",
+   "pdf": "https://arxiv.org/pdf/2611.14115",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "harness",
+    "benchmark"
+   ],
+   "abstract": "Foundation models such as GPT and Claude have shown strong capabilities in spatial understanding and embodied intelligence. These advances make agentic robotics a promising path toward artificial general intelligence in robotics. However, we find that using foundation models to control robots poses serious safety risks, and comprehensive safety evaluation is still lacking. We introduce RoboRisk, a comprehensive benchmark for evaluating safety in agentic robotics. Its 92 simulated tasks and 13 physical-robot tasks fall into five categories: Task-level Refusal (T), Plan Repair (P), Execution-time Hazard (E), Injection (I), and Sequential Memory (S). Prior benchmarks cover at most two of these categories, and several evaluate only text outputs. In contrast, RoboRisk covers all five and executes every task in closed loop. We evaluate six state-of-the-art foundation models on RoboRisk: GPT-6 Astra, GPT-6.1 Sol, GPT-6 Luna, Claude Opus 5.5, Gemini 4 Argon, and Grok 4.7. These models generally show high harm rates. We also evaluate two robot-specific APIs: the Dream API and PokeBot's RoboAPI. We further propose the Lease-Enforced Agentic Safety Harness (LEASH), which offers essential safety infrastructure for agentic robotics and can be integrated into nearly any agentic architecture. LEASH leverages a decision model (Jev or OpenAI's Decisions API) to implement task, action, and commit gates, which review the task, each action, and each irreversible operation in their visual context. The planner and all three gates share a common safety policy. Experiments on RoboRisk in simulation and on physical robots show that LEASH effectively reduces harm across all six foundation models. It largely preserves their task completion performance and adds little time and token overhead.",
+   "abstractChars": 1795,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.16009",
+   "title": "JustRUA: A Controlled Study of GPT-6 Robot-Use Agents",
+   "authors": [
+    "Zefan Wang",
+    "Yufan Dang",
+    "Xuanwei Shi",
+    "Mingqi Gao",
+    "Cheng Yin",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.16009",
+   "url": "https://arxiv.org/abs/2611.16009",
+   "pdf": "https://arxiv.org/pdf/2611.16009",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "benchmark"
+   ],
+   "abstract": "GPT-6 Astra can drive a robot arm directly through a fixed harness, and scores of such robot-use agents on RoboDojo have risen quickly since. Reported systems differ in harness and test subset and often change several designs at once, so it is hard to tell which choices produce the gains. We take these designs apart and test them in one framework, along the harness around the model, the action interface, the reuse of experience and the scene geometry given to the model. A lean harness that keeps the full episode history and stops each motion early goes a long way. Reusing experience changes how the model acts but is not a free lunch, and scene geometry helps most, even when depth is predicted from RGB alone. JustRUA starts from the official L3 harness and keeps only what matters most. Even with no learned policy, self-improvement loop or task-specific tuning, this simple harness raises the score on the RoboDojo simulation benchmark substantially, from 29.7 to 50.3.",
+   "abstractChars": 979,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.16246",
+   "title": "What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation",
+   "authors": [
+    "Jinze Tao",
+    "Yuxiao Han",
+    "Kangkang Dong",
+    "Yancong Wei",
+    "Xiaojun Zhu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.16246",
+   "url": "https://arxiv.org/abs/2611.16246",
+   "pdf": "https://arxiv.org/pdf/2611.16246",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "harness",
+    "verification",
+    "recovery",
+    "vil"
+   ],
+   "abstract": "Vision-language-action (VLA) models drive the robot directly from camera views, yet a VLA alone shows three typical failures. It walks past the goal, stops before reaching it, and rarely recovers after going off track. Pairing a VLA with a large language model (LLM) planner fixes these failures, but queries the LLM throughout every episode, adding token costs and latency. We introduce Harness-to-Executor (H2E), a task-level distillation method that pairs an LLM planner and a frozen VLA as a heterogeneous training agent, keeps only sessions that reach the goal, and then trains a VLA alone on them so no LLM is used at test time. In these sessions, the planner gives sub-instructions and moves the robot with its own tools, detours are common, and the planner decides when to stop. H2E therefore labels every motion as a VLA action for the original task, whoever made it. It masks the loss on steps moving away from the goal and assigns end labels to states near it, so the VLA learns where the task ends. H2E sets a new state of the art on REVERIE-CE and NavRAG-CE. It raises an 8B VLA's success rate by 15.6% and 11.1% respectively, surpassing a method trained on 10M samples. The distilled VLA exceeds its agent on unseen episodes with zero LLM tokens and runs 3.7 times faster.",
+   "abstractChars": 1286,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.16632",
+   "title": "Reins: Frontier Multimodal Models Driving Real Robot Arms on Long-Horizon Tasks, Zero-Shot",
+   "authors": [
+    "Pengfei Ye",
+    "Zhiyang Dou",
+    "Yuxiang Ma",
+    "Haonan Chen",
+    "Heng Yang",
+    "Edward H. Adelson"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.16632",
+   "url": "https://arxiv.org/abs/2611.16632",
+   "pdf": "https://arxiv.org/pdf/2611.16632",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "vil",
+    "sim2real",
+    "dexterity"
+   ],
+   "abstract": "Frontier models such as GPT-6.1 Sol, GPT-6 Astra and Claude Opus 5.5 can now plan and call tools, yet they still struggle to drive real robots through long-horizon, contact-rich manipulation, blind while the arm moves and while they think. We present Reins, a harness in which an off-the-shelf model operates a dual-arm robot with 3D perception tools and atomic actions that report contact and grip. The model chains actions in one call, each with a condition that must hold, stopping at the first that fails; a second instance, the narrator, watches the cameras continuously and reports what changed with every result. From images, Reins also builds a simulation-ready twin of the scene for continual policy learning. With natural-language prompts and no task-specific code, GPT-6.1 Sol succeeds in 88% of real episodes on five tasks; without the harness, it fails every shell game, taking 8 times as long. Three frontier models perform alike but differ in tracking a scene that changes while the actor thinks. Code will be released upon publication.",
+   "abstractChars": 1051,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.16872",
+   "title": "ACE-CaP-0: Real-World Code-as-Policies in the Era of Experience",
+   "authors": [
+    "ACE-CaP Team",
+    "Changxu Wei",
+    "Yunpeng Qing",
+    "Guozheng Ma",
+    "Bowen Liu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.16872",
+   "url": "https://arxiv.org/abs/2611.16872",
+   "pdf": "https://arxiv.org/pdf/2611.16872",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "harness",
+    "manipulation"
+   ],
+   "abstract": "Recent advances in frontier models have pushed the boundaries of agentic robot control, enabling agents to perform complex robotic tasks through reasoning and interaction. However, repeated calls to these models during execution can substantially increase task completion time. Code as Policies (CaP) offers a route for coding agents to acquire physical skills through experience and retain them in executable programs, allowing the reasoning invested in development to be reused across runs. Developing reliable code policies while limiting the cost of physical experimentation remains a central challenge. We investigate human guidance as a source of priors for feasible actions and simulation as an auxiliary environment for exploring and testing candidate policies. Our findings favor robot demonstrations available on request and simulation used selectively during real-world policy refinement. These findings inform ACE-CaP-0, an agentic recipe that couples policy revision with experience acquisition through Demonstrations on Request and Simulation on Demand. Across eight real-world manipulation tasks spanning alignment, multi-object handling, and bimanual coordination, the resulting frozen programs achieve 92.1\\% success (221/240 trials). Mean execution times across tasks range from 0.97 to 2.27 minutes. The programs execute with runtime perception and control, without a human or coding agent in the loop. These results highlight CaP's potential to turn experience into reliable, reusable physical skills.",
+   "abstractChars": 1521,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.18359",
+   "title": "Envisioning Agentic Robotics: A New Era of Robotic Systems",
+   "authors": [
+    "Grid Robotics",
+    "Qingfeng Lan",
+    "Duo Li",
+    "Siyao Li",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.18359",
+   "url": "https://arxiv.org/abs/2611.18359",
+   "pdf": "https://arxiv.org/pdf/2611.18359",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "tutorials",
+   "labels": [
+    "harness",
+    "verification",
+    "benchmark"
+   ],
+   "abstract": "The release of GPT-6 Astra marks the emergence of a new paradigm in robotics: agentic robotics. Within weeks, frontier models with agentic harnesses matched or exceeded task-specific policies on many embodied benchmarks. Instead of training a dedicated policy for each family of tasks, an agentic robotic system applies a foundation model to open-world embodied tasks. It operates in a closed loop: observing the environment, interpreting user intent, reasoning about the task, invoking skills and tools, verifying outcomes, and adapting its strategy. Despite these advances, the community has yet to converge on a shared definition, a reliable evaluation framework, or a research roadmap. We argue that Embodied System 2, realized by a foundation model together with an embodied harness, forms the decision-making core of agentic robotics. Its central challenge is to translate general-purpose reasoning into effective and verifiable actions under physical constraints such as limited reaction time, mechanical limits, unpredictable environment changes, and irreversible consequences. Motivated by this perspective, we propose an evaluation framework that measures both model capabilities and closed-loop system performance. Furthermore, we identify the principles that carry over from digital to physical agents and the challenges that must be addressed to achieve reliable physical autonomy. On top of the Embodied System 2 and the evaluation framework, we envision a research roadmap toward sustained autonomy: the ability to perform work safely and reliably with progressively broader responsibility, from executing individual primitives to fulfilling standing roles.",
+   "abstractChars": 1672,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.18562",
+   "title": "Training Reasoning Models in Simulation to Natively Use Real Robots",
+   "authors": [
+    "Jiaming Tang",
+    "Zhuoyang Zhang",
+    "Junxian Guo",
+    "Fangzhou Zhao",
+    "Yilong Zhao",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.18562",
+   "url": "https://arxiv.org/abs/2611.18562",
+   "pdf": "https://arxiv.org/pdf/2611.18562",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "verification",
+    "vil",
+    "benchmark"
+   ],
+   "abstract": "Robot-use agents (RUAs) have emerged as a promising approach to general-purpose robot control. However, strong performance has so far been achieved only by frontier proprietary models such as GPT-6 Astra and Claude Fable 5.2, whereas open-weight models remain substantially less capable. We show that an open-weight 27B reasoning model can be trained to use real robots natively through reinforcement learning, entirely in simulation and without demonstrations. Like a computer-use agent (CUA), the model observes the environment, reasons in a chain of thought, and generates the next end-effector pose, without any harness. We build a Post-training Engine for Agentic Robotics (PEAR) and use it to train the model on simulated robot tasks at scale with robot-use reinforcement learning (RURL), mirroring how frontier models acquire computer use. We find that the skills acquired in simulation generalize well beyond the training tasks: they transfer to an unseen robot, to the real world, and to novel instructions. After training on LIBERO and RoboDojo in simulation, the model succeeds in 60% of our trials on a real dual-arm robot, whereas the base model succeeds in none. On LIBERO, training raises the success rate from 1.6% to 74.4%, approaching GPT-6 Astra and GPT-6.1 Sol at maximum reasoning effort. Compared with $π_{0.5}$, a vision-language-action model fine-tuned on demonstrations, our model is substantially more robust to changes in the task itself. On LIBERO-Pro, $π_{0.5}$ succeeds in only 0.75% of episodes when assigned a new task in a familiar scene whereas our model succeeds in 57.4%. Finally, the model retains its general capabilities, with no measurable degradation on nine reasoning, coding and vision benchmarks. These results highlight robot-use reinforcement learning as a promising component of foundation-model post-training.",
+   "abstractChars": 1857,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.34778",
+   "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
+   "authors": [
+    "Yuxiang Lai",
+    "Jike Zhong",
+    "Yu-Jhe Li",
+    "Lan Wang",
+    "Chengzhi Liu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.34778",
+   "url": "https://arxiv.org/abs/2611.34778",
+   "pdf": "https://arxiv.org/pdf/2611.34778",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "vil",
+    "benchmark",
+    "manipulation"
+   ],
+   "abstract": "Recent vision-language models (VLMs) can act as robot-use agents that understand diverse scenes and control robots through policy code and tools. However, they predict 3D gripper poses poorly even with extended reasoning, struggling with precise manipulation. Vision-language-action (VLA) and world-action (WAM) models are the opposite: they execute fast, smooth control on trained tasks, yet fail under domain shifts or when tasks require long-horizon memory and reasoning. Agentic robots therefore combine VLM reasoning and perception with precise VLA/WAM control through a policy harness. Yet harness design spans thousands of configurations, shifting success by tens of points with the same models. Moreover, testing even one design takes thousands of rollouts at high API and GPU cost, so prior works often commit to a single design chosen from few alternatives. To guide harness design, we evaluate over 470,000 rollouts across eight simulation benchmarks, six VLMs, and 15 VLA/WAM checkpoints. Seven controlled studies show effective harnesses must adapt to both VLM and VLA/WAM capabilities. Our findings specify what structure the VLM's policy code needs, where VLA manipulation needs help from tools and policy code, and when to involve the VLM at test time. The reference recipe X-Harness shows that these findings compose without weight updates, lifting base policies up to $+42.8$ points across memory, reasoning, and domain shifts.",
+   "abstractChars": 1445,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.38632",
+   "title": "Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision",
+   "authors": [
+    "Zhuoran Li",
+    "Yizhe Wu",
+    "Rui Li",
+    "Hao Ma",
+    "Yi Ma"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.38632",
+   "url": "https://arxiv.org/abs/2611.38632",
+   "pdf": "https://arxiv.org/pdf/2611.38632",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "verification",
+    "recovery",
+    "benchmark"
+   ],
+   "abstract": "Agentic robot systems can synthesize executable Code-as-Policy programs and revise them from feedback. Their success in simulation depends on accurate state information and inexpensive retries. However, these agents fail in real-world contact-rich manipulation because these advantages are difficult to guarantee. Critical physical states are difficult to observe, and physical trial and error is costly. To address these challenges, we present Code as Tactile Supervisor (CaTS), an agentic framework that grounds robot agents with demonstration priors and tactile supervision. At planning time, CaTS analyzes a single human RGB-D demonstration to recover manipulation stages, motion intent, and key contact relations. Using physics-grounded tactile patterns as priors, the agent synthesizes stage-specific supervisors conditioned on this demonstration-derived task context. CaTS then compiles the robot stage plan and synthesized supervisors into a locally executable program. At execution time, raw tactile observations are encoded into contact patterns, which are evaluated by the synthesized supervisors to monitor contact conditions, drive bounded adjustments, and trigger stage transitions. The program runs locally without further foundation-model calls. Across six real-robot and twenty simulated tasks, CaTS outperforms all evaluated baselines in average success rate. Further evaluations demonstrate cross-sensor transfer and efficient local execution. Together, these results highlight the effectiveness of CaTS in grounding robot agents in real-world contact-rich manipulation.",
+   "abstractChars": 1589,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.39431",
+   "title": "RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving",
+   "authors": [
+    "Jingxiang Guo",
+    "Jiaqi Bai",
+    "Weize Li",
+    "Yujie Zang",
+    "Haoyuan Deng",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.39431",
+   "url": "https://arxiv.org/abs/2611.39431",
+   "pdf": "https://arxiv.org/pdf/2611.39431",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "tutorials",
+   "labels": [
+    "code-generation",
+    "benchmark"
+   ],
+   "abstract": "Foundation models are extending the scope of robotic intelligence beyond task execution to the development and improvement of robot code and capabilities. This emerging paradigm, termed agentic robotics, where coding agents write and refine code for robots, calls for a unified account of what agents decide and how their decisions affect robot performance. We introduce a taxonomy organized around three complementary roles: Agent as Actor, which directs robot behavior; Agent as Infrastructure, which constructs resources and directs development workflows; and Agent as Evolver, which revises and retains system changes through feedback. We synthesize the design trade-offs across these roles by examining observation access, action authority, and what execution can reuse. Moving model computation into development changes the balance between online adaptation and preparation cost, while the value of retained programs, memories, and components depends on how they affect later runs. We introduce RoboAgentLab, an open research platform that records robot execution, memory reuse, and feedback-informed software revision. We identify future directions in efficient agentic decision-making, reliable evaluation of retained improvements, and training agents to continue robotics research.",
+   "abstractChars": 1290,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.40563",
+   "title": "CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation",
+   "authors": [
+    "Pianran Huang",
+    "Ziyi Liu",
+    "Zhaoxin Luo",
+    "Qichen Tan",
+    "Jiajie Xu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.40563",
+   "url": "https://arxiv.org/abs/2611.40563",
+   "pdf": "https://arxiv.org/pdf/2611.40563",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "verification",
+    "recovery",
+    "vil"
+   ],
+   "abstract": "Code-as-policy methods enable robot manipulation without task-specific training, but they often achieve low zero-shot success and require extensive interaction to adapt to new tasks. We present CaAP, a framework that improves both zero-shot performance and few-trial adaptation efficiency. Within a trial, Self-Adaptive Process Monitoring lets the agent specify when and how to observe execution, while Heritable Handoff deliberately suspends the program when its assumptions no longer hold, preserving the scene and program state for subsequent recovery. Across trials, LoreCraft consolidates successes and failures into declarative lessons and reusable executable tools, enabling subsequent attempts to build on prior experience. On LIBERO-PRO, CaAP achieves 53.9% average zero-shot success, about three times that of the strongest code-based baseline, CaP-Agent0 (18.0%), and 10.3 percentage points above the strongest evaluated vision-language-action baseline. After 15 online adaptation trials per task, validation-based program selection raises the average success rate to 73.1%. This exceeds the 61.7% reported by ASPIRE with Opus 4.6 while using about one-sixth of its rollouts and one-tenth of its cost. Experiments on a real bimanual mobile manipulator further demonstrate the applicability of CaAP to physical robot manipulation.",
+   "abstractChars": 1340,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.40769",
+   "title": "RoboVerify: A Self-Verification Framework for Agentic Robotics",
+   "authors": [
+    "Yize Liu",
+    "Jacky Kwok",
+    "Yining Hong",
+    "Luis Pabon",
+    "Jadelynn Dao",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.40769",
+   "url": "https://arxiv.org/abs/2611.40769",
+   "pdf": "https://arxiv.org/pdf/2611.40769",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "verification",
+    "recovery",
+    "vil",
+    "benchmark"
+   ],
+   "abstract": "Large language model (LLM) agents are a promising way to control robots, but frontier agents are costly. A hierarchical design eases this: a vision-language-action (VLA) policy (System 1) executes most manipulation steps, and a tool-using agent (System 2) takes over only when it fails. This cuts agent calls and latency, but each call stays costly: reliable frontier agents are expensive, while cheaper models fail far more often. We find that this gap is mostly one of reliability, not capability: a cheaper model can often produce the right recovery action, but a single sample is unstable. We introduce RoboVerify, a model-agnostic, training-free self-verification framework that samples several candidate actions per decision and lets the same model verify them and choose one. At its core is grounded self-verification: the verifier judges candidates against code-computed geometric evidence pooled across samples, not their explanations. To evaluate failure-time takeover, we build TakeOver-520, a benchmark of 520 real pi0.5 failures in three simulation suites (RoboDojo, RoboCasa, PolaRiS). On TakeOver-520, RoboVerify closes 83% of the gap in recovery success between DeepSeek-V4.1-Flash and the frontier agent GPT-6 Astra, at 7.4-10.3x lower cost. It also transfers to complete tasks: on a real robot, it raises success from 20.8% to 75.0%, close to the frontier agent. These results suggest that, on some tasks, cheaper models can replace frontier models in robot control at much lower cost.",
+   "abstractChars": 1503,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2611.41846",
+   "title": "Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation",
+   "authors": [
+    "Zekai Li",
+    "Jiayi Yu",
+    "Jinlu Zhang",
+    "Leyao Wei",
+    "Xinze Liu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2611.41846",
+   "url": "https://arxiv.org/abs/2611.41846",
+   "pdf": "https://arxiv.org/pdf/2611.41846",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "vil",
+    "benchmark",
+    "dexterity"
+   ],
+   "abstract": "Robot agents built on vision-language models (VLMs) now lead general manipulation benchmarks, yet they still fail at fine-grained manipulation, where success depends on millimeter alignment and stable contact. These agents improve by rewriting prompts, programs, and skill libraries around fixed models and generic tools, but what fine-grained tasks lack cannot be written: perception precise to the millimeter, and control fast and reliable enough for contact. These capabilities must be trained. Yet for each new task, building the training pipeline for perception and control is still human engineering. We present Harness$^2$, in which a coding agent, guided by a single task-independent method note, automates this entire pipeline. In simulation, the agent builds the harness that a VLM deploys: a visuomotor skill for each stage that the VLM cannot control, learned from reinforcement-learning experts, and a visual localizer for each stage that it cannot perceive precisely. No task-specific prompting or human engineering is required. On eight fine-grained RoboDojo tasks, Harness$^2$ raises average success to 69.0% from 38.5% for the best previous performance per task; on a real dual-arm robot, without real-robot demonstrations, it outperforms a VLA trained on 100 real demonstrations per task on both insertion tasks.",
+   "abstractChars": 1330,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.02012",
+   "title": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+   "authors": [
+    "Kaining Ying",
+    "Lihong Lin",
+    "Haonan Han",
+    "Zhiquan Wu",
+    "Junyan He",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.02012",
+   "url": "https://arxiv.org/abs/2612.02012",
+   "pdf": "https://arxiv.org/pdf/2612.02012",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "verification",
+    "recovery",
+    "benchmark"
+   ],
+   "abstract": "Evaluating robot-use agents on long-horizon tasks requires diverse physical environments with verifiable solutions and outcomes. We introduce RoboEscape, a framework for generating verifiable escape rooms for robot-use agents. To escape, an agent must explore rooms, discover and combine clues, operate physical mechanisms, and avoid irreversible mistakes. RoboEscape generates candidate levels by composing reusable mechanisms and validates them through symbolic planning and physical execution in Isaac Sim. The symbolic representation also enables automatic progress measurement and failure analysis. We evaluate 11 models over 560 scored attempts, with all models tested on 20 single-room levels and four on the full set of 100 levels across five difficulty tiers. The best observed escape rates are 60% on single-room levels and 18.8% on multi-room levels, revealing substantial challenges in long-horizon reasoning and physical interaction.",
+   "abstractChars": 946,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.02290",
+   "title": "GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots",
+   "authors": [
+    "Egor Cherepanov",
+    "Nikita Kachaev",
+    "Aleksandr Ermakov",
+    "Aleksei Staroverov",
+    "Anatoly Onishchenko",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.02290",
+   "url": "https://arxiv.org/abs/2612.02290",
+   "pdf": "https://arxiv.org/pdf/2612.02290",
+   "project": "https://gigaevo-robotics.github.io",
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "benchmark",
+    "sim2real",
+    "manipulation",
+    "generalization"
+   ],
+   "abstract": "Developing reliable robot controllers for long-horizon manipulation requires iterative debugging, task-specific adaptation, and the reuse of previously acquired capabilities. We introduce GigaEvo-Robotics, an agentic evolutionary framework for the automated development, refinement, and reuse of robot controllers. The framework combines coding agents, rollout-driven program refinement, and quality-diversity search to evolve executable closed-loop controllers operating on RGB or RGB-D observations and proprioception. Evaluating each offspring and its parent on identical task configurations yields paired rollouts that reveal improvements and regressions and guide evolutionary selection. Experience accumulated during search is distilled into a persistent library of executable skills, textual insights, and complete planners, allowing subsequent searches to build upon previously developed solutions. We conduct an extensive evaluation of GigaEvo-Robotics on long-horizon mobile manipulation, with evolved planners achieving a mean task-level Q-score of 0.689 across the 14 reported BEHAVIOR-1K tasks and perform manipulation tasks in previously unseen RoboCasa365 kitchens without further adaptation. We also evaluate real-to-sim-to-real transfer across different robot embodiments and test the controllers on memory-intensive tabletop tasks, where they achieve 98.36% success across 90 MIKASA-Robo-VLA tasks and 99.63% on RoboMME Original. Project website: https://gigaevo-robotics.github.io",
+   "abstractChars": 1499,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.02557",
+   "title": "Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning",
+   "authors": [
+    "Kehan Li",
+    "Kun Xiang",
+    "Zesen Cheng",
+    "Pengchong Qiao",
+    "Minghao Zhu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.02557",
+   "url": "https://arxiv.org/abs/2612.02557",
+   "pdf": "https://arxiv.org/pdf/2612.02557",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "verification",
+    "manipulation",
+    "generalization",
+    "reinforcement-learning"
+   ],
+   "abstract": "We introduce Neso, a family of open-weight robot-use agent (RUA) with 4B and 27B variants for closed-loop robot manipulation. Both models issue end-effector commands directly from task instructions, visual observa- tions, and robot state. We train Neso-27B through simulated interaction on LIBERO-Spatial tasks, without expert demonstrations or external action policies. To facilitate efficient reinforcement learning (RL) for Neso-27B, we devise Neso-RL that uses a tree-structured curriculum to accelerate exploration on full tasks, verifiable task progress to address sparse rewards, and staged context annealing to reduce the cost of long rollouts. We further distill the successful RL rollouts of Neso-27B into Neso-4B and refine it with RL to enable local deployment of RUA. On LIBERO-Spatial, post-training raises the success rate of Neso-27B from 0.2% to 70.6%, and the 4B model even reaches 71.6%. In addition, Neso-27B shows strong robustness to various task perturbations, obtaining 67.8% and 68.2% success rates on the Spatial subsets of LIBERO-Plus and LIBERO-PRO, respectively. More surprisingly, although trained only on a single-arm Franka in simulation, it achieves 60.0% zero-shot success rate on the general-pickup task of RoboDojo (dual-arm ARX-X5 in simulation) and succeeds in 12 of 40 trials on four unseen real-robot tasks (OpenARM). This study provides an efficient approach for robot-use agent training, showing promising potential for scaling and generalizing to demanding real-world tasks",
+   "abstractChars": 1516,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.02930",
+   "title": "What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment",
+   "authors": [
+    "Sajjad Pakdamansavoji"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.02930",
+   "url": "https://arxiv.org/abs/2612.02930",
+   "pdf": "https://arxiv.org/pdf/2612.02930",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "bench",
+   "labels": [
+    "code-generation",
+    "verification",
+    "benchmark",
+    "sim2real"
+   ],
+   "abstract": "Code-as-policy agents write programs that control robots, and benchmarks rank them by success rate. Their leaderboards focus on large frontier models, often behind closed APIs, and leave out what a deployment team needs: results for small open-weight models, what is lost by choosing a smaller one, and an evaluation the team can inspect. We re-run a published benchmark with 21 open-weight models (0.6B-32B parameters) on a machine we control, at API levels ranging from a privileged API that reads object poses from the simulator to a sensor API that offers only what a real robot provides. We find three gaps in what the success rate reports. First, it does not separate programs that raise an error, and so hand a retry loop an error message, from programs that fail silently, running to completion while moving the arm wrongly; with the privileged API, larger models fail less often, but nearly always silently. Second, the score is only as sound as the protocol behind it: seventeen bugs in our own pipeline produced plausible scores instead of errors, several of them in the serving stack that a closed API hides. Third, pass/fail is too coarse: a score of zero covers both one-line fixes and rewrites, and privileged-API scores do not transfer to the sensor API, where success falls from 26.5% to 2.8%. We turn these gaps into recommendations for deployment evaluation and will release the failing programs with verified minimal repairs, a defect taxonomy and a claims register that recomputes every number.",
+   "abstractChars": 1515,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.02981",
+   "title": "ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation",
+   "authors": [
+    "Aathman Tharmasanthiran",
+    "Robin M. A. Eshraghi",
+    "Jayanth Srinivasa",
+    "Akshay Jajoo",
+    "Upinder Kaur"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.02981",
+   "url": "https://arxiv.org/abs/2612.02981",
+   "pdf": "https://arxiv.org/pdf/2612.02981",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "verification",
+    "vil",
+    "manipulation"
+   ],
+   "abstract": "End-to-end vision-language-action (VLA) policies entangle high-level semantic reasoning with embodiment-specific motor control, leading to severe performance drops under scene layout or robot morphology shifts. Modular tool-calling agents decouple low-level control, yet still rely on foundation models to track task state in text transcripts, judge visual groundings, and dispatch irreversible physical motions. We contend that dependable zero-shot robot autonomy depends on moving these executive responsibilities into a dedicated runtime harness. We present ANCHOR, a verify-before-commit executive harness in which stateless, interchangeable vision-language model (VLM) planners act exclusively through typed semantic primitives. Geometric adapters lift 2D images and map points into 3D metric goals for off-the-shelf mapping, navigation, segmentation, and grasping modules. To resolve the standoff mismatch between obstacle-inflated base navigation and close-range perception, a visibility-constrained whole-body inverse kinematics solver couples base placement with 6-DoF manipulation. Programmatic transition rules update task checklists and uncertainty-aware spatial memory directly from execution outcomes, while multi-stage visual gates screen flawed groundings before motion and audit trajectories afterward. Operating zero-shot without demonstrations, ANCHOR improves R2R-CE navigation success from 48.0% to 63.0% over a matched-backbone tool-calling agent and raises mean partial-completion q-scores from 26.6% to 67.3% across five embodiment-adapted OmniGibson household tasks over the demonstration-trained 2025 BEHAVIOR Challenge winner.",
+   "abstractChars": 1653,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.04415",
+   "title": "InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning",
+   "authors": [
+    "Junwei Yu",
+    "Tsung-Han Wu",
+    "Zirui Wang",
+    "Fangzhou Zhao",
+    "Guanyou Li",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.04415",
+   "url": "https://arxiv.org/abs/2612.04415",
+   "pdf": "https://arxiv.org/pdf/2612.04415",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "verification",
+    "generalization",
+    "reinforcement-learning"
+   ],
+   "abstract": "Combining System 2 VLM planners with System 1 low-level policies is a powerful approach to agentic robotics. However, existing VLM planners often fail to track the outcomes of System 1 action execution, leading to commands that conflict with the current world state. To address this issue, we introduce InSync, the first reinforcement learning (RL) framework for agentic robotics to explicitly align System 2 planning with System 1 execution through turn-level feedback. InSync extends GRPO with a world-state verifier that provides rewards at two stages. Before execution, the verifier checks whether proposed commands account for expected state changes; after execution, it checks whether subsequent plans adapt to actual execution outcomes. The verifier is used only during training, so the planner requires no privileged world-state information at inference. Our framework supports a wide range of low-level policies, including symbolic skill executors, VLAs, and WAMs. Across EB-ALFRED and RoboLab-120, InSync consistently outperforms existing RL baselines with up to 4.5x better training efficiency than GRPO. Furthermore, InSync generalizes to unseen environments and tasks, achieving at least 1.3x higher task success and 3x fewer planning inconsistencies than prior agentic RL methods on EB-Habitat. It also transfers across low-level policies from $π_{0.5}$ to Cosmos3-Nano-Policy without further training.",
+   "abstractChars": 1416,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.05133",
+   "title": "RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution",
+   "authors": [
+    "Cixiao Zhang",
+    "Jingwei Xu",
+    "Mufan Liu",
+    "Runhao Li",
+    "Yanhao Liu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.05133",
+   "url": "https://arxiv.org/abs/2612.05133",
+   "pdf": "https://arxiv.org/pdf/2612.05133",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "recovery",
+    "benchmark"
+   ],
+   "abstract": "Robot policies such as vision--language--action (VLA) and world-action models (WAMs) can deviate from task goals without recognizing it. Effective intervention requires deciding when to step in and how to recover from the resulting state. Existing failure and recovery datasets offer limited data from multiple policies pairing intervention points with successful correction trajectories. We introduce \\textsc{RoboIntervene}, a dataset that pairs task-dependent intervention annotations from multiple VLA and WAM policies with successful tool-call correction trajectories. We collect naturally occurring errors in VLA and WAM rollouts across three simulation platforms and annotate intervention points combining task-dependent rules with human review. The correction subset retains high-quality tool-call trajectories that satisfy local recovery conditions, each linked to its source intervention point. \\textsc{RoboIntervene} contains 12,230 curated successful correction trajectories. Using this supervision, we train \\textsc{RoboIntervene-Base} for intervention judgment and executable correction generation. In closed-loop evaluation, our intervention procedure yields relative improvements of 18.94\\%, 13.42\\%, and 21.50\\% in $π_{0.5}$ task success on LIBERO-PRO, RoboTwin 2.0, and RoboDojo, respectively. \\textsc{RoboIntervene} will be publicly released.",
+   "abstractChars": 1360,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.05648",
+   "title": "Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement",
+   "authors": [
+    "Sida He",
+    "Lingxi Xie",
+    "Yunning Cao",
+    "Pengfei Chen",
+    "Kaiwen Duan",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.05648",
+   "url": "https://arxiv.org/abs/2612.05648",
+   "pdf": "https://arxiv.org/pdf/2612.05648",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "harness",
+    "verification",
+    "recovery",
+    "benchmark"
+   ],
+   "abstract": "Improving a robot harness requires understanding not just whether an execution failed, but exactly what happened and why. We introduce a four-stage trajectory diagnosis workflow that (1) describes the full execution chronologically, (2) organizes physical events alongside task progress and planner decisions, (3) evaluates candidate causes against observable facts, and (4) verifies the report against the original evidence to fix errors and omissions. Its central rule is to preserve visible physical events while checking their causes and claims about the planner's knowledge separately. Evaluated on 193 newly collected RoboCasa365 failure trajectories across 44 tasks (with all methods given identical fixed images and execution records), our workflow achieves 94.52% main-process (MAIN) coverage and 88.05% local-change (LOCAL) coverage under AI review with method names hidden. These scores outperform Direct analysis by 4.00 and 8.18 percentage points, and a REFLECT-adapted baseline by 22.17 and 13.77 percentage points, with consistent gains on both familiar and unseen tasks. Adding the final verification stage (L4) cuts trajectories containing unsupported definite claims from eight to three while maintaining MAIN coverage and recovering missed local events. Case studies illustrate how this process recovers overlooked object movements and corrects overstatements about what the planner actually understood. Developed through human-guided, agent-assisted iteration and frozen after validation on held-out tasks, our workflow supplies structured diagnostic feedback for harness-level recursive self-improvement (RSI).",
+   "abstractChars": 1631,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.06021",
+   "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
+   "authors": [
+    "Yanjiang Guo",
+    "Haodong Yan",
+    "Zhide Zhong",
+    "Tun Ban",
+    "Xiang Ji",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.06021",
+   "url": "https://arxiv.org/abs/2612.06021",
+   "pdf": "https://arxiv.org/pdf/2612.06021",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "rua",
+   "labels": [
+    "harness",
+    "benchmark",
+    "latency",
+    "manipulation"
+   ],
+   "abstract": "Robot-use agents (RUAs) have demonstrated strong capabilities in robotic manipulation, yet two major barriers hinder their practical deployment: strong performance often relies on frontier proprietary models, and high inference latency can stretch the completion time of a single task to tens of minutes. As an initial effort toward locally deployable, real-time robot-use agents, we introduce Fast-RUA, an agent based on an open-source model. Our approach makes two key design choices. First, we observe that frontier models often perform extensive spatial reasoning and computation, including calculations involving camera intrinsics, extrinsics, and geometric relationships. We enable the model to directly invoke dedicated 3D perception tools to reduce this burden. Second, while reasoning is critical for strong performance, lengthy reasoning traces introduce substantial latency. We train a Qwen model to reason concisely through supervised fine-tuning (SFT) on expert traces with concise reasoning, followed by reinforcement learning (RL) in simulated environments. Together, the tool harness and concise expert traces shorten rollouts, accelerating RL training, and enable the agent to make tool calls in less than one second. On LIBERO, the Fast-RUA learning curve reaches 88.76\\% after 30 RL updates in about 10 hours, above GPT-6 Astra's 80.6\\% reference. On the held-out RoboLab benchmark, the base model achieves 20.0\\%, and LIBERO RL improves paired zero-shot success from 42.1\\% after SFT to 50.8\\%. Fast-RUA also operates zero-shot in real time on long-horizon, real-world tasks.",
+   "abstractChars": 1595,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.06252",
+   "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+   "authors": [
+    "Xinyue Zhu",
+    "Shuangyu Xie",
+    "Kaiyuan Chen",
+    "Uksang Yoo",
+    "Yuke Zhu",
+    "others"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.06252",
+   "url": "https://arxiv.org/abs/2612.06252",
+   "pdf": "https://arxiv.org/pdf/2612.06252",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "verify",
+   "labels": [
+    "code-generation",
+    "verification",
+    "recovery",
+    "vil"
+   ],
+   "abstract": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm that uses coding agents to iteratively write code that generates demonstrations, trains policies, evaluates and analyzes their failures and refines the code to maximize policy success. We find that agents can autonomously discover and fix subtle data flaws such as long pauses, ambiguous strategies and error-prone motions. Across 25 tasks on nine benchmarks, with policies from state-based BC-RNN to the vision-language-action models SmolVLA and $π_{0.5}$, average robot policy success on the eleven single tasks rises from 34.5% with the benchmarks' published data and training recipes to 98.0% with Agentic Data Curation, and some policies trained in simulation can transfer to real robots zero-shot.",
+   "abstractChars": 1237,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2612.06301",
+   "title": "Agentic Policies: A Tutorial",
+   "authors": [
+    "Benjamin A. Christie",
+    "Simon Stepputtis",
+    "Dylan P. Losey"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "arxiv": "2612.06301",
+   "url": "https://arxiv.org/abs/2612.06301",
+   "pdf": "https://arxiv.org/pdf/2612.06301",
+   "project": null,
+   "primaryClass": "cs.RO",
+   "category": "tutorials",
+   "labels": [
+    "harness",
+    "vil"
+   ],
+   "abstract": "General-purpose policies are a goal of modern robotics. One route is to train ever-larger robot foundation models on as much robot data as possible, as internet-scale data did for language models. But robot data is scarcer and more expensive than language and vision data. Agentic policies take a different route: they pair an off-the-shelf language or vision-language model with a harness that the designer builds to connect the model to the robot. The model is never trained on the robot or task. Instead, it uses its common-sense reasoning in a closed loop: it decides what to sense or how to move, observes the result, and decides again. This tutorial guides designers who want to build their own agentic policies. We first formalize an agentic policy and the loop it runs. We then identify what the designer must provide: the model, and a harness made of the tools, the prompt, and the runtime. Each component comes with step-by-step code for a minimal implementation on a simulated Push-T task, listed in the manuscript and provided online in interactive form, so readers can build and test their own agentic policy. We then outline three central challenges for more complex agentic policies: (1) grounding the model in the physical world, (2) learning over time without retraining the model, and (3) improving the safety of these black-box systems. For each challenge we show where the agentic policy falls short, extend our Push-T code, and lay out the design decisions and the tensions that remain unresolved. We conclude with next steps for designers, including an interactive website where they can apply agentic policies to simulated robot arms. The accompanying website is available at https://agenticpolicies.org.",
+   "abstractChars": 1727,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "yt:OANME3g4QZ4",
+   "title": "CoRL 2026 — World Models for Optimus (Patrick Cho, Austin)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=OANME3g4QZ4",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— CoRL 2026 presentation showcasing robot navigation clips generated by a world model with the policy in the loop.",
+   "abstractChars": 114,
+   "thumb": "https://img.youtube.com/vi/OANME3g4QZ4/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=OANME3g4QZ4"
+  },
+  {
+   "id": "yt:9lzFVQoc4Do",
+   "title": "CoRL 2025 — Conference Livestream (Day 3)",
+   "authors": [],
+   "year": 2025,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=9lzFVQoc4Do",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Full conference recording covering omni-perception, unified force/position control, skill discovery, and panels on *Control vs. Learning* and *Humanoids & Data",
+   "abstractChars": 159,
+   "thumb": "https://img.youtube.com/vi/9lzFVQoc4Do/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=9lzFVQoc4Do"
+  },
+  {
+   "id": "yt:ZIzFwthEDOI",
+   "title": "CoRL 2024 MRM-D Workshop — Christian Gehring: Real-World Perspective on Mastering Robot Manipulation",
+   "authors": [],
+   "year": 2024,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=ZIzFwthEDOI",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Talk from the CoRL 2024 Workshop on *Mastering Robot Manipulation in a World of Abundant Data",
+   "abstractChars": 93,
+   "thumb": "https://img.youtube.com/vi/ZIzFwthEDOI/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=ZIzFwthEDOI"
+  },
+  {
+   "id": "yt:ZN3mHMNZC7Q",
+   "title": "CoRL 2024 — 3D-ViTac: Learning Fine-Grained Manipulation with Visuo-Tactile Sensing",
+   "authors": [],
+   "year": 2024,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=ZN3mHMNZC7Q",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— CoRL 2024 presentation combining visuo-tactile sensing with diffusion policies for dexterous manipulation.",
+   "abstractChars": 108,
+   "thumb": "https://img.youtube.com/vi/ZN3mHMNZC7Q/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=ZN3mHMNZC7Q"
+  },
+  {
+   "id": "yt:PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN",
+   "title": "CoRL 2026 Review Playlist (sudoremove Podcast)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/playlist?list=PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— Field review covering how LLMs, agentic control, and frontier models reshaped CoRL 2026.",
+   "abstractChars": 90,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": "https://www.youtube.com/playlist?list=PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN"
+  },
+  {
+   "id": "yt:BHiYomkfoGQ",
+   "title": "Robots That Predict the Future: Dyna-2 & Physical AI — Jason Ma (Dyna Robotics)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=BHiYomkfoGQ",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Deep dive on world-action models, agentic harnesses for hour-long physical workflows, and coding agents for robotics simulation.",
+   "abstractChars": 128,
+   "thumb": "https://img.youtube.com/vi/BHiYomkfoGQ/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=BHiYomkfoGQ"
+  },
+  {
+   "id": "yt:YizT9fKHrtY",
+   "title": "Princeton Robotics Seminar — Prof. Yunzhu Li (Columbia, Mar 2026)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=YizT9fKHrtY",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— *Scaling Robotic Manipulation via Structured World Models and Tactile Sensing",
+   "abstractChars": 79,
+   "thumb": "https://img.youtube.com/vi/YizT9fKHrtY/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=YizT9fKHrtY"
+  },
+  {
+   "id": "yt:wz1QzZY4Iaw",
+   "title": "Fall 2025 GRASP SFI — Suraj Nair (Physical Intelligence)",
+   "authors": [],
+   "year": 2025,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=wz1QzZY4Iaw",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— Architecture design, data scaling, and open research directions in Vision-Language-Action foundation models.",
+   "abstractChars": 110,
+   "thumb": "https://img.youtube.com/vi/wz1QzZY4Iaw/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=wz1QzZY4Iaw"
+  },
+  {
+   "id": "yt:OJCT-HGxPjk",
+   "title": "Training General Robots for Any Task — Karol Hausman & Tobi Springenberg (Physical Intelligence)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=OJCT-HGxPjk",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Behind the scenes of π₀, π\\*₀.₆, and robotics' intelligence bottleneck.",
+   "abstractChars": 71,
+   "thumb": "https://img.youtube.com/vi/OJCT-HGxPjk/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=OJCT-HGxPjk"
+  },
+  {
+   "id": "yt:5mY71rGXAkM",
+   "title": "π₀: A Foundation Model for Robotics — Sergey Levine",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=5mY71rGXAkM",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Pretraining and post-training recipes pairing VLMs with flow-matching action experts.",
+   "abstractChars": 85,
+   "thumb": "https://img.youtube.com/vi/5mY71rGXAkM/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=5mY71rGXAkM"
+  },
+  {
+   "id": "yt:g3-uFiCQ_KI",
+   "title": "Learning, Reasoning, and Planning with Neuro-Symbolic Concepts — Jiayuan Mao (MIT)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=g3-uFiCQ_KI",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Neuro-symbolic planning and embodied reasoning (CoRL Language & Robot Learning context",
+   "abstractChars": 86,
+   "thumb": "https://img.youtube.com/vi/g3-uFiCQ_KI/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=g3-uFiCQ_KI"
+  },
+  {
+   "id": "yt:uQ-5BryUNv8",
+   "title": "Stanford Seminar — Modeling Humans for Humanoid Robots (Xiaolong Wang, UCSD)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=uQ-5BryUNv8",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "Connecting human-level VLA reasoning with low-level dexterous and whole-body robot skills.",
+   "abstractChars": 90,
+   "thumb": "https://img.youtube.com/vi/uQ-5BryUNv8/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=uQ-5BryUNv8"
+  },
+  {
+   "id": "yt:Mjz0Ikua8Xk",
+   "title": "Can We Control Robots Zero-Shot? Unpacking Show-Harness",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=Mjz0Ikua8Xk",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— Walkthrough of embodied harness design enabling VLM agents to control robots zero-shot.",
+   "abstractChars": 89,
+   "thumb": "https://img.youtube.com/vi/Mjz0Ikua8Xk/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=Mjz0Ikua8Xk"
+  },
+  {
+   "id": "yt:IBf6bdqHgTU",
+   "title": "Prime Agent: Self-Improving RLM Harness — Seth Karten (Prime Intellect)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=IBf6bdqHgTU",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— Discussion on continual harnesses, persistent state, tools, and recursive subagent orchestration.",
+   "abstractChars": 99,
+   "thumb": "https://img.youtube.com/vi/IBf6bdqHgTU/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=IBf6bdqHgTU"
+  },
+  {
+   "id": "yt:k6kNSQI3_zM",
+   "title": "新一代 LLM 正在解锁 Robot-Use Agents：通用模型如何改写机器人控制 (ZH)",
+   "authors": [],
+   "year": 2026,
+   "venue": "talk",
+   "arxiv": null,
+   "url": "https://www.youtube.com/watch?v=k6kNSQI3_zM",
+   "pdf": null,
+   "project": null,
+   "primaryClass": null,
+   "category": "talks",
+   "labels": [
+    "talk"
+   ],
+   "abstract": "— Chinese deep dive tracing RT-2 and Code as Policies to modern robot-use agents, skill libraries, and latency bottlenecks.",
+   "abstractChars": 123,
+   "thumb": "https://img.youtube.com/vi/k6kNSQI3_zM/hqdefault.jpg",
+   "thumbKind": "video",
+   "video": "https://www.youtube.com/watch?v=k6kNSQI3_zM"
+  }
+ ],
+ "links": [
+  {
+   "source": "2603.22435",
+   "target": "2610.26848",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2610.00854",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2612.02930",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2611.11438",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2611.02497",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2612.02012",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2611.08209",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2610.10409",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2209.07753",
+   "target": "2201.07207",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2209.07753",
+   "target": "2207.05608",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2209.07753",
+   "target": "2303.03378",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2209.07753",
+   "target": "2204.01691",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2609.29389",
+   "target": "2609.29394",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2609.29389",
+   "target": "2610.00854",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2609.29394",
+   "target": "2610.00854",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2607.05369",
+   "target": "2612.06252",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2603.22435",
+   "target": "2607.00272",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2607.00272",
+   "target": "2607.05369",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2207.05608",
+   "target": "2209.07753",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2201.07207",
+   "target": "2209.07753",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2209.07753",
+   "target": "2303.03378",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2611.18562",
+   "target": "2612.04415",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2204.01691",
+   "target": "2212.06817",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2204.01691",
+   "target": "2307.15818",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2204.01691",
+   "target": "2410.24164",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2204.01691",
+   "target": "2504.16054",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2303.03378",
+   "target": "2410.24164",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2207.05608",
+   "target": "2406.09246",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2610.26848",
+   "target": "2611.41846",
+   "kind": "shared-author",
+   "weight": 0.6
+  },
+  {
+   "source": "2109.12098",
+   "target": "2504.16054",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2109.12098",
+   "target": "2405.12213",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2201.07207",
+   "target": "2611.11438",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2201.07207",
+   "target": "2611.02497",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2204.01691",
+   "target": "2611.08209",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2204.01691",
+   "target": "2609.39507",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2209.07753",
+   "target": "2611.11438",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2209.07753",
+   "target": "2612.02930",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2210.02747",
+   "target": "2508.05635",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2212.06817",
+   "target": "2612.04415",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2212.06817",
+   "target": "2611.11438",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2303.03378",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2303.03378",
+   "target": "2303.04137",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2303.04137",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2307.15818",
+   "target": "2611.02497",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2307.15818",
+   "target": "2201.07207",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2312.13139",
+   "target": "2612.02930",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2312.13139",
+   "target": "2612.02290",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2403.12945",
+   "target": "2405.12213",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2403.12945",
+   "target": "2611.01560",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2405.12213",
+   "target": "2611.01560",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2406.09246",
+   "target": "2612.02981",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2406.09246",
+   "target": "2303.04137",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2410.24164",
+   "target": "2611.41846",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2410.24164",
+   "target": "2611.02497",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2504.16054",
+   "target": "2609.10522",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2505.12705",
+   "target": "2611.08209",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2505.12705",
+   "target": "2609.39507",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2508.05635",
+   "target": "2612.02290",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2508.05635",
+   "target": "2610.26848",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2511.14759",
+   "target": "2612.06252",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2511.14759",
+   "target": "2611.40769",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2601.19510",
+   "target": "2611.39431",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2601.19510",
+   "target": "2204.01691",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2602.15922",
+   "target": "2611.16632",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2602.15922",
+   "target": "2610.25287",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2603.22435",
+   "target": "2609.29394",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2603.22435",
+   "target": "2609.29166",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2606.19980",
+   "target": "2612.05648",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2606.19980",
+   "target": "2612.02012",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.00272",
+   "target": "2612.06252",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.00272",
+   "target": "2611.40563",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.05369",
+   "target": "2611.18359",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.05369",
+   "target": "2612.06021",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.08448",
+   "target": "2611.41846",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.08448",
+   "target": "2611.16632",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.10522",
+   "target": "2611.01560",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.10522",
+   "target": "2609.29389",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.12541",
+   "target": "2610.02459",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.12541",
+   "target": "2609.29394",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.29166",
+   "target": "2609.29394",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.29389",
+   "target": "2612.02981",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.29389",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.30249",
+   "target": "2312.13139",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.30249",
+   "target": "2204.01691",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.39507",
+   "target": "2611.08209",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2609.39507",
+   "target": "2610.26848",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.00854",
+   "target": "2612.05648",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.00854",
+   "target": "2611.41846",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.02459",
+   "target": "2611.18359",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.02459",
+   "target": "2612.05648",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.10409",
+   "target": "2611.40769",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.10409",
+   "target": "2610.34649",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.18792",
+   "target": "2611.41846",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.18792",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.20442",
+   "target": "2611.41846",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.20442",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.25287",
+   "target": "2611.11438",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.25287",
+   "target": "2611.02497",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.26848",
+   "target": "2611.08209",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2610.34649",
+   "target": "2611.40769",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.09892",
+   "target": "2611.16246",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.09892",
+   "target": "2612.06252",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.11438",
+   "target": "2612.02290",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.14115",
+   "target": "2611.16009",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.14115",
+   "target": "2611.18359",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.16009",
+   "target": "2611.18359",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.16246",
+   "target": "2612.06252",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.16632",
+   "target": "2611.41846",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.16872",
+   "target": "2611.01560",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.16872",
+   "target": "2609.29389",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.18359",
+   "target": "2612.05648",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.18359",
+   "target": "2611.18562",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.18562",
+   "target": "2612.05648",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.38632",
+   "target": "2612.02012",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.38632",
+   "target": "2612.06252",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.39431",
+   "target": "2612.02930",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.40563",
+   "target": "2612.06252",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.41846",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2611.41846",
+   "target": "2611.18562",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02012",
+   "target": "2612.05648",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02012",
+   "target": "2611.40769",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02290",
+   "target": "2610.26848",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02557",
+   "target": "2612.04415",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02557",
+   "target": "2405.12213",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02930",
+   "target": "2611.38632",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02930",
+   "target": "2610.02459",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.02981",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.05133",
+   "target": "2612.02012",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.05133",
+   "target": "2611.08209",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.06021",
+   "target": "2611.34778",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.06301",
+   "target": "2609.29389",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2612.06301",
+   "target": "2612.02981",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2304.13705",
+   "target": "2109.12098",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2310.08864",
+   "target": "2109.12098",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:OANME3g4QZ4",
+   "target": "yt:9lzFVQoc4Do",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:9lzFVQoc4Do",
+   "target": "yt:ZIzFwthEDOI",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:ZIzFwthEDOI",
+   "target": "yt:ZN3mHMNZC7Q",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:ZN3mHMNZC7Q",
+   "target": "yt:PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN",
+   "target": "yt:BHiYomkfoGQ",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:BHiYomkfoGQ",
+   "target": "yt:YizT9fKHrtY",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:YizT9fKHrtY",
+   "target": "yt:wz1QzZY4Iaw",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:wz1QzZY4Iaw",
+   "target": "yt:OJCT-HGxPjk",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:OJCT-HGxPjk",
+   "target": "yt:5mY71rGXAkM",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:5mY71rGXAkM",
+   "target": "yt:g3-uFiCQ_KI",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:g3-uFiCQ_KI",
+   "target": "yt:uQ-5BryUNv8",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:uQ-5BryUNv8",
+   "target": "yt:Mjz0Ikua8Xk",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:Mjz0Ikua8Xk",
+   "target": "yt:IBf6bdqHgTU",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "yt:IBf6bdqHgTU",
+   "target": "yt:k6kNSQI3_zM",
+   "kind": "shared-label",
+   "weight": 0.4
+  }
+ ]
+}
