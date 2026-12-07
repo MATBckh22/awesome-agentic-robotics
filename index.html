@@ -4,68 +4,108 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Awesome Agentic Robotics — Literature Graph</title>
-  <meta name="description" content="Interactive Obsidian-style literature graph of Agentic Robotics papers, robot-use harnesses, benchmarks, and CoRL workshops." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%237c8cff%27/%3E%3C/svg%3E" />
+  <meta name="description" content="Interactive literature graph of Agentic Robotics papers, robot-use harnesses, benchmarks, and CoRL workshops." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23dc4825%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%273%27 fill=%27%23f8f7f3%27/%3E%3Ccircle cx=%2721%27 cy=%2711%27 r=%272.5%27 fill=%27%23f8f7f3%27/%3E%3Ccircle cx=%2721%27 cy=%2721%27 r=%272.5%27 fill=%27%23f8f7f3%27/%3E%3Cpath d=%27M13.5 14.8L18.8 12.1M13.5 17.2L18.8 19.9%27 stroke=%27%23f8f7f3%27 stroke-width=%271.8%27 stroke-linecap=%27round%27/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="assets/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js" defer></script>
   <script src="assets/graph.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-dot" aria-hidden="true"></span>
-      <div>
-        <h1>Awesome Agentic Robotics</h1>
-        <p class="subtitle">Interactive Literature &amp; Workshop Graph</p>
-      </div>
-    </div>
+  <header class="masthead">
+    <a class="brand" href="./" aria-label="Awesome Agentic Robotics — Literature Graph">
+      <span class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <circle cx="7.5" cy="12" r="2.3" fill="#f8f7f3"/>
+          <circle cx="16.5" cy="7.5" r="2" fill="#f8f7f3"/>
+          <circle cx="16.5" cy="16.5" r="2" fill="#f8f7f3"/>
+          <path d="M9.6 11L14.6 8.5M9.6 13L14.6 15.5" stroke="#f8f7f3" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="brand-title">Awesome Agentic Robotics</span>
+      <span class="brand-slash" aria-hidden="true">/</span>
+      <span class="brand-sub">Literature Graph</span>
+    </a>
 
-    <div class="controls">
+    <div class="toolbar">
       <div class="search-wrap">
         <svg class="search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-          <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/>
-          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="8.8" cy="8.8" r="5.6" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M13.1 13.1L16.8 16.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
         </svg>
-        <input id="search-input" type="search" placeholder="Search papers, authors, labels… (/)" autocomplete="off" aria-label="Search papers, authors, labels" />
+        <input id="search-input" type="search" placeholder="Search papers, authors, tags…" autocomplete="off" aria-label="Search papers, authors, tags" />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
       </div>
 
-      <div class="edge-toggles" role="group" aria-label="Edge filters">
-        <label class="toggle-chip" title="Curated see-also cross-links">
-          <input type="checkbox" data-edge-kind="see-also" checked />
-          <span>See also</span>
-        </label>
-        <label class="toggle-chip" title="Papers sharing at least one author">
-          <input type="checkbox" data-edge-kind="shared-author" checked />
-          <span>Shared author</span>
-        </label>
-        <label class="toggle-chip" title="Papers sharing at least 2 topic labels">
-          <input type="checkbox" data-edge-kind="shared-label" checked />
-          <span>Shared label</span>
-        </label>
+      <div class="picker" id="category-picker">
+        <button id="category-trigger" class="picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="picker-trigger-label">
+            <span id="category-swatch" class="swatch" style="background:#282924"></span>
+            <span id="category-label">All categories</span>
+          </span>
+          <span class="picker-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="category-menu" class="picker-menu" role="listbox" aria-label="Filter by category" hidden></div>
       </div>
 
-      <button id="reset-view" class="icon-btn" title="Reset zoom &amp; filters">Reset</button>
-      <a class="repo-link" href="https://github.com/MATBckh22/awesome-agentic-robotics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <div class="picker" id="edge-picker">
+        <button id="edge-trigger" class="picker-trigger picker-trigger-compact" type="button" aria-haspopup="true" aria-expanded="false">
+          <span class="picker-trigger-label">
+            <span class="mono-tag">Edges</span>
+            <span id="edge-count-badge" class="mono-count">4/4</span>
+          </span>
+          <span class="picker-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="edge-menu" class="picker-menu picker-menu-edges" hidden>
+          <label class="edge-option">
+            <input type="checkbox" data-edge-kind="see-also" checked />
+            <span class="edge-line edge-line-seealso"></span>
+            <span><strong>See also</strong><small>Curated cross-category bridges</small></span>
+          </label>
+          <label class="edge-option">
+            <input type="checkbox" data-edge-kind="shared-author" checked />
+            <span class="edge-line edge-line-author"></span>
+            <span><strong>Shared author</strong><small>Common research groups</small></span>
+          </label>
+          <label class="edge-option">
+            <input type="checkbox" data-edge-kind="shared-label" checked />
+            <span class="edge-line edge-line-label"></span>
+            <span><strong>Shared label</strong><small>2+ shared topic tags</small></span>
+          </label>
+          <label class="edge-option">
+            <input type="checkbox" data-edge-kind="shared-class" checked />
+            <span class="edge-line edge-line-class"></span>
+            <span><strong>Shared class</strong><small>Small arXiv primary classes</small></span>
+          </label>
+        </div>
+      </div>
+
+      <button id="reset-view" class="tool-btn" type="button" title="Reset view and filters">Reset</button>
+      <a class="tool-link" href="https://github.com/MATBckh22/awesome-agentic-robotics" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
     </div>
   </header>
-
-  <nav id="category-bar" class="category-bar" aria-label="Filter by category"></nav>
 
   <main class="stage">
     <div id="graph-container" class="graph-container" role="region" aria-label="Interactive literature graph">
       <svg id="graph-svg" aria-label="Force-directed citation and topic graph"></svg>
-      <div id="graph-status" class="graph-status" aria-live="polite">Loading graph data…</div>
-      <div class="graph-hint">
-        <span>Click node to inspect</span> ·
-        <span>Scroll to zoom</span> ·
-        <span>Drag to pan</span> ·
-        <span><kbd>Tab</kbd> cycle</span> ·
-        <span><kbd>Esc</kbd> close</span>
+
+      <div class="hud-bottom-left">
+        <span id="graph-status" class="mono-readout" aria-live="polite">Loading graph…</span>
+        <span class="hud-sep" aria-hidden="true">·</span>
+        <span class="hud-keys">Click node · Drag · <kbd>Tab</kbd> cycle · <kbd>Esc</kbd> close</span>
+      </div>
+
+      <div class="hud-bottom-right" role="group" aria-label="Zoom controls">
+        <button id="zoom-out" class="micro-btn" type="button" aria-label="Zoom out" title="Zoom out">−</button>
+        <button id="zoom-fit" class="micro-btn micro-btn-fit" type="button" aria-label="Fit graph to view" title="Fit to view">Fit</button>
+        <button id="zoom-in" class="micro-btn" type="button" aria-label="Zoom in" title="Zoom in">+</button>
       </div>
     </div>
 
     <aside id="detail-card" class="detail-card" aria-hidden="true" aria-label="Selected item details">
-      <button id="card-close" class="card-close" aria-label="Close card (Esc)" title="Close (Esc)">✕</button>
+      <div class="card-topbar">
+        <span id="card-eyebrow" class="card-eyebrow">INSPECTOR</span>
+        <button id="card-close" class="card-close" type="button" aria-label="Close panel (Esc)" title="Close (Esc)">✕</button>
+      </div>
       <div id="card-body" class="card-body"></div>
     </aside>
   </main>

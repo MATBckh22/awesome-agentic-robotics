@@ -53,9 +53,9 @@ CATEGORY_ORDER = [
     ("foundations", "Foundations and Early Bridges"),
 ]
 CATEGORY_COLOR = {
-    "tutorials": "#8b5cf6", "talks": "#06b6d4", "rua": "#1f6feb", "cap": "#f59e0b",
-    "verify": "#10b981", "bench": "#ef4444", "wam": "#a855f7", "vla": "#ec4899",
-    "foundations": "#64748b",
+    "tutorials": "#6c5aab", "talks": "#2e6f91", "rua": "#245bb9", "cap": "#dc4825",
+    "verify": "#507557", "bench": "#b63127", "wam": "#c27824", "vla": "#8c4b6e",
+    "foundations": "#6b6b64",
 }
 
 # Controlled vocabulary for labels: deterministic, auditable, no invention.
