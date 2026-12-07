@@ -1075,28 +1075,9 @@ a {
   }
 }
 
-/* Orthographic globe and expanded category view */
-.globe-surface { fill: url(#globe-surface); stroke: #a8aea1; stroke-width: 1.4px; }
-.globe-grid { fill: none; stroke: #a4aa9c; stroke-opacity: 0.34; pointer-events: none; }
-.links-layer { pointer-events: none; }
-.links-layer path { fill: none; }
-.category-marker { cursor: pointer; }
-.category-marker circle { stroke: var(--paper); stroke-width: 2.5px; }
-.category-marker:hover circle, .category-marker:focus-visible circle { stroke: var(--ink); }
-.category-marker text { text-anchor: middle; fill: white; font-size: 11px; font-weight: 700; pointer-events: none; }
-.category-focus { overflow-y: auto; }
-.category-focus #graph-svg { cursor: default; }
-.category-focus .globe-grid, .category-focus .globe-surface { opacity: 0.32; }
-.category-focus .node-label { font-size: 13px; fill: var(--ink); }
-.category-focus .node-group.dimmed { opacity: 0.66; }
-
-.category-marker .category-count { font-size: 16px; }
-.category-marker .category-marker-label {
-  font-size: 12px; fill: var(--ink); stroke: var(--paper); stroke-width: 4px; paint-order: stroke;
-}
-.globe-back { position: absolute; top: 12px; left: 18px; z-index: 2; width: auto; padding-inline: 10px; }
-.globe-back:not([hidden]) { display: block; }
-.category-focus .hud-keys, .category-focus .hud-bottom-right { display: none; }
-.category-focus .node-label { opacity: 1; }
-.category-focus .link { stroke-opacity: .11; }
-.category-focus .link.highlighted { stroke-opacity: .75; }
+.category-icon { cursor: pointer; }
+.category-icon circle { stroke: var(--paper); stroke-width: 2.5px; }
+.category-icon:hover circle, .category-icon:focus-visible circle { stroke: var(--ink); }
+.category-icon text { text-anchor: middle; pointer-events: none; font-weight: 700; }
+.category-number { fill: white; font-size: 15px; }
+.category-name { fill: var(--ink); stroke: var(--paper); stroke-width: 4px; paint-order: stroke; font-size: 12px; }
