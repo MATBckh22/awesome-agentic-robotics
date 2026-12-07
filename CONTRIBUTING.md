@@ -11,14 +11,11 @@ Thanks for your interest in contributing to **Awesome Agentic Robotics**! To kee
 ## Entry Quality Rules
 
 1. **Check for duplicates** before adding a paper, harness, benchmark, or video.
-2. **Match the entry format** and keep entries in **reverse chronological order** (newest first) within each section:
-   ```markdown
-   - **[Short Name](https://arxiv.org/abs/YYMM.NNNNN)** — *Full Paper Title* *(Mon YYYY)*. One-sentence summary falsifiable from the abstract.
-   ```
+2. **Match the entry format** and sort entries newest first within each section by first public arXiv date (UTC). In the README, put the title and verified resource links in the first table column and the date (YYYY-MM-DD) in the second. The separate AI4SE list uses dated bullets.
 3. **Keep descriptions falsifiable from the abstract.** Avoid marketing superlatives ("revolutionizes", "solves general manipulation").
 4. **Every numeric claim must carry its denominator** (e.g., *"18.8% escape rate, 15/80 multi-room levels"*, never a bare percentage).
 5. **No unverified links or guessed IDs.** Every arXiv ID, GitHub URL, and YouTube link must be opened and verified live before merge. For workshop talks without a verified recording URL yet, record `venue, year, title, channel` and omit the URL until verified.
-6. **Date every entry** (month and year) and keep [`bib/references.bib`](bib/references.bib) in sync.
+6. **Date every entry** and keep [`bib/references.bib`](bib/references.bib) in sync.
 7. **Mark opinion as opinion.** Predictions and editorial commentary belong only in the labelled *Where We Think This Goes (Opinion)* section.
 
 ## Submitting a Pull Request

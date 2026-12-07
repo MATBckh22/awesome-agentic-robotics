@@ -101,6 +101,7 @@ def split_sections(md: str):
 
 
 PAPER_RE = re.compile(r"^\s*-\s+\*\*\[(?P<label>[^\]]+)\]\((?P<url>https?://arxiv\.org/abs/(?P<id>[0-9]{4}\.[0-9]{4,5}))\)\*\*")
+PAPER_TABLE_RE = re.compile('^\\|\\s*\\*\\*(?P<label>.+?)\\*\\*<br>.*?\\]\\((?P<url>https?://arxiv\\.org/abs/(?P<id>[0-9]{4}\\.[0-9]{4,5}))\\)')
 YT_RE = re.compile(r"^\s*-\s+\*\*\[(?P<title>[^\]]+)\]\((?P<url>https?://www\.youtube\.com/(?:watch\?v=|playlist\?list=)(?P<vid>[A-Za-z0-9_\-]+)[^)]*)\)\*\*")
 SEEALSO_RE = re.compile(r"\(See also:\s*\[[^\]]*\]\((?P<anchor>#[a-z0-9\-]+)\)")
 
@@ -119,7 +120,7 @@ def parse_readme(md: str):
         if not cat:
             continue
         for ln in body:
-            m = PAPER_RE.match(ln)
+            m = PAPER_RE.match(ln) or PAPER_TABLE_RE.match(ln)
             if m and cat != "talks":
                 pid = m.group("id")
                 if pid not in papers:

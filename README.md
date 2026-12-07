@@ -1,6 +1,8 @@
 # Awesome Agentic Robotics [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **Robotics is moving into a harness phase:** the frontier is no longer the policy alone, but the loop — tools, execution, verification, and retention — wrapped around it.
+> **Robotics is going into an agentic phase** — moving beyond monolithic, data-hungry end-to-end policies toward closed-loop, tool-using, self-verifying systems where AI for Software Engineering (AI4SE) converges with AI for Robotics (AI4R).
+
+Instead of relying solely on ever-larger teleoperation datasets to learn every long-horizon behavior from scratch, modern agentic robotics wraps frontier reasoning, vision-language, and coding models inside structured **robot-use harnesses**: perception augmentation, skill libraries, executable code generation, self-verification loops, and evolutionary memory sitting atop visuomotor (VLA / diffusion / flow) and world-model substrates. This repository curates the foundational papers, 2026 agentic-robotics breakthroughs, CoRL workshops, and research talks defining this transition.
 
 Much of this field currently moves faster in **conference workshops and tutorial tracks** than in journal pages: CoRL and ICRA sessions on harness design, verification, robot-use agents, and skill retention are where the arguments get made, and the recordings are often the only durable record of them. This repository curates those workshops and talks alongside the foundational robotics papers, 2026 robot-use agent and harness breakthroughs, verification frameworks, benchmarks, and a verified 114-paper BibTeX bibliography in **[`bib/references.bib`](bib/references.bib)**. Software-engineering milestones that seeded these patterns live in a separate companion track: **[`AI4SE.md`](AI4SE.md)**.
 
@@ -43,13 +45,15 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: tutorial, taxonomy, position paper, or open research platform mapping the design space of agentic robotics across acting, building, and evolving.*
 
-- **[Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301)** *(Dec 2026)* — Formalizes agentic policies, harness abstractions, tool interfaces, and open research problems in robot control.
-- **[RoboAgentLab](https://arxiv.org/abs/2611.39431)** — *RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving* *(Nov 2026)*. Defines a three-axis taxonomy (Acting, Building, Evolving) paired with an open platform for studying agentic robot systems.
-- **[Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359)** — *Envisioning Agentic Robotics: A New Era of Robotic Systems* *(Nov 2026)*. Synthesizes the emergence of frontier-model-driven agentic harnesses matching or exceeding task-specific policies across embodied benchmarks.
-- **[The Bitter Lesson Comes to Robotics](https://arxiv.org/abs/2610.25287)** *(Oct 2026)* — Tracks general-purpose multimodal language models directly commanding robotic end-effector poses and analyzes the shift toward scalable general models.
-- **[Towards Agentic Robots](https://arxiv.org/abs/2610.20442)** — *Towards Agentic Robots: Model, Data, Environment, and Harness* *(Oct 2026)*. Surveys the four pillars of agentic robotics across foundation models, data pipelines, interactive environments, and runtime harnesses.
-- **[When the World Is the Test Suite](https://arxiv.org/abs/2611.22291)** — *When the World Is the Test Suite: Agentic Intelligence for the Physical World* *(Nov 2026)*. Surveys coding agents that author, test, and repair programs for robots, automated laboratories, and industrial controllers.
-- **[Multimodal Embodied Agents](https://arxiv.org/abs/2610.30108)** — *Multimodal Embodied Agents: A Unified Capability-centric Perspective from Computer-Use to Robot-Use* *(Oct 2026)*. Compares computer-use and robot-use agents across five core capabilities: perceive, anticipate, plan, act, and verify.
+| Title & links | Date |
+| --- | --- |
+| **Agentic Policies: A Tutorial**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.06301) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://agenticpolicies.org/) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/VT-Collab/agentic-tutorial) | 2026-12-03 |
+| **RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.39431) | 2026-11-29 |
+| **When the World Is the Test Suite: Agentic Intelligence for the Physical World**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.22291) | 2026-11-17 |
+| **Envisioning Agentic Robotics: A New Era of Robotic Systems**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.18359) | 2026-11-13 |
+| **Multimodal Embodied Agents: A Unified Capability-centric Perspective from Computer-Use to Robot-Use**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.30108) | 2026-10-21 |
+| **The Bitter Lesson Comes to Robotics**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.25287) | 2026-10-18 |
+| **Towards Agentic Robots: Model, Data, Environment, and Harness**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.20442) | 2026-10-14 |
 
 ---
 
@@ -98,35 +102,37 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: a **runtime** — perception augmentation, tools, context, execution, and feedback — with a frontier or post-trained model inside it, rather than a standalone policy.*
 
-- **[Fast-RUA](https://arxiv.org/abs/2612.06021)** — *Fast-RUA: Post-Training a Real-Time Robot-Use Agent* *(Dec 2026)*. Post-trains a robot-use agent to reduce control latency for real-time closed-loop execution.
-- **[ANCHOR](https://arxiv.org/abs/2612.02981)** — *ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation* *(Dec 2026)*. Decouples high-level semantic reasoning from embodiment-specific motor control via an executive runtime harness for zero-shot navigation and mobile manipulation.
-- **[Neso](https://arxiv.org/abs/2612.02557)** — *Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning* *(Dec 2026)*. Applies reinforcement learning to unlock embodied robot-use control capabilities inside general-purpose LLMs.
-- **[Harness²](https://arxiv.org/abs/2611.41846)** — *Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation* *(Nov 2026)*. Uses a meta-level VLM harness to construct and refine specialized robotic harnesses for millimeter-precision, contact-rich manipulation.
-- **[X-Harness / Toward Agentic Robotics](https://arxiv.org/abs/2611.34778)** — *Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents* *(Nov 2026)*. Large-scale controlled study measuring how harness design choices affect performance across models, VLAs, and world-model baselines.
-- **[Training Reasoning Models in Simulation to Natively Use Real Robots](https://arxiv.org/abs/2611.18562)** *(Nov 2026)* — Trains open reasoning models in simulation to natively operate physical robots as robot-use agents without relying on proprietary frontier models.
-- **[Reins](https://arxiv.org/abs/2611.16632)** — *Reins: Frontier Multimodal Models Driving Real Robot Arms on Long-Horizon Tasks, Zero-Shot* *(Nov 2026)*. Introduces an embodied harness enabling frontier multimodal models to drive real robot arms through long-horizon, contact-rich tasks zero-shot.
-- **[JustRUA](https://arxiv.org/abs/2611.16009)** — *JustRUA: A Controlled Study of GPT-6 Robot-Use Agents* *(Nov 2026)*. Controlled ablation study separating base model capability from harness scaffolding in GPT-6 robot-use agents.
-- **[AMP1 / On Agentic Manipulation Policies](https://arxiv.org/abs/2611.09892)** — *On Agentic Manipulation Policies* *(Nov 2026)*. Formulates and empirically analyzes agentic manipulation policies compared against monolithic visuomotor baselines.
-- **[Democratizing Robot-Use Agents](https://arxiv.org/abs/2611.01560)** — *Democratizing Robot-Use Agents: A Unified Harness with Open Models* *(Nov 2026)*. Evaluates a unified open harness enabling open-weight models to operate as robot-use agents.
-- **[OpenRUA](https://arxiv.org/abs/2610.02459)** — *OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies* *(Oct 2026)*. Evaluates open robot-use agents acting directly as zero-shot visuomotor policies without task-specific robot retraining.
-- **[Robo-Harness K1](https://arxiv.org/abs/2609.29389)** — *Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation* *(Sep 2026)*. Augments robot-use agents with structured visual and geometric perception tools inside the harness.
-- **[HarnessPAI](https://arxiv.org/abs/2609.29166)** — *HarnessPAI: An Evolving Harness for Physical AI* *(Sep 2026)*. Presents an evolving physical-AI harness wrapping perception, reasoning, and decision components around low-level action models.
-- **[Agent as Policy](https://arxiv.org/abs/2609.12541)** — *Agent as Policy for Robotic Manipulation* *(Sep 2026)*. Casts robotic manipulation directly as an agentic decision loop invoking perception, planning, and control primitives.
-- **[Show-Harness](https://arxiv.org/abs/2609.10522)** — *Show-Harness: Just a VLM Agent Can Play Robots* *(Sep 2026)*. Introduces an embodied harness allowing pretrained VLM agents to control robots via structured semantic action interfaces.
-- **[Harness VLA](https://arxiv.org/abs/2607.08448)** — *Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents* *(Jul 2026)*. Wraps frozen visuomotor VLA models as callable primitives steered by a memory-guided agent for long-horizon manipulation.
-- **[CARE-VLA](https://arxiv.org/abs/2612.05148)** — *CARE-VLA: Context-Aware Retrieval of Execution Experience for Agentic VLA Planning* *(Dec 2026)*. Training-free step-level experience retrieval injecting compact multimodal memory cards of prior primitive executions into agentic VLA planning.
-- **[ManipISA](https://arxiv.org/abs/2612.05002)** — *Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents* *(Dec 2026)*. Introduces an instruction-set-architecture abstraction between LLM planning and monitored robot execution to cut token cost for open-weight agents.
-- **[PAT](https://arxiv.org/abs/2612.04896)** — *PAT: A Local Physical Agent That Teaches Its Own VLA* *(Dec 2026)*. Local hierarchical physical agent that bootstraps and trains its own specialized VLA directly from successful orchestrator subgoals.
-- **[RA-RT](https://arxiv.org/abs/2611.40946)** — *RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling* *(Nov 2026)*. Enables asynchronous skill scheduling so a 9B planner commits upcoming skills or reacts to execution reports without stalling the robot.
-- **[Geometric Abstraction for Agentic Policies](https://arxiv.org/abs/2611.05058)** — *Do Agentic Policies Need to Look at Every Step? Geometric Abstraction for Reasoning and Action* *(CoRL 2026 Workshop, Nov 2026)*. Reasons over RGB-D-grounded 3D symbolic object-part abstractions instead of re-querying raw images on every control step.
-- **[HexaShell](https://arxiv.org/abs/2610.23479)** — *HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World* *(Oct 2026)*. Thin, task-agnostic harness exposing 14 perception, motion, and state tools invoked from single Python cells per turn.
-- **[Has GPT-6-Astra Achieved Embodied Intelligence?](https://arxiv.org/abs/2610.22471)** *(Team SenseNova, Oct 2026)* — Empirical evaluation of GPT-6 Astra across 12 embodied benchmarks covering tabletop manipulation, humanoids, mobile platforms, and dexterous hands.
-- **[TacZero](https://arxiv.org/abs/2610.07621)** — *TacZero: Training-Free Peg Insertion Using a General-Purpose Vision-Language Model with Tactile Feedback* *(Oct 2026)*. Feeds camera views, robot state, and three-axis tactile readings to a general-purpose VLM for training-free peg insertion.
-- **[PyRUA-Lean](https://arxiv.org/abs/2610.01939)** — *Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens* *(Oct 2026)*. Composes robot primitives and VLA skills inside self-checking Python cells, raising success from 63.1% to 71.7% while cutting tokens by 65%.
-- **[RoboHarness](https://arxiv.org/abs/2607.18060)** — *RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning* *(ECCV 2026 Workshop, Jul 2026)*. Wraps VLAs, WAMs, RL policies, and TAMP planners behind a memory-driven routing agent for long-horizon tasks.
-- **[VIA](https://arxiv.org/abs/2607.11119)** — *VIA: Visual Interface Agent for Robot Control* *(Jul 2026)*. Lets off-the-shelf multimodal agents drive manipulators through a virtual visual workspace with mouse-like pixel probing tools.
-- **[RHO](https://arxiv.org/abs/2606.16458)** — *RHO: Your Coding Agent is Secretly a Roboticist* *(Jun 2026)*. Uses software coding agents at development time to search over multi-file policy repositories composing perception and control primitives.
-- **[RoboClaw](https://arxiv.org/abs/2603.11558)** — *RoboClaw: An Agentic Framework for Scalable Long-Horizon Robotic Tasks* *(Mar 2026)*. VLM agent collects self-resetting forward/recovery action pairs, refines policies, and sequences them for scalable long-horizon execution.
+| Title & links | Date |
+| --- | --- |
+| **Fast-RUA: Post-Training a Real-Time Robot-Use Agent**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.06021) | 2026-12-03 |
+| **CARE-VLA: Context-Aware Retrieval of Execution Experience for Agentic VLA Planning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.05148) | 2026-12-03 |
+| **Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.05002) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/Harbara-Ai/ManipISA) | 2026-12-03 |
+| **PAT: A Local Physical Agent That Teaches Its Own VLA**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.04896) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://lukelin-web.github.io/pat-website/) | 2026-12-03 |
+| **ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.02981) | 2026-12-02 |
+| **Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.02557) | 2026-12-01 |
+| **Harness$^2$: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.41846) | 2026-11-30 |
+| **RA-RT: Robot Agents in Real Time via Learned Asynchronous Skill Scheduling**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.40946) | 2026-11-30 |
+| **Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.34778) | 2026-11-25 |
+| **Training Reasoning Models in Simulation to Natively Use Real Robots**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.18562) | 2026-11-13 |
+| **Reins: Frontier Multimodal Models Driving Real Robot Arms on Long-Horizon Tasks, Zero-Shot**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.16632) | 2026-11-12 |
+| **JustRUA: A Controlled Study of GPT-6 Robot-Use Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.16009) | 2026-11-11 |
+| **On Agentic Manipulation Policies**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.09892) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://apple-aiml-research.github.io/ml-amp/) | 2026-11-06 |
+| **Do Agentic Policies Need to Look at Every Step? Geometric Abstraction for Reasoning and Action**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.05058) | 2026-11-03 |
+| **Democratizing Robot-Use Agents: A Unified Harness with Open Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.01560) | 2026-11-01 |
+| **HexaShell: A Universal Harness for Robot Coding Agents in Simulation and the Real World**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.23479) | 2026-10-16 |
+| **Has GPT-6-Astra Achieved Embodied Intelligence?**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.22471) | 2026-10-15 |
+| **TacZero: Training-Free Peg Insertion Using a General-Purpose Vision-Language Model with Tactile Feedback**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.07621) | 2026-10-06 |
+| **OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.02459) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/terminalworld/OpenRUA) | 2026-10-01 |
+| **Fewer Tokens, Better Action: GPT-6 Astra Robot Agents with 14% Higher Success Rate but 65% Fewer Tokens**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.01939) | 2026-10-01 |
+| **Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.29389) | 2026-09-24 |
+| **HarnessPAI: An Evolving Harness for Physical AI**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.29166) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://darwin-agent.github.io/HarnessPAI) | 2026-09-24 |
+| **Agent as Policy for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.12541) | 2026-09-11 |
+| **Show-Harness: Just a VLM Agent Can Play Robots**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.10522) | 2026-09-09 |
+| **RoboHarness: Memory-Driven Orchestration of Heterogeneous Robot Policies for Long-Horizon Planning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.18060) | 2026-07-20 |
+| **VIA: Visual Interface Agent for Robot Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.11119) | 2026-07-13 |
+| **Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.08448) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/RLinf/RPent) | 2026-07-09 |
+| **RHO: Your Coding Agent is Secretly a Roboticist**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2606.16458) | 2026-06-15 |
+| **RoboClaw: An Agentic Framework for Scalable Long-Horizon Robotic Tasks**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2603.11558) | 2026-03-12 |
 
 ---
 
@@ -134,24 +140,26 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: executable code or control graphs synthesized and adapted by coding agents, often running without the LLM in the inner control loop.*
 
-- **[CaAP](https://arxiv.org/abs/2611.40563)** — *CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation* *(Nov 2026)*. Generates and adapts executable manipulation policy code online from execution feedback under cold-start settings.
-- **[CaTS](https://arxiv.org/abs/2611.38632)** — *Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision* *(Nov 2026)*. Grounds code-generating robot agents using demonstration priors and tactile feedback for contact-rich manipulation.
-- **[ACE-CaP-0](https://arxiv.org/abs/2611.16872)** — *ACE-CaP-0: Real-World Code-as-Policies in the Era of Experience* *(Nov 2026)*. Scales Code-as-Policies on physical robots by retaining structured execution experience across real-world trials.
-- **[RAPID](https://arxiv.org/abs/2609.30249)** — *RAPID: Robot Agentic Programming from Demonstrations* *(Sep 2026)*. Uses coding agents to synthesize and refine structured robot programs directly from demonstrations.
-- **[RACaP](https://arxiv.org/abs/2609.29394)** — *RACaP: Agentic Reasoning, Acting, and Coding as Policies for Evolvable Robot Learning* *(Sep 2026)*. Separates reusable robot code artifacts from runtime repair to reduce latency and enable evolvable learning from experience.
-- **[GaP](https://arxiv.org/abs/2607.05369)** — *GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks* *(Jul 2026)*. Represents control logic as evolving multi-agent policy graphs for variational automation tasks.
-- **[CaP-X](https://arxiv.org/abs/2603.22435)** — *CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation* *(Mar 2026)*. Framework for benchmarking and iteratively improving coding agents on robotic manipulation stacks. *(See also: [Benchmarks and Audits](#benchmarks-and-audits).)*
-- **[ALRM](https://arxiv.org/abs/2601.19510)** — *ALRM: Agentic LLM for Robotic Manipulation* *(Jan 2026)*. Combines agentic tool invocation with programmatic motion synthesis for multi-step robotic manipulation.
-- **[Code as Policies](https://arxiv.org/abs/2209.07753)** — *Code as Policies: Language Model Programs for Embodied Control* *(Sep 2022)*. Demonstrated that LLMs can synthesize hierarchical, reactive robot policy code from natural language instructions. *(See also: [Foundations and Early Bridges](#foundations-and-early-bridges).)*
-- **[SCAR](https://arxiv.org/abs/2612.01225)** — *SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation* *(Dec 2026)*. Binds manipulation skills to typed interfaces and state predicates, checking explicit stage receipts between code-policy steps.
-- **[TouchMem](https://arxiv.org/abs/2612.01109)** — *TouchMem: Improving Embodied Coding Agents with Tactile Memory* *(Dec 2026)*. Equips VLM coding agents on CaP-X with a persistent tactile memory of contact features and reusable contact skills.
-- **[Physical Coding for Brownfield Automation](https://arxiv.org/abs/2612.00384)** — *Physical Coding for Brownfield Laboratory Automation with Multi-Modal Agentic Mobile AI Robot* *(Nov 2026)*. Three-layer execution/tactical/cognitive framework exposing legacy brownfield lab instruments as programmable agent primitives.
-- **[Atomic Policy](https://arxiv.org/abs/2611.32813)** — *Atomic Policy: Composing Atomic Manipulation Skills with Agentic Reasoning* *(Nov 2026)*. Pairs a VLM and PDDL solver to compose learned atomic skills steered via language/visual pointing and verified by a harness.
-- **[Objectives as Policies](https://arxiv.org/abs/2611.18298)** — *Objectives as Policies: Vision-Language Model Cost Programs for Contact-Rich Manipulation* *(Nov 2026)*. VLMs write staged mathematical cost programs solved by sampling-based MPC and revised from digital-twin rollouts before physical deployment.
-- **[FORCA](https://arxiv.org/abs/2610.31841)** — *FORCA: A Force-Aware Coding Agent for Contact-Rich Robot Manipulation* *(Oct 2026)*. Coding agent reads camera images and wrist F/T telemetry to synthesize Python programs for contact probing and force-responsive manipulation.
-- **[URAI / Make Code as Policy Great Again](https://arxiv.org/abs/2609.39018)** — *Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools* *(Sep 2026)*. Pairs a programming agent that authors and revises robot tools with an execution agent that selects and parameterizes them.
-- **[ReKep](https://arxiv.org/abs/2409.01652)** — *ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation* *(CoRL 2024, Sep 2024)*. VLMs author Python constraint functions over 3D keypoints from RGB-D, solved online by hierarchical trajectory optimization.
-- **[VoxPoser](https://arxiv.org/abs/2307.05973)** — *VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models* *(CoRL 2023, Jul 2023)*. LLMs write code querying VLMs to compose 3D affordance/constraint value maps for zero-shot motion planning.
+| Title & links | Date |
+| --- | --- |
+| **SCAR: Stage-Contracted Adaptation and Refinement of Executable Code Policies for Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.01225) | 2026-12-01 |
+| **TouchMem: Improving Embodied Coding Agents with Tactile Memory**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.01109) | 2026-12-01 |
+| **Physical Coding for Brownfield Laboratory Automation with Multi-Modal Agentic Mobile AI Robot**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.00384) | 2026-11-30 |
+| **CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.40563) | 2026-11-30 |
+| **Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.38632) | 2026-11-28 |
+| **Atomic Policy: Composing Atomic Manipulation Skills with Agentic Reasoning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.32813) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://aaronzkd.github.io/atomic-policy/) | 2026-11-24 |
+| **Objectives as Policies: Vision-Language Model Cost Programs for Contact-Rich Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.18298) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://zihaolu001.github.io/oap-project/) | 2026-11-13 |
+| **ACE-CaP-0: Real-World Code-as-Policies in the Era of Experience**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.16872) | 2026-11-12 |
+| **FORCA: A Force-Aware Coding Agent for Contact-Rich Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.31841) | 2026-10-22 |
+| **Make Code as Policy Great Again: Frontier Agents Write, Call, and Evolve Robot Tools**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.39018) | 2026-09-30 |
+| **RAPID: Robot Agentic Programming from Demonstrations**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.30249) | 2026-09-24 |
+| **RACaP: Agentic Reasoning, Acting, and Coding as Policies for Evolvable Robot Learning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.29394) | 2026-09-24 |
+| **GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.05369) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://graph-robots.github.io/gap) | 2026-07-06 |
+| **CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2603.22435) (See also: [Benchmarks and Audits](#benchmarks-and-audits)) | 2026-03-23 |
+| **ALRM: Agentic LLM for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2601.19510) | 2026-01-27 |
+| **ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2409.01652) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://rekep-robot.github.io/) | 2024-09-03 |
+| **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2307.05973) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://voxposer.github.io) | 2023-07-12 |
+| **Code as Policies: Language Model Programs for Embodied Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2209.07753) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://code-as-policies.github.io) (See also: [Foundations and Early Bridges](#foundations-and-early-bridges)) | 2022-09-16 |
 
 ---
 
@@ -159,23 +167,25 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: a verifier, safety guardrail, trajectory diagnostician, System-1/System-2 alignment loop, skill-evolution mechanism, or agentic data-curation pipeline that establishes whether a behavior worked and retains that evidence. This remains the most load-bearing bottleneck in deploying agentic robots.*
 
-- **[Agentic Data Curation](https://arxiv.org/abs/2612.06252)** — *Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates* *(Dec 2026)*. Uses coding agents to curate and synthesize training trajectories that train learned policies toward privileged-code success rates.
-- **[Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement](https://arxiv.org/abs/2612.05648)** *(Dec 2026)* — Introduces a four-stage evidence-grounded trajectory diagnosis workflow to pinpoint why robot harness executions failed and guide targeted fixes.
-- **[RoboIntervene](https://arxiv.org/abs/2612.05133)** — *RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution* *(Dec 2026)*. Dataset and framework for detecting VLA/WAM deviations and deciding when to intervene and how to recover execution.
-- **[InSync](https://arxiv.org/abs/2612.04415)** — *InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning* *(Dec 2026)*. Aligns slow deliberative reasoning (System 2) with fast visuomotor execution (System 1) via reinforcement learning.
-- **[GigaEvo-Robotics](https://arxiv.org/abs/2612.02290)** — *GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots* *(Dec 2026)*. Converts failed rollouts into verified, reusable skills across simulation and real-world long-horizon tasks.
-- **[RoboVerify](https://arxiv.org/abs/2611.40769)** — *RoboVerify: A Self-Verification Framework for Agentic Robotics* *(Nov 2026)*. Introduces automated self-verification loops so robot agents detect, diagnose, and recover from execution failures.
-- **[Task-Level Experience Distillation](https://arxiv.org/abs/2611.16246)** — *What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation* *(Nov 2026)*. Distills recovery and task-level experience from a supervising agent back into the underlying VLA policy.
-- **[LEASH](https://arxiv.org/abs/2611.14115)** — *LEASH: Stay Safe in Agentic Robotics* *(Nov 2026)*. Introduces runtime safety constraints and guardrails for foundation-model-driven agentic robot control.
-- **[SEAR](https://arxiv.org/abs/2610.18792)** — *SEAR: Self-Evolving Agentic Robotics* *(Oct 2026)*. Framework in which robot agents write control code, test it, and retain verified behaviors as persistent skills and memories for subsequent tasks.
-- **[ASPIRE](https://arxiv.org/abs/2607.00272)** — *ASPIRE: Agentic /Skills Discovery for Robotics* *(Jul 2026)*. Autonomously discovers, verifies, and retains reusable `/skills` libraries for robotic manipulation.
-- **[ENPIRE](https://arxiv.org/abs/2606.19980)** — *ENPIRE: Agentic Robot Policy Self-Improvement in the Real World* *(Jun 2026)*. Enables real-world iterative policy self-improvement through autonomous agentic experimentation and feedback loops.
-- **[Agentic Hill Climbing](https://arxiv.org/abs/2612.05579)** — *Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning* *(Dec 2026)*. Uses an agentic harness to build a local simulator and iteratively search for verified corrections to foundation-policy failures.
-- **[ActiveMoMa](https://arxiv.org/abs/2612.03729)** — *ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation* *(Dec 2026)*. Distills executed, outcome-verified recovery trajectories into an 8B mobile-manipulation student deciding when to retry or replan.
-- **[EmbodiEvo](https://arxiv.org/abs/2612.03276)** — *EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents* *(Dec 2026)*. Stores execution experiences and dependencies in a graph, composing and revising them across new tasks from real outcomes.
-- **[Know When to Escalate (CARE)](https://arxiv.org/abs/2610.30587)** — *Know When to Escalate: Critic-Guided Adaptive Execution for Cloud-Local Embodied Agents* *(Oct 2026)*. Runs a fast local agent by default and uses a lightweight critic to escalate to a cloud model only when execution looks unreliable.
-- **[RoboRSI](https://arxiv.org/abs/2610.12424)** — *RoboRSI: Stable, Efficient, and Reusable Robot Self-Evolution in Complex Real-World Environments* *(Oct 2026)*. Structures robot code into compound, atomic, and base skills and selectively repairs only the failing branch.
-- **[Zetta ζ](https://arxiv.org/abs/2608.16590)** — *Zetta ζ: An Efficient Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence* *(Aug 2026)*. Evolves code-based critics and recovery skills online around a frozen base policy across three multi-timescale loops.
+| Title & links | Date |
+| --- | --- |
+| **Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.06252) | 2026-12-03 |
+| **Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.05648) | 2026-12-03 |
+| **Agentic Hill Climbing: Test-Time Policy Optimization for Robot Learning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.05579) | 2026-12-03 |
+| **RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.05133) | 2026-12-03 |
+| **ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.03729) | 2026-12-02 |
+| **EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.03276) | 2026-12-02 |
+| **InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.04415) | 2026-12-01 |
+| **GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.02290) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://gigaevo-robotics.github.io) | 2026-12-01 |
+| **RoboVerify: A Self-Verification Framework for Agentic Robotics**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.40769) | 2026-11-30 |
+| **What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.16246) | 2026-11-12 |
+| **LEASH: Stay Safe in Agentic Robotics**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.14115) | 2026-11-10 |
+| **Know When to Escalate: Critic-Guided Adaptive Execution for Cloud-Local Embodied Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.30587) | 2026-10-22 |
+| **SEAR: Self-Evolving Agentic Robotics**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.18792) | 2026-10-13 |
+| **RoboRSI: Stable, efficient, and reusable robot self-evolution in complex real-world environments**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.12424) | 2026-10-08 |
+| **Zetta $ζ$: An Efficient Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2608.16590) | 2026-08-17 |
+| **ASPIRE: Agentic /Skills Discovery for Robotics**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.00272) | 2026-06-30 |
+| **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2606.19980) | 2026-06-18 |
 
 ---
 
@@ -183,16 +193,18 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: an evaluation suite, procedural task generator, scaling study, or deployment/safety audit. Note: aggregate scores are **not** directly comparable across benchmarks unless task definitions, denominators, and trial counts are explicitly matched.*
 
-- **[OpenCaP Audit](https://arxiv.org/abs/2612.02930)** — *What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment* *(Dec 2026)*. Audits open-weight Code-as-Policy benchmarks to surface reliability, safety, and deployment failures obscured by headline success rates.
-- **[RoboEscape](https://arxiv.org/abs/2612.02012)** — *RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents* *(Dec 2026)*. Procedurally generates verifiable multi-stage escape-room environments to evaluate long-horizon reasoning and recovery in robot-use agents.
-- **[When Coding Agents Get Arms](https://arxiv.org/abs/2611.11438)** — *When Coding Agents Get Arms: Safety Risks Across the Digital-Physical Boundary* *(Nov 2026)*. Audits physical safety risks introduced when zero-shot coding agents directly command real robot arms.
-- **[RoboARCade](https://arxiv.org/abs/2611.08209)** — *RoboARCade: Benchmarking Agentic Robot Control* *(Nov 2026)*. Benchmark of long-horizon manipulation tasks designed to evaluate agents acting directly as robot policies.
-- **[RoboColosseum](https://arxiv.org/abs/2611.02497)** — *RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild* *(Nov 2026)*. Distributed real-world evaluation protocol for reproducible in-the-wild comparison of general-purpose robot policies across embodiments.
-- **[RobotAgentBench](https://arxiv.org/abs/2610.34649)** — *RobotAgentBench: Towards Open-world Robot Autonomy* *(Oct 2026)*. Evaluates open-world autonomy requirements beyond fixed short-horizon visuomotor manipulation.
-- **[PhysRSI-eval](https://arxiv.org/abs/2610.26848)** — *Where is Physical RSI capability from? An Observational Scaling Law of LLM-as-policy* *(Oct 2026)*. Introduces a five-axis evaluation suite quantifying physical recursive self-improvement and scaling laws for LLM-as-policy agents.
-- **[RobotWorld](https://arxiv.org/abs/2610.10409)** — *RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments* *(Oct 2026)*. Benchmarks multimodal tool-using and code-writing agents across diverse robot embodiments and physical tasks.
-- **[Embodied Agent Arena](https://arxiv.org/abs/2610.00854)** — *Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena* *(Oct 2026)*. Empirical benchmark evaluating ten frontier VLM agents on scene interpretation, execution, and full task-condition satisfaction.
-- **[LIBERO-Agent](https://arxiv.org/abs/2609.39507)** — *LIBERO-Agent: Evaluating General-Purpose Agents for Direct Embodied Manipulation* *(Sep 2026)*. Evaluates whether planning, tool use, and feedback-driven revision in general-purpose agents transfer to direct embodied manipulation.
+| Title & links | Date |
+| --- | --- |
+| **What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.02930) | 2026-12-02 |
+| **RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2612.02012) | 2026-12-01 |
+| **When Coding Agents Get Arms: Safety Risks Across the Digital-Physical Boundary**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.11438) | 2026-11-08 |
+| **RoboARCade: Benchmarking Agentic Robot Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.08209) | 2026-11-05 |
+| **RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2611.02497) | 2026-11-02 |
+| **RobotAgentBench: Towards Open-world Robot Autonomy**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.34649) | 2026-10-26 |
+| **Where is Physical RSI capability from? An Observational Scaling Law of LLM-as-policy**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.26848) | 2026-10-19 |
+| **RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.10409) | 2026-10-07 |
+| **Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.00854) | 2026-10-01 |
+| **LIBERO-Agent: Evaluating General-Purpose Agents for Direct Embodied Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.39507) | 2026-09-30 |
 - *See also:* **CaP-X** (coding-agent manipulation benchmark in [Code as Policies](#code-as-policies-and-programmatic-control)) and **SWE-bench** (execution-verified software benchmark in [`AI4SE.md`](AI4SE.md)).
 
 ---
@@ -201,11 +213,13 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: a predictive model that forecasts future physical observations/states and/or jointly generates video rollouts and robot actions — distinct from pure policies because predictive dynamics provide a built-in forward check.*
 
-- **[DreamZero](https://arxiv.org/abs/2602.15922)** — *World Action Models are Zero-shot Policies* *(Feb 2026)*. Demonstrates joint video-and-action World Action Models acting as zero-shot manipulation policies.
-- **[Genie Envisioner](https://arxiv.org/abs/2508.05635)** — *Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation* *(Aug 2025)*. Unifies video world modeling, policy learning, and closed-loop neural evaluation for robotic manipulation.
-- **[DreamGen](https://arxiv.org/abs/2505.12705)** — *DreamGen: Unlocking Generalization in Robot Learning through Video World Models* *(May 2025)*. Synthesizes neural robot trajectories via video world models to generalize policies to novel tasks and scenes.
-- **[GR-1](https://arxiv.org/abs/2312.13139)** — *Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation* *(Dec 2023)*. Transfers large-scale generative video pretraining to multi-task visual robotic manipulation.
-- **[AW-0: Agentic World Action Models](https://arxiv.org/abs/2610.30136)** — *Agentic World Action Models* *(Oct 2026)*. Jointly generates executable skill code, future video predictions, and motor actions in one mixture-of-transformers.
+| Title & links | Date |
+| --- | --- |
+| **Agentic World Action Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.30136) | 2026-10-21 |
+| **World Action Models are Zero-shot Policies**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2602.15922) | 2026-02-17 |
+| **Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2508.05635) | 2025-08-07 |
+| **DreamGen: Unlocking Generalization in Robot Learning through Video World Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2505.12705) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/NVIDIA/GR00T-Dreams) | 2025-05-19 |
+| **Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2312.13139) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://GR1-Manipulation.github.io) | 2023-12-20 |
 
 ---
 
@@ -213,21 +227,23 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: a trained policy (or large-scale robot dataset) mapping observations directly to actions — forming the low-level motor substrate beneath agentic orchestration.*
 
-- **[π\*₀.₆ / RECAP](https://arxiv.org/abs/2511.14759)** — *π\*₀.₆: a VLA That Learns From Experience* *(Nov 2025)* [[Blog](https://www.pi.website/blog/pistar06)]. Applies RL from experience and corrective feedback (RECAP) to improve VLA reliability on real-world long-horizon tasks.
-- **[π₀.₅](https://arxiv.org/abs/2504.16054)** — *π₀.₅: a Vision-Language-Action Model with Open-World Generalization* *(Apr 2025)*. Co-trains on heterogeneous robot and web data to generalize manipulation policies to unseen homes.
-- **[π₀](https://arxiv.org/abs/2410.24164)** — *π₀: A Vision-Language-Action Flow Model for General Robot Control* *(Oct 2024)*. Pairs a pretrained VLM backbone with a continuous flow-matching action expert for high-frequency dexterous control.
-- **[OpenVLA](https://arxiv.org/abs/2406.09246)** — *OpenVLA: An Open-Source Vision-Language-Action Model* *(Jun 2024)*. Open 7B-parameter VLA trained on 970k real-world robot episodes.
-- **[Octo](https://arxiv.org/abs/2405.12213)** — *Octo: An Open-Source Generalist Robot Policy* *(May 2024)*. Open transformer diffusion policy pretrained across diverse robots and adaptable to new observation and action spaces.
-- **[DROID](https://arxiv.org/abs/2403.12945)** — *DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset* *(Mar 2024)*. Dataset of 76k in-the-wild manipulation trajectories across 564 scenes.
-- **[Open X-Embodiment / RT-X](https://arxiv.org/abs/2310.08864)** — *Open X-Embodiment: Robotic Learning Datasets and RT-X Models* *(Oct 2023)*. Cross-embodiment dataset spanning 22 robot morphologies demonstrating positive multi-robot transfer.
-- **[RT-2](https://arxiv.org/abs/2307.15818)** — *RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control* *(Jul 2023)*. Coined the VLA paradigm by co-training web vision-language models with tokenized robot actions.
-- **[ALOHA / ACT](https://arxiv.org/abs/2304.13705)** — *Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware* *(Apr 2023)*. Introduced Action Chunking with Transformers (ACT) and accessible low-cost bimanual teleoperation hardware.
-- **[Diffusion Policy](https://arxiv.org/abs/2303.04137)** — *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion* *(Mar 2023)*. Formulated visuomotor control as conditional denoising diffusion over action sequences.
-- **[RT-1](https://arxiv.org/abs/2212.06817)** — *RT-1: Robotics Transformer for Real-World Control at Scale* *(Dec 2022)*. Multi-task tokenized vision-language transformer trained on real-world robotic manipulation data.
-- **[Flow Matching](https://arxiv.org/abs/2210.02747)** — *Flow Matching for Generative Modeling* *(Oct 2022)*. Continuous normalizing flow objective powering modern fast action experts such as π₀ and π₀.₅.
-- **[CLIPort](https://arxiv.org/abs/2109.12098)** — *CLIPort: What and Where Pathways for Robotic Manipulation* *(Sep 2021)*. Combines semantic CLIP representations ("what") with spatial Transporter networks ("where") for language-conditioned manipulation.
-- **[Gemini Robotics 1.5](https://arxiv.org/abs/2510.03342)** — *Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer* *(Oct 2025)*. Multi-embodiment VLA with motion transfer paired with an embodied reasoning model.
-- **[Hi Robot](https://arxiv.org/abs/2502.19417)** — *Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models* *(ICML 2025, Feb 2025)*. High-level VLM interprets complex user prompts and live feedback to direct a low-level visuomotor VLA.
+| Title & links | Date |
+| --- | --- |
+| **$π^{*}_{0.6}$: a VLA That Learns From Experience**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2511.14759) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://www.pi.website/blog/pistar06) | 2025-11-18 |
+| **Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2510.03342) | 2025-10-02 |
+| **$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2504.16054) | 2025-04-22 |
+| **Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2502.19417) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://www.pi.website/research/hirobot) | 2025-02-26 |
+| **$π_0$: A Vision-Language-Action Flow Model for General Robot Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2410.24164) | 2024-10-31 |
+| **OpenVLA: An Open-Source Vision-Language-Action Model**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2406.09246) | 2024-06-13 |
+| **Octo: An Open-Source Generalist Robot Policy**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2405.12213) | 2024-05-20 |
+| **DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2403.12945) | 2024-03-19 |
+| **Open X-Embodiment: Robotic Learning Datasets and RT-X Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2310.08864) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://robotics-transformer-x.github.io) | 2023-10-13 |
+| **RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2307.15818) | 2023-07-28 |
+| **Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2304.13705) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://tonyzhaozh.github.io/aloha/) | 2023-04-23 |
+| **Diffusion Policy: Visuomotor Policy Learning via Action Diffusion**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2303.04137) | 2023-03-07 |
+| **RT-1: Robotics Transformer for Real-World Control at Scale**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2212.06817) | 2022-12-13 |
+| **Flow Matching for Generative Modeling**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2210.02747) | 2022-10-06 |
+| **CLIPort: What and Where Pathways for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2109.12098) | 2021-09-24 |
 
 ---
 
@@ -235,12 +251,14 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 
 *Artifact: pre-2023 / early-2023 bridges establishing that language and multimodal models can select, sequence, ground, or revise robotic behaviors.*
 
-- **[PaLM-E](https://arxiv.org/abs/2303.03378)** — *PaLM-E: An Embodied Multimodal Language Model* *(Mar 2023)*. Injects continuous visual and sensor embeddings directly into an LLM for embodied planning and reasoning.
-- **[Inner Monologue](https://arxiv.org/abs/2207.05608)** — *Inner Monologue: Embodied Reasoning through Planning with Language Models* *(Jul 2022)*. Closes the planning loop by feeding scene descriptions, success detectors, and human feedback back into an LLM planner.
-- **[SayCan](https://arxiv.org/abs/2204.01691)** — *Do As I Can, Not As I Say: Grounding Language in Robotic Affordances* *(Apr 2022)*. Grounds LLM task proposals with learned value functions estimating physical skill affordances.
-- **[Zero-Shot Planners](https://arxiv.org/abs/2201.07207)** — *Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents* *(Jan 2022)*. Translates high-level instructions into admissible action sequences using pretrained language models.
+| Title & links | Date |
+| --- | --- |
+| **PaLM-E: An Embodied Multimodal Language Model**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2303.03378) | 2023-03-06 |
+| **ProgPrompt: Generating Situated Robot Task Plans using Large Language Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2209.11302) | 2022-09-22 |
+| **Inner Monologue: Embodied Reasoning through Planning with Language Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2207.05608) | 2022-07-12 |
+| **Do As I Can, Not As I Say: Grounding Language in Robotic Affordances**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2204.01691) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://say-can.github.io/) | 2022-04-04 |
+| **Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2201.07207) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://huangwl18.github.io/language-planner) | 2022-01-18 |
 - *See also:* **Code as Policies** (2022) in [Code as Policies and Programmatic Control](#code-as-policies-and-programmatic-control).
-- **[ProgPrompt](https://arxiv.org/abs/2209.11302)** — *ProgPrompt: Generating Situated Robot Task Plans using Large Language Models* *(ICRA 2023, Sep 2022)*. Prompts LLMs with programmatic environment assertions and available action APIs to generate situated robot task plans.
 
 ---
 
