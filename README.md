@@ -2,7 +2,7 @@
 
 > **Robotics is moving into a harness phase:** the frontier is no longer the policy alone, but the loop — tools, execution, verification, and retention — wrapped around it.
 
-Robotics is also moving into an **engineering phase**: physical behaviors are becoming testable artifacts, developed, audited, and revised the way software is (**AI4SE4R**). This repository curates the foundational robotics papers, 2026 robot-use agent and harness breakthroughs, verification frameworks, benchmarks, CoRL workshops, and research talks defining this shift. Parallel software-engineering milestones that inspired this stack live in a dedicated companion track: **[`AI4SE.md`](AI4SE.md)**. A verified 54-paper BibTeX bibliography is available in **[`bib/references.bib`](bib/references.bib)**.
+Much of this field currently moves faster in **conference workshops and tutorial tracks** than in journal pages: CoRL and ICRA sessions on harness design, verification, robot-use agents, and skill retention are where the arguments get made, and the recordings are often the only durable record of them. This repository curates those workshops and talks alongside the foundational robotics papers, 2026 robot-use agent and harness breakthroughs, verification frameworks, benchmarks, and a verified 80-paper BibTeX bibliography in **[`bib/references.bib`](bib/references.bib)**. Software-engineering milestones that seeded these patterns live in a separate companion track: **[`AI4SE.md`](AI4SE.md)**.
 
 **Classification rule:** every paper is classified by **what the artifact IS**, not by which lab wrote it or which task it solves. Papers spanning multiple artifact types appear once in their primary category and are cross-linked via *See also* rather than duplicated.
 
@@ -11,6 +11,7 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 ## Contents
 
 - [Tutorials, Taxonomies, and Overviews](#tutorials-taxonomies-and-overviews)
+- [YouTube Videos, CoRL Workshops, and Talks](#youtube-videos-corl-workshops-and-talks)
 - [Robot-Use Agents and Embodied Harnesses](#robot-use-agents-and-embodied-harnesses)
 - [Code as Policies and Programmatic Control](#code-as-policies-and-programmatic-control)
 - [Verification, Recovery, and Retention](#verification-recovery-and-retention)
@@ -19,7 +20,7 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 - [Learned Policies: VLA, Diffusion, and Flow-Matching](#learned-policies-vla-diffusion-and-flow-matching)
 - [Foundations and Early Bridges](#foundations-and-early-bridges)
 - [AI4SE Milestones (Parallel Track)](AI4SE.md)
-- [YouTube Videos, CoRL Workshops, and Talks](#youtube-videos-corl-workshops-and-talks)
+- [Related Curated Lists](#related-curated-lists)
 - [Where We Think This Goes (Opinion)](#where-we-think-this-goes-opinion)
 - [Contributing](#contributing)
 - [Citation and License](#citation-and-license)
@@ -28,10 +29,47 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 
 ## Tutorials, Taxonomies, and Overviews
 
-*Artifact: tutorial, taxonomy, or open research platform mapping the design space of agentic robotics across acting, building, and evolving.*
+*Artifact: tutorial, taxonomy, position paper, or open research platform mapping the design space of agentic robotics across acting, building, and evolving.*
 
 - **[Agentic Policies: A Tutorial](https://arxiv.org/abs/2612.06301)** *(Dec 2026)* — Formalizes agentic policies, harness abstractions, tool interfaces, and open research problems in robot control.
 - **[RoboAgentLab](https://arxiv.org/abs/2611.39431)** — *RoboAgentLab: A Taxonomy and Open Research Platform for Agentic Robotics Across Acting, Building, and Evolving* *(Nov 2026)*. Defines a three-axis taxonomy (Acting, Building, Evolving) paired with an open platform for studying agentic robot systems.
+- **[Envisioning Agentic Robotics](https://arxiv.org/abs/2611.18359)** — *Envisioning Agentic Robotics: A New Era of Robotic Systems* *(Nov 2026)*. Synthesizes the emergence of frontier-model-driven agentic harnesses matching or exceeding task-specific policies across embodied benchmarks.
+- **[The Bitter Lesson Comes to Robotics](https://arxiv.org/abs/2610.25287)** *(Oct 2026)* — Tracks general-purpose multimodal language models directly commanding robotic end-effector poses and analyzes the shift toward scalable general models.
+- **[Towards Agentic Robots](https://arxiv.org/abs/2610.20442)** — *Towards Agentic Robots: Model, Data, Environment, and Harness* *(Oct 2026)*. Surveys the four pillars of agentic robotics across foundation models, data pipelines, interactive environments, and runtime harnesses.
+
+---
+
+## YouTube Videos, CoRL Workshops, and Talks
+
+*Every YouTube link and workshop URL below has been verified live before merge. No guessed or unverified video IDs.*
+
+### CoRL Workshops and Conference Recordings
+
+- **[CoRL 2026 — World Models for Optimus (Patrick Cho, Austin)](https://www.youtube.com/watch?v=OANME3g4QZ4)** — CoRL 2026 presentation showcasing robot navigation clips generated by a world model with the policy in the loop.
+- **[CoRL 2025 — Conference Livestream (Day 3)](https://www.youtube.com/watch?v=9lzFVQoc4Do)** *(Conference on Robot Learning)* — Full conference recording covering omni-perception, unified force/position control, skill discovery, and panels on *Control vs. Learning* and *Humanoids & Data*.
+- **[CoRL 2024 MRM-D Workshop — Christian Gehring: Real-World Perspective on Mastering Robot Manipulation](https://www.youtube.com/watch?v=ZIzFwthEDOI)** *(Learning Systems and Robotics Lab)* — Talk from the CoRL 2024 Workshop on *Mastering Robot Manipulation in a World of Abundant Data*.
+- **[CoRL 2024 — 3D-ViTac: Learning Fine-Grained Manipulation with Visuo-Tactile Sensing](https://www.youtube.com/watch?v=ZN3mHMNZC7Q)** — CoRL 2024 presentation combining visuo-tactile sensing with diffusion policies for dexterous manipulation.
+- **[CoRL 2026 Review Playlist (sudoremove Podcast)](https://www.youtube.com/playlist?list=PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN)** — Field review covering how LLMs, agentic control, and frontier models reshaped CoRL 2026.
+
+### CoRL 2026 Workshop Hubs
+
+- **[CoRL 2026 Official Workshops & Tutorials](https://2026.corl.org/contributions/call-for-workshops)** — Official CoRL 2026 Austin workshops and tutorials portal.
+- **[LEAP 2026 — 4th CoRL Workshop on Learning Effective Abstractions for Planning](https://leap-workshop.github.io/)** — CoRL 2026 workshop on abstractions, skills, and planning interfaces for long-horizon robotics.
+- **[Scaling H2R @ CoRL 2026 — Scaling Laws and Diversity in Human-to-Robot](https://scaling-h2r-corl.github.io/)** — CoRL 2026 workshop examining human-to-robot transfer, diversity, and scaling laws.
+- **[CoRL 2026 Workshop Index](https://aiworkshoptracker.com/conference/corl/2026/)** — Directory of all 28 CoRL 2026 workshops (including *Continually Self-Improving Robots*, *Oopsie Workshop*, and *EEAI*).
+
+### Research Seminars and Deep-Dive Talks
+
+- **[Robots That Predict the Future: Dyna-2 & Physical AI — Jason Ma (Dyna Robotics)](https://www.youtube.com/watch?v=BHiYomkfoGQ)** *(Latent Space)* — Deep dive on world-action models, agentic harnesses for hour-long physical workflows, and coding agents for robotics simulation.
+- **[Princeton Robotics Seminar — Prof. Yunzhu Li (Columbia, Mar 2026)](https://www.youtube.com/watch?v=YizT9fKHrtY)** — *Scaling Robotic Manipulation via Structured World Models and Tactile Sensing*.
+- **[Fall 2025 GRASP SFI — Suraj Nair (Physical Intelligence)](https://www.youtube.com/watch?v=wz1QzZY4Iaw)** — Architecture design, data scaling, and open research directions in Vision-Language-Action foundation models.
+- **[Training General Robots for Any Task — Karol Hausman & Tobi Springenberg (Physical Intelligence)](https://www.youtube.com/watch?v=OJCT-HGxPjk)** *(Sequoia Capital)* — Behind the scenes of π₀, π\*₀.₆, and robotics' intelligence bottleneck.
+- **[π₀: A Foundation Model for Robotics — Sergey Levine](https://www.youtube.com/watch?v=5mY71rGXAkM)** *(TWIML AI Podcast)* — Pretraining and post-training recipes pairing VLMs with flow-matching action experts.
+- **[Learning, Reasoning, and Planning with Neuro-Symbolic Concepts — Jiayuan Mao (MIT)](https://www.youtube.com/watch?v=g3-uFiCQ_KI)** *(Paul G. Allen School)* — Neuro-symbolic planning and embodied reasoning (CoRL Language & Robot Learning context).
+- **[Stanford Seminar — Modeling Humans for Humanoid Robots (Xiaolong Wang, UCSD)](https://www.youtube.com/watch?v=uQ-5BryUNv8)** *(Stanford Online)* — Connecting human-level VLA reasoning with low-level dexterous and whole-body robot skills.
+- **[Can We Control Robots Zero-Shot? Unpacking Show-Harness](https://www.youtube.com/watch?v=Mjz0Ikua8Xk)** — Walkthrough of embodied harness design enabling VLM agents to control robots zero-shot.
+- **[Prime Agent: Self-Improving RLM Harness — Seth Karten (Prime Intellect)](https://www.youtube.com/watch?v=IBf6bdqHgTU)** — Discussion on continual harnesses, persistent state, tools, and recursive subagent orchestration.
+- **[新一代 LLM 正在解锁 Robot-Use Agents：通用模型如何改写机器人控制 (ZH)](https://www.youtube.com/watch?v=k6kNSQI3_zM)** — Chinese deep dive tracing RT-2 and Code as Policies to modern robot-use agents, skill libraries, and latency bottlenecks.
 
 ---
 
@@ -40,14 +78,21 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 *Artifact: a **runtime** — perception augmentation, tools, context, execution, and feedback — with a frontier or post-trained model inside it, rather than a standalone policy.*
 
 - **[Fast-RUA](https://arxiv.org/abs/2612.06021)** — *Fast-RUA: Post-Training a Real-Time Robot-Use Agent* *(Dec 2026)*. Post-trains a robot-use agent to reduce control latency for real-time closed-loop execution.
+- **[ANCHOR](https://arxiv.org/abs/2612.02981)** — *ANCHOR: An Executive Runtime Harness for Zero-Shot Vision-Language Navigation and Mobile Manipulation* *(Dec 2026)*. Decouples high-level semantic reasoning from embodiment-specific motor control via an executive runtime harness for zero-shot navigation and mobile manipulation.
 - **[Neso](https://arxiv.org/abs/2612.02557)** — *Neso: Unlocking Robot-Use Capability in LLMs Efficiently via Reinforcement Learning* *(Dec 2026)*. Applies reinforcement learning to unlock embodied robot-use control capabilities inside general-purpose LLMs.
+- **[Harness²](https://arxiv.org/abs/2611.41846)** — *Harness²: Building Robotic Harnesses with a VLM Harness for Fine-Grained Manipulation* *(Nov 2026)*. Uses a meta-level VLM harness to construct and refine specialized robotic harnesses for millimeter-precision, contact-rich manipulation.
 - **[X-Harness / Toward Agentic Robotics](https://arxiv.org/abs/2611.34778)** — *Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents* *(Nov 2026)*. Large-scale controlled study measuring how harness design choices affect performance across models, VLAs, and world-model baselines.
+- **[Training Reasoning Models in Simulation to Natively Use Real Robots](https://arxiv.org/abs/2611.18562)** *(Nov 2026)* — Trains open reasoning models in simulation to natively operate physical robots as robot-use agents without relying on proprietary frontier models.
+- **[Reins](https://arxiv.org/abs/2611.16632)** — *Reins: Frontier Multimodal Models Driving Real Robot Arms on Long-Horizon Tasks, Zero-Shot* *(Nov 2026)*. Introduces an embodied harness enabling frontier multimodal models to drive real robot arms through long-horizon, contact-rich tasks zero-shot.
 - **[JustRUA](https://arxiv.org/abs/2611.16009)** — *JustRUA: A Controlled Study of GPT-6 Robot-Use Agents* *(Nov 2026)*. Controlled ablation study separating base model capability from harness scaffolding in GPT-6 robot-use agents.
 - **[AMP1 / On Agentic Manipulation Policies](https://arxiv.org/abs/2611.09892)** — *On Agentic Manipulation Policies* *(Nov 2026)*. Formulates and empirically analyzes agentic manipulation policies compared against monolithic visuomotor baselines.
 - **[Democratizing Robot-Use Agents](https://arxiv.org/abs/2611.01560)** — *Democratizing Robot-Use Agents: A Unified Harness with Open Models* *(Nov 2026)*. Evaluates a unified open harness enabling open-weight models to operate as robot-use agents.
 - **[OpenRUA](https://arxiv.org/abs/2610.02459)** — *OpenRUA: Robot-Use Agents Are Zero-Shot Visuomotor Policies* *(Oct 2026)*. Evaluates open robot-use agents acting directly as zero-shot visuomotor policies without task-specific robot retraining.
 - **[Robo-Harness K1](https://arxiv.org/abs/2609.29389)** — *Robo-Harness K1: Harnessing Robot-Use Agents via Perception Augmentation* *(Sep 2026)*. Augments robot-use agents with structured visual and geometric perception tools inside the harness.
+- **[HarnessPAI](https://arxiv.org/abs/2609.29166)** — *HarnessPAI: An Evolving Harness for Physical AI* *(Sep 2026)*. Presents an evolving physical-AI harness wrapping perception, reasoning, and decision components around low-level action models.
 - **[Agent as Policy](https://arxiv.org/abs/2609.12541)** — *Agent as Policy for Robotic Manipulation* *(Sep 2026)*. Casts robotic manipulation directly as an agentic decision loop invoking perception, planning, and control primitives.
+- **[Show-Harness](https://arxiv.org/abs/2609.10522)** — *Show-Harness: Just a VLM Agent Can Play Robots* *(Sep 2026)*. Introduces an embodied harness allowing pretrained VLM agents to control robots via structured semantic action interfaces.
+- **[Harness VLA](https://arxiv.org/abs/2607.08448)** — *Harness VLA: Steering Frozen VLAs into Reliable Manipulation Primitives via Memory-Guided Agents* *(Jul 2026)*. Wraps frozen visuomotor VLA models as callable primitives steered by a memory-guided agent for long-horizon manipulation.
 
 ---
 
@@ -58,6 +103,8 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 - **[CaAP](https://arxiv.org/abs/2611.40563)** — *CaAP: Code as Adaptive Policies for Cold-Start Robot Manipulation* *(Nov 2026)*. Generates and adapts executable manipulation policy code online from execution feedback under cold-start settings.
 - **[CaTS](https://arxiv.org/abs/2611.38632)** — *Code as Tactile Supervisor: Grounding Robot Agents with Demonstration Priors and Tactile Supervision* *(Nov 2026)*. Grounds code-generating robot agents using demonstration priors and tactile feedback for contact-rich manipulation.
 - **[ACE-CaP-0](https://arxiv.org/abs/2611.16872)** — *ACE-CaP-0: Real-World Code-as-Policies in the Era of Experience* *(Nov 2026)*. Scales Code-as-Policies on physical robots by retaining structured execution experience across real-world trials.
+- **[RAPID](https://arxiv.org/abs/2609.30249)** — *RAPID: Robot Agentic Programming from Demonstrations* *(Sep 2026)*. Uses coding agents to synthesize and refine structured robot programs directly from demonstrations.
+- **[RACaP](https://arxiv.org/abs/2609.29394)** — *RACaP: Agentic Reasoning, Acting, and Coding as Policies for Evolvable Robot Learning* *(Sep 2026)*. Separates reusable robot code artifacts from runtime repair to reduce latency and enable evolvable learning from experience.
 - **[GaP](https://arxiv.org/abs/2607.05369)** — *GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks* *(Jul 2026)*. Represents control logic as evolving multi-agent policy graphs for variational automation tasks.
 - **[CaP-X](https://arxiv.org/abs/2603.22435)** — *CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation* *(Mar 2026)*. Framework for benchmarking and iteratively improving coding agents on robotic manipulation stacks. *(See also: [Benchmarks and Audits](#benchmarks-and-audits).)*
 - **[ALRM](https://arxiv.org/abs/2601.19510)** — *ALRM: Agentic LLM for Robotic Manipulation* *(Jan 2026)*. Combines agentic tool invocation with programmatic motion synthesis for multi-step robotic manipulation.
@@ -67,22 +114,36 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 
 ## Verification, Recovery, and Retention
 
-*Artifact: a verifier, System-1/System-2 alignment loop, skill-evolution mechanism, or agentic data-curation pipeline that establishes whether a behavior worked and retains that evidence. This is the shortest category today — and arguably the most load-bearing one.*
+*Artifact: a verifier, safety guardrail, trajectory diagnostician, System-1/System-2 alignment loop, skill-evolution mechanism, or agentic data-curation pipeline that establishes whether a behavior worked and retains that evidence. This remains the most load-bearing bottleneck in deploying agentic robots.*
 
 - **[Agentic Data Curation](https://arxiv.org/abs/2612.06252)** — *Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates* *(Dec 2026)*. Uses coding agents to curate and synthesize training trajectories that train learned policies toward privileged-code success rates.
+- **[Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement](https://arxiv.org/abs/2612.05648)** *(Dec 2026)* — Introduces a four-stage evidence-grounded trajectory diagnosis workflow to pinpoint why robot harness executions failed and guide targeted fixes.
+- **[RoboIntervene](https://arxiv.org/abs/2612.05133)** — *RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution* *(Dec 2026)*. Dataset and framework for detecting VLA/WAM deviations and deciding when to intervene and how to recover execution.
 - **[InSync](https://arxiv.org/abs/2612.04415)** — *InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning* *(Dec 2026)*. Aligns slow deliberative reasoning (System 2) with fast visuomotor execution (System 1) via reinforcement learning.
 - **[GigaEvo-Robotics](https://arxiv.org/abs/2612.02290)** — *GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots* *(Dec 2026)*. Converts failed rollouts into verified, reusable skills across simulation and real-world long-horizon tasks.
 - **[RoboVerify](https://arxiv.org/abs/2611.40769)** — *RoboVerify: A Self-Verification Framework for Agentic Robotics* *(Nov 2026)*. Introduces automated self-verification loops so robot agents detect, diagnose, and recover from execution failures.
+- **[Task-Level Experience Distillation](https://arxiv.org/abs/2611.16246)** — *What Can a VLA Learn from the Agent That Calls It? Task-Level Experience Distillation for Embodied Navigation* *(Nov 2026)*. Distills recovery and task-level experience from a supervising agent back into the underlying VLA policy.
+- **[LEASH](https://arxiv.org/abs/2611.14115)** — *LEASH: Stay Safe in Agentic Robotics* *(Nov 2026)*. Introduces runtime safety constraints and guardrails for foundation-model-driven agentic robot control.
+- **[SEAR](https://arxiv.org/abs/2610.18792)** — *SEAR: Self-Evolving Agentic Robotics* *(Oct 2026)*. Framework in which robot agents write control code, test it, and retain verified behaviors as persistent skills and memories for subsequent tasks.
 - **[ASPIRE](https://arxiv.org/abs/2607.00272)** — *ASPIRE: Agentic /Skills Discovery for Robotics* *(Jul 2026)*. Autonomously discovers, verifies, and retains reusable `/skills` libraries for robotic manipulation.
+- **[ENPIRE](https://arxiv.org/abs/2606.19980)** — *ENPIRE: Agentic Robot Policy Self-Improvement in the Real World* *(Jun 2026)*. Enables real-world iterative policy self-improvement through autonomous agentic experimentation and feedback loops.
 
 ---
 
 ## Benchmarks and Audits
 
-*Artifact: an evaluation suite, procedural task generator, or deployment audit. Note: aggregate scores are **not** directly comparable across benchmarks unless task definitions, denominators, and trial counts are explicitly matched.*
+*Artifact: an evaluation suite, procedural task generator, scaling study, or deployment/safety audit. Note: aggregate scores are **not** directly comparable across benchmarks unless task definitions, denominators, and trial counts are explicitly matched.*
 
 - **[OpenCaP Audit](https://arxiv.org/abs/2612.02930)** — *What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment* *(Dec 2026)*. Audits open-weight Code-as-Policy benchmarks to surface reliability, safety, and deployment failures obscured by headline success rates.
 - **[RoboEscape](https://arxiv.org/abs/2612.02012)** — *RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents* *(Dec 2026)*. Procedurally generates verifiable multi-stage escape-room environments to evaluate long-horizon reasoning and recovery in robot-use agents.
+- **[When Coding Agents Get Arms](https://arxiv.org/abs/2611.11438)** — *When Coding Agents Get Arms: Safety Risks Across the Digital-Physical Boundary* *(Nov 2026)*. Audits physical safety risks introduced when zero-shot coding agents directly command real robot arms.
+- **[RoboARCade](https://arxiv.org/abs/2611.08209)** — *RoboARCade: Benchmarking Agentic Robot Control* *(Nov 2026)*. Benchmark of long-horizon manipulation tasks designed to evaluate agents acting directly as robot policies.
+- **[RoboColosseum](https://arxiv.org/abs/2611.02497)** — *RoboColosseum: Evaluating Physical Intelligence at Scale In-The-Wild* *(Nov 2026)*. Distributed real-world evaluation protocol for reproducible in-the-wild comparison of general-purpose robot policies across embodiments.
+- **[RobotAgentBench](https://arxiv.org/abs/2610.34649)** — *RobotAgentBench: Towards Open-world Robot Autonomy* *(Oct 2026)*. Evaluates open-world autonomy requirements beyond fixed short-horizon visuomotor manipulation.
+- **[PhysRSI-eval](https://arxiv.org/abs/2610.26848)** — *Where is Physical RSI capability from? An Observational Scaling Law of LLM-as-policy* *(Oct 2026)*. Introduces a five-axis evaluation suite quantifying physical recursive self-improvement and scaling laws for LLM-as-policy agents.
+- **[RobotWorld](https://arxiv.org/abs/2610.10409)** — *RobotWorld: Benchmarking Multimodal Agents for Robot Use Across Diverse Tasks and Embodiments* *(Oct 2026)*. Benchmarks multimodal tool-using and code-writing agents across diverse robot embodiments and physical tasks.
+- **[Embodied Agent Arena](https://arxiv.org/abs/2610.00854)** — *Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena* *(Oct 2026)*. Empirical benchmark evaluating ten frontier VLM agents on scene interpretation, execution, and full task-condition satisfaction.
+- **[LIBERO-Agent](https://arxiv.org/abs/2609.39507)** — *LIBERO-Agent: Evaluating General-Purpose Agents for Direct Embodied Manipulation* *(Sep 2026)*. Evaluates whether planning, tool use, and feedback-driven revision in general-purpose agents transfer to direct embodied manipulation.
 - *See also:* **CaP-X** (coding-agent manipulation benchmark in [Code as Policies](#code-as-policies-and-programmatic-control)) and **SWE-bench** (execution-verified software benchmark in [`AI4SE.md`](AI4SE.md)).
 
 ---
@@ -130,37 +191,16 @@ Robotics is also moving into an **engineering phase**: physical behaviors are be
 
 ---
 
-## YouTube Videos, CoRL Workshops, and Talks
+## Related Curated Lists
 
-*Every YouTube link and workshop URL below has been verified live before merge. No guessed or unverified video IDs.*
+*Sibling community catalogues tracking the broader Robot-Use Agent and Agentic Robotics ecosystem.*
 
-### CoRL Workshops and Conference Recordings
-
-- **[CoRL 2026 — World Models for Optimus (Patrick Cho, Austin)](https://www.youtube.com/watch?v=OANME3g4QZ4)** — CoRL 2026 presentation showcasing robot navigation clips generated by a world model with the policy in the loop.
-- **[CoRL 2025 — Conference Livestream (Day 3)](https://www.youtube.com/watch?v=9lzFVQoc4Do)** *(Conference on Robot Learning)* — Full conference recording covering omni-perception, unified force/position control, skill discovery, and panels on *Control vs. Learning* and *Humanoids & Data*.
-- **[CoRL 2024 MRM-D Workshop — Christian Gehring: Real-World Perspective on Mastering Robot Manipulation](https://www.youtube.com/watch?v=ZIzFwthEDOI)** *(Learning Systems and Robotics Lab)* — Talk from the CoRL 2024 Workshop on *Mastering Robot Manipulation in a World of Abundant Data*.
-- **[CoRL 2024 — 3D-ViTac: Learning Fine-Grained Manipulation with Visuo-Tactile Sensing](https://www.youtube.com/watch?v=ZN3mHMNZC7Q)** — CoRL 2024 presentation combining visuo-tactile sensing with diffusion policies for dexterous manipulation.
-- **[CoRL 2026 Review Playlist (sudoremove Podcast)](https://www.youtube.com/playlist?list=PLLYXs4EFjbmlC86qaN9FXSK7ib0y3h3jN)** — Field review covering how LLMs, agentic control, and frontier models reshaped CoRL 2026.
-
-### CoRL 2026 Workshop Hubs
-
-- **[CoRL 2026 Official Workshops & Tutorials](https://2026.corl.org/contributions/call-for-workshops)** — Official CoRL 2026 Austin workshops and tutorials portal.
-- **[LEAP 2026 — 4th CoRL Workshop on Learning Effective Abstractions for Planning](https://leap-workshop.github.io/)** — CoRL 2026 workshop on abstractions, skills, and planning interfaces for long-horizon robotics.
-- **[Scaling H2R @ CoRL 2026 — Scaling Laws and Diversity in Human-to-Robot](https://scaling-h2r-corl.github.io/)** — CoRL 2026 workshop examining human-to-robot transfer, diversity, and scaling laws.
-- **[CoRL 2026 Workshop Index](https://aiworkshoptracker.com/conference/corl/2026/)** — Directory of all 28 CoRL 2026 workshops (including *Continually Self-Improving Robots*, *Oopsie Workshop*, and *EEAI*).
-
-### Research Seminars and Deep-Dive Talks
-
-- **[Robots That Predict the Future: Dyna-2 & Physical AI — Jason Ma (Dyna Robotics)](https://www.youtube.com/watch?v=BHiYomkfoGQ)** *(Latent Space)* — Deep dive on world-action models, agentic harnesses for hour-long physical workflows, and coding agents for robotics simulation.
-- **[Princeton Robotics Seminar — Prof. Yunzhu Li (Columbia, Mar 2026)](https://www.youtube.com/watch?v=YizT9fKHrtY)** — *Scaling Robotic Manipulation via Structured World Models and Tactile Sensing*.
-- **[Fall 2025 GRASP SFI — Suraj Nair (Physical Intelligence)](https://www.youtube.com/watch?v=wz1QzZY4Iaw)** — Architecture design, data scaling, and open research directions in Vision-Language-Action foundation models.
-- **[Training General Robots for Any Task — Karol Hausman & Tobi Springenberg (Physical Intelligence)](https://www.youtube.com/watch?v=OJCT-HGxPjk)** *(Sequoia Capital)* — Behind the scenes of π₀, π\*₀.₆, and robotics' intelligence bottleneck.
-- **[π₀: A Foundation Model for Robotics — Sergey Levine](https://www.youtube.com/watch?v=5mY71rGXAkM)** *(TWIML AI Podcast)* — Pretraining and post-training recipes pairing VLMs with flow-matching action experts.
-- **[Learning, Reasoning, and Planning with Neuro-Symbolic Concepts — Jiayuan Mao (MIT)](https://www.youtube.com/watch?v=g3-uFiCQ_KI)** *(Paul G. Allen School)* — Neuro-symbolic planning and embodied reasoning (CoRL Language & Robot Learning context).
-- **[Stanford Seminar — Modeling Humans for Humanoid Robots (Xiaolong Wang, UCSD)](https://www.youtube.com/watch?v=uQ-5BryUNv8)** *(Stanford Online)* — Connecting human-level VLA reasoning with low-level dexterous and whole-body robot skills.
-- **[Can We Control Robots Zero-Shot? Unpacking Show-Harness](https://www.youtube.com/watch?v=Mjz0Ikua8Xk)** — Walkthrough of embodied harness design enabling VLM agents to control robots zero-shot.
-- **[Prime Agent: Self-Improving RLM Harness — Seth Karten (Prime Intellect)](https://www.youtube.com/watch?v=IBf6bdqHgTU)** — Discussion on continual harnesses, persistent state, tools, and recursive subagent orchestration.
-- **[新一代 LLM 正在解锁 Robot-Use Agents：通用模型如何改写机器人控制 (ZH)](https://www.youtube.com/watch?v=k6kNSQI3_zM)** — Chinese deep dive tracing RT-2 and Code as Policies to modern robot-use agents, skill libraries, and latency bottlenecks.
+- **[Awesome Robot Use Agent (kairunwen)](https://github.com/kairunwen/Awesome-Robot-Use-Agent)** · **[Interactive Catalogue](https://kairunwen.github.io/Awesome-Robot-Use-Agent/#catalogue)** — Comprehensive searchable catalogue of RUA papers, open-source projects, datasets, benchmarks, and social demos.
+- **[Awesome Robot Use Agent (visitworld123)](https://github.com/visitworld123/Awesome-Robot-Use-Agent)** — Curated collection covering robot-use agents, tool-based robot control, embodied runtimes, and self-evolving robotic systems.
+- **[awesome-agentic-robotics (YanjieZe)](https://github.com/YanjieZe/awesome-agentic-robotics)** — Large-scale reading list tracking agentic robotics literature.
+- **[Awesome Frontier Models as Robot Policies (liuxjerry)](https://github.com/liuxjerry/awesome-frontier-models-as-robot-policies)** — Curated list and benchmark leaderboards tracking frontier LLMs/VLMs used as robot policies and harnesses.
+- **[awesome-agentic-robotics (jiaming-ai)](https://github.com/jiaming-ai/awesome-agentic-robotics)** — Companion taxonomy and paper list for *A Survey of Agentic Robotics: Toward Continual Self-Improvement*.
+- **[Agentic Robotics (Datawhale)](https://github.com/datawhalechina/agentic-robotics)** — Open-source Chinese tutorial and simulation lab series on robot-use agent architectures.
 
 ---
 

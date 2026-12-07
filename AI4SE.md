@@ -1,6 +1,6 @@
 # AI4SE Milestones (Parallel Track)
 
-*This companion track documents the software-engineering agent breakthroughs (AI4SE) whose design patterns — non-parametric retrieval, interleaved reasoning-acting loops, Agent-Computer Interfaces (ACIs), and execution-verified benchmarks — directly transferred into modern Agentic Robotics (**AI4SE4R**). Kept separate from [`README.md`](README.md) so the robotics categories remain strictly classified by physical robotics artifact type.*
+*This companion track documents the software-engineering agent breakthroughs (AI4SE) whose design patterns — non-parametric retrieval, interleaved reasoning-acting loops, Agent-Computer Interfaces (ACIs), and execution-verified benchmarks — directly transferred into modern Agentic Robotics. Kept separate from [`README.md`](README.md) so the robotics categories remain strictly classified by physical robotics artifact type.*
 
 - **[OpenHands](https://arxiv.org/abs/2407.16741)** — *OpenHands: An Open Platform for AI Software Developers as Generalist Agents* *(Jul 2024)*. Open event-stream architecture and sandboxed execution harness for generalist software-engineering agents.
 - **[SWE-agent](https://arxiv.org/abs/2405.15793)** — *SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering* *(May 2024)*. Introduced the Agent-Computer Interface (ACI) insight — showing interface and harness design is as decisive as base model weights.
