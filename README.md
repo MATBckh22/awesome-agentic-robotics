@@ -4,7 +4,7 @@
 
 Instead of relying solely on ever-larger teleoperation datasets to learn every long-horizon behavior from scratch, modern agentic robotics wraps frontier reasoning, vision-language, and coding models inside structured **robot-use harnesses**: perception augmentation, skill libraries, executable code generation, self-verification loops, and evolutionary memory sitting atop visuomotor (VLA / diffusion / flow) and world-model substrates. This repository curates the foundational papers, 2026 agentic-robotics breakthroughs, CoRL workshops, and research talks defining this transition.
 
-Much of this field currently moves faster in **conference workshops and tutorial tracks** than in journal pages: CoRL and ICRA sessions on harness design, verification, robot-use agents, and skill retention are where the arguments get made, and the recordings are often the only durable record of them. This repository curates those workshops and talks alongside the foundational robotics papers, 2026 robot-use agent and harness breakthroughs, verification frameworks, benchmarks, and a verified 114-paper BibTeX bibliography in **[`bib/references.bib`](bib/references.bib)**. Software-engineering milestones that seeded these patterns live in a separate companion track: **[`AI4SE.md`](AI4SE.md)**.
+Much of this field currently moves faster in **conference workshops and tutorial tracks** than in journal pages: CoRL and ICRA sessions on harness design, verification, robot-use agents, and skill retention are where the arguments get made, and the recordings are often the only durable record of them. This repository curates those workshops and talks alongside the foundational robotics papers, 2026 robot-use agent and harness breakthroughs, verification frameworks, benchmarks, and a verified 94-paper BibTeX bibliography in **[`bib/references.bib`](bib/references.bib)**. Software-engineering milestones that seeded these patterns live in a separate companion track: **[`AI4SE.md`](AI4SE.md)**.
 
 **Classification rule:** every paper is classified by **what the artifact IS**, not by which lab wrote it or which task it solves. Papers spanning multiple artifact types appear once in their primary category and are cross-linked via *See also* rather than duplicated.
 
@@ -12,7 +12,7 @@ Much of this field currently moves faster in **conference workshops and tutorial
 
 ## Interactive Literature Graph
 
-Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interactive literature graph — click any node to slide open its detail card (Page-1 cover or YouTube thumbnail, abstract, labels, arXiv/PDF/project links, and 1-hop neighbors):
+Explore all 86 robotics papers and 22 CoRL/ICRA workshops & talks as an interactive literature graph — click any category icon to expand its items, then click a node to slide open its detail card (Page-1 cover or YouTube thumbnail, abstract, labels, arXiv/PDF/project links, and 1-hop neighbors):
 
 - **Live site (GitHub Pages):** **[https://matbckh22.github.io/awesome-agentic-robotics/](https://matbckh22.github.io/awesome-agentic-robotics/)**
 - **Full HD recording:** [`assets/demo.mp4`](assets/demo.mp4)
@@ -30,8 +30,6 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 - [Code as Policies and Programmatic Control](#code-as-policies-and-programmatic-control)
 - [Verification, Recovery, and Retention](#verification-recovery-and-retention)
 - [Benchmarks and Audits](#benchmarks-and-audits)
-- [World Models and World Action Models](#world-models-and-world-action-models)
-- [Learned Policies: VLA, Diffusion, and Flow-Matching](#learned-policies-vla-diffusion-and-flow-matching)
 - [Foundations and Early Bridges](#foundations-and-early-bridges)
 - [AI4SE Milestones (Parallel Track)](AI4SE.md)
 - [Related Curated Lists](#related-curated-lists)
@@ -206,44 +204,6 @@ Explore all 106 robotics papers and 22 CoRL/ICRA workshops & talks as an interac
 | **Are Frontier VLM Agents Ready to Be Robot Generalists? An Empirical Study with the Embodied Agent Arena**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.00854) | 2026-10-01 |
 | **LIBERO-Agent: Evaluating General-Purpose Agents for Direct Embodied Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.39507) | 2026-09-30 |
 - *See also:* **CaP-X** (coding-agent manipulation benchmark in [Code as Policies](#code-as-policies-and-programmatic-control)) and **SWE-bench** (execution-verified software benchmark in [`AI4SE.md`](AI4SE.md)).
-
----
-
-## World Models and World Action Models
-
-*Artifact: a predictive model that forecasts future physical observations/states and/or jointly generates video rollouts and robot actions — distinct from pure policies because predictive dynamics provide a built-in forward check.*
-
-| Title & links | Date |
-| --- | --- |
-| **Agentic World Action Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.30136) | 2026-10-21 |
-| **World Action Models are Zero-shot Policies**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2602.15922) | 2026-02-17 |
-| **Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2508.05635) | 2025-08-07 |
-| **DreamGen: Unlocking Generalization in Robot Learning through Video World Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2505.12705) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/NVIDIA/GR00T-Dreams) | 2025-05-19 |
-| **Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2312.13139) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://GR1-Manipulation.github.io) | 2023-12-20 |
-
----
-
-## Learned Policies: VLA, Diffusion, and Flow-Matching
-
-*Artifact: a trained policy (or large-scale robot dataset) mapping observations directly to actions — forming the low-level motor substrate beneath agentic orchestration.*
-
-| Title & links | Date |
-| --- | --- |
-| **$π^{*}_{0.6}$: a VLA That Learns From Experience**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2511.14759) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://www.pi.website/blog/pistar06) | 2025-11-18 |
-| **Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2510.03342) | 2025-10-02 |
-| **$π_{0.5}$: a Vision-Language-Action Model with Open-World Generalization**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2504.16054) | 2025-04-22 |
-| **Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2502.19417) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://www.pi.website/research/hirobot) | 2025-02-26 |
-| **$π_0$: A Vision-Language-Action Flow Model for General Robot Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2410.24164) | 2024-10-31 |
-| **OpenVLA: An Open-Source Vision-Language-Action Model**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2406.09246) | 2024-06-13 |
-| **Octo: An Open-Source Generalist Robot Policy**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2405.12213) | 2024-05-20 |
-| **DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2403.12945) | 2024-03-19 |
-| **Open X-Embodiment: Robotic Learning Datasets and RT-X Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2310.08864) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://robotics-transformer-x.github.io) | 2023-10-13 |
-| **RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2307.15818) | 2023-07-28 |
-| **Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2304.13705) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://tonyzhaozh.github.io/aloha/) | 2023-04-23 |
-| **Diffusion Policy: Visuomotor Policy Learning via Action Diffusion**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2303.04137) | 2023-03-07 |
-| **RT-1: Robotics Transformer for Real-World Control at Scale**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2212.06817) | 2022-12-13 |
-| **Flow Matching for Generative Modeling**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2210.02747) | 2022-10-06 |
-| **CLIPort: What and Where Pathways for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2109.12098) | 2021-09-24 |
 
 ---
 

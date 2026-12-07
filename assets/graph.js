@@ -627,8 +627,7 @@
 
     const categoryLabels = {
       tutorials: "Guides", talks: "Talks", rua: "Robot-use", cap: "Code policies",
-      verify: "Verification", bench: "Benchmarks", wam: "World models",
-      vla: "Learned policies", foundations: "Foundations",
+      verify: "Verification", bench: "Benchmarks", foundations: "Foundations",
     };
     const hubs = rootG.append("g").attr("class", "category-icons").selectAll("g")
       .data(cats.filter((c) => byCat.has(c.id))).join("g")

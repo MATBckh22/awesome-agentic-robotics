@@ -9,14 +9,13 @@ body:
       label: Target Category
       options:
         - Tutorials, Taxonomies, and Overviews
+        - YouTube Videos, CoRL Workshops, and Talks
         - Robot-Use Agents and Embodied Harnesses
         - Code as Policies and Programmatic Control
-        - Self-Verification, Skill Evolution, and Data Curation
-        - Vision-Language-Action and Visuomotor Policy Foundations
-        - World Models and World Action Models
-        - Early Embodied LLM Planning and Reasoning
-        - AI4SE Roots: Coding Agents, Interfaces, and Benchmarks
-        - YouTube Videos, CoRL Workshops, and Talks
+        - Verification, Recovery, and Retention
+        - Benchmarks and Audits
+        - Foundations and Early Bridges
+        - AI4SE Milestones (AI4SE.md)
         - Other / New Category
     validations:
       required: true

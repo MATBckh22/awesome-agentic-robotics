@@ -2,10 +2,10 @@
  "generated": "2026-12-07",
  "source": "https://github.com/MATBckh22/awesome-agentic-robotics",
  "counts": {
-  "nodes": 128,
-  "papers": 106,
+  "nodes": 108,
+  "papers": 86,
   "talks": 22,
-  "links": 211
+  "links": 173
  },
  "categories": [
   {
@@ -45,52 +45,13 @@
    "order": 5
   },
   {
-   "id": "wam",
-   "label": "World Models and World Action Models",
-   "color": "#c27824",
-   "order": 6
-  },
-  {
-   "id": "vla",
-   "label": "Learned Policies: VLA, Diffusion, and Flow-Matching",
-   "color": "#8c4b6e",
-   "order": 7
-  },
-  {
    "id": "foundations",
    "label": "Foundations and Early Bridges",
    "color": "#6b6b64",
-   "order": 8
+   "order": 6
   }
  ],
  "nodes": [
-  {
-   "id": "2109.12098",
-   "title": "CLIPort: What and Where Pathways for Robotic Manipulation",
-   "authors": [
-    "Mohit Shridhar",
-    "Lucas Manuelli",
-    "Dieter Fox"
-   ],
-   "year": 2021,
-   "venue": "arXiv",
-   "arxiv": "2109.12098",
-   "url": "https://arxiv.org/abs/2109.12098",
-   "pdf": "https://arxiv.org/pdf/2109.12098",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "dexterity",
-    "manipulation",
-    "generalization"
-   ],
-   "abstract": "How can we imbue robots with the ability to manipulate objects precisely but also to reason about them in terms of abstract concepts? Recent works in manipulation have shown that end-to-end networks can learn dexterous skills that require precise spatial reasoning, but these methods often fail to generalize to new goals or quickly learn transferable concepts across tasks. In parallel, there has been great progress in learning generalizable semantic representations for vision and language by training on large-scale internet data, however these representations lack the spatial understanding necessary for fine-grained manipulation. To this end, we propose a framework that combines the best of both worlds: a two-stream architecture with semantic and spatial pathways for vision-based manipulation. Specifically, we present CLIPort, a language-conditioned imitation-learning agent that combines the broad semantic understanding (what) of CLIP [1] with the spatial precision (where) of Transporter [2]. Our end-to-end framework is capable of solving a variety of language-specified tabletop tasks from packing unseen objects to folding cloths, all without any explicit representations of object poses, instance segmentations, memory, symbolic states, or syntactic structures. Experiments in simulated and real-world settings show that our approach is data efficient in few-shot settings and generalizes effectively to seen and unseen semantic concepts. We even learn one multi-task policy for 10 simulated and 9 real-world tasks that is better or comparable to single-task policies.",
-   "abstractChars": 1586,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
   {
    "id": "2201.07207",
    "title": "Language Models as Zero-Shot Planners: Extracting Actionable Knowledge for Embodied Agents",
@@ -231,65 +192,6 @@
    "video": null
   },
   {
-   "id": "2210.02747",
-   "title": "Flow Matching for Generative Modeling",
-   "authors": [
-    "Yaron Lipman",
-    "Ricky T. Q. Chen",
-    "Heli Ben-Hamu",
-    "Maximilian Nickel",
-    "Matt Le"
-   ],
-   "year": 2022,
-   "venue": "arXiv",
-   "arxiv": "2210.02747",
-   "url": "https://arxiv.org/abs/2210.02747",
-   "pdf": "https://arxiv.org/pdf/2210.02747",
-   "project": null,
-   "primaryClass": "cs.LG",
-   "category": "vla",
-   "labels": [
-    "diffusion",
-    "flow-matching",
-    "generalization"
-   ],
-   "abstract": "We introduce a new paradigm for generative modeling built on Continuous Normalizing Flows (CNFs), allowing us to train CNFs at unprecedented scale. Specifically, we present the notion of Flow Matching (FM), a simulation-free approach for training CNFs based on regressing vector fields of fixed conditional probability paths. Flow Matching is compatible with a general family of Gaussian probability paths for transforming between noise and data samples -- which subsumes existing diffusion paths as specific instances. Interestingly, we find that employing FM with diffusion paths results in a more robust and stable alternative for training diffusion models. Furthermore, Flow Matching opens the door to training CNFs with other, non-diffusion probability paths. An instance of particular interest is using Optimal Transport (OT) displacement interpolation to define the conditional probability paths. These paths are more efficient than diffusion paths, provide faster training and sampling, and result in better generalization. Training CNFs using Flow Matching on ImageNet leads to consistently better performance than alternative diffusion-based methods in terms of both likelihood and sample quality, and allows fast and reliable sample generation using off-the-shelf numerical ODE solvers.",
-   "abstractChars": 1297,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2212.06817",
-   "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
-   "authors": [
-    "Anthony Brohan",
-    "Noah Brown",
-    "Justice Carbajal",
-    "Yevgen Chebotar",
-    "Joseph Dabis",
-    "others"
-   ],
-   "year": 2022,
-   "venue": "arXiv",
-   "arxiv": "2212.06817",
-   "url": "https://arxiv.org/abs/2212.06817",
-   "pdf": "https://arxiv.org/pdf/2212.06817",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "verification",
-    "sim2real",
-    "generalization"
-   ],
-   "abstract": "By transferring knowledge from large, diverse, task-agnostic datasets, modern machine learning models can solve specific downstream tasks either zero-shot or with small task-specific datasets to a high level of performance. While this capability has been demonstrated in other fields such as computer vision, natural language processing or speech recognition, it remains to be shown in robotics, where the generalization capabilities of the models are particularly critical due to the difficulty of collecting real-world robotic data. We argue that one of the keys to the success of such general robotic models lies with open-ended task-agnostic training, combined with high-capacity architectures that can absorb all of the diverse, robotic data. In this paper, we present a model class, dubbed Robotics Transformer, that exhibits promising scalable model properties. We verify our conclusions in a study of different model classes and their ability to generalize as a function of the data size, model size, and data diversity based on a large-scale data collection on real robots performing real-world tasks. The project's website and videos can be found at robotics-transformer1.github.io",
-   "abstractChars": 1191,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
    "id": "2303.03378",
    "title": "PaLM-E: An Embodied Multimodal Language Model",
    "authors": [
@@ -315,63 +217,6 @@
    ],
    "abstract": "Large language models excel at a wide range of complex tasks. However, enabling general inference in the real world, e.g., for robotics problems, raises the challenge of grounding. We propose embodied language models to directly incorporate real-world continuous sensor modalities into language models and thereby establish the link between words and percepts. Input to our embodied language model are multi-modal sentences that interleave visual, continuous state estimation, and textual input encodings. We train these encodings end-to-end, in conjunction with a pre-trained large language model, for multiple embodied tasks including sequential robotic manipulation planning, visual question answering, and captioning. Our evaluations show that PaLM-E, a single large embodied multimodal model, can address a variety of embodied reasoning tasks, from a variety of observation modalities, on multiple embodiments, and further, exhibits positive transfer: the model benefits from diverse joint training across internet-scale language, vision, and visual-language domains. Our largest model, PaLM-E-562B with 562B parameters, in addition to being trained on robotics tasks, is a visual-language generalist with state-of-the-art performance on OK-VQA, and retains generalist language capabilities with increasing scale.",
    "abstractChars": 1318,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2303.04137",
-   "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
-   "authors": [
-    "Cheng Chi",
-    "Zhenjia Xu",
-    "Siyuan Feng",
-    "Eric Cousineau",
-    "Yilun Du",
-    "others"
-   ],
-   "year": 2023,
-   "venue": "arXiv",
-   "arxiv": "2303.04137",
-   "url": "https://arxiv.org/abs/2303.04137",
-   "pdf": "https://arxiv.org/pdf/2303.04137",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "vil",
-    "diffusion",
-    "benchmark",
-    "manipulation"
-   ],
-   "abstract": "This paper introduces Diffusion Policy, a new way of generating robot behavior by representing a robot's visuomotor policy as a conditional denoising diffusion process. We benchmark Diffusion Policy across 12 different tasks from 4 different robot manipulation benchmarks and find that it consistently outperforms existing state-of-the-art robot learning methods with an average improvement of 46.9%. Diffusion Policy learns the gradient of the action-distribution score function and iteratively optimizes with respect to this gradient field during inference via a series of stochastic Langevin dynamics steps. We find that the diffusion formulation yields powerful advantages when used for robot policies, including gracefully handling multimodal action distributions, being suitable for high-dimensional action spaces, and exhibiting impressive training stability. To fully unlock the potential of diffusion models for visuomotor policy learning on physical robots, this paper presents a set of key technical contributions including the incorporation of receding horizon control, visual conditioning, and the time-series diffusion transformer. We hope this work will help motivate a new generation of policy learning techniques that are able to leverage the powerful generative modeling capabilities of diffusion models. Code, data, and training details is publicly available diffusion-policy.cs.columbia.edu",
-   "abstractChars": 1410,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2304.13705",
-   "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
-   "authors": [
-    "Tony Z. Zhao",
-    "Vikash Kumar",
-    "Sergey Levine",
-    "Chelsea Finn"
-   ],
-   "year": 2023,
-   "venue": "arXiv",
-   "arxiv": "2304.13705",
-   "url": "https://arxiv.org/abs/2304.13705",
-   "pdf": "https://arxiv.org/pdf/2304.13705",
-   "project": "https://tonyzhaozh.github.io/aloha/",
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "manipulation"
-   ],
-   "abstract": "Fine manipulation tasks, such as threading cable ties or slotting a battery, are notoriously difficult for robots because they require precision, careful coordination of contact forces, and closed-loop visual feedback. Performing these tasks typically requires high-end robots, accurate sensors, or careful calibration, which can be expensive and difficult to set up. Can learning enable low-cost and imprecise hardware to perform these fine manipulation tasks? We present a low-cost system that performs end-to-end imitation learning directly from real demonstrations, collected with a custom teleoperation interface. Imitation learning, however, presents its own challenges, particularly in high-precision domains: errors in the policy can compound over time, and human demonstrations can be non-stationary. To address these challenges, we develop a simple yet novel algorithm, Action Chunking with Transformers (ACT), which learns a generative model over action sequences. ACT allows the robot to learn 6 difficult tasks in the real world, such as opening a translucent condiment cup and slotting a battery with 80-90% success, with only 10 minutes worth of demonstrations. Project website: https://tonyzhaozh.github.io/aloha/",
-   "abstractChars": 1229,
    "thumb": null,
    "thumbKind": "typographic",
    "video": null
@@ -404,184 +249,6 @@
    "video": null
   },
   {
-   "id": "2307.15818",
-   "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
-   "authors": [
-    "Anthony Brohan",
-    "Noah Brown",
-    "Justice Carbajal",
-    "Yevgen Chebotar",
-    "Xi Chen",
-    "others"
-   ],
-   "year": 2023,
-   "venue": "arXiv",
-   "arxiv": "2307.15818",
-   "url": "https://arxiv.org/abs/2307.15818",
-   "pdf": "https://arxiv.org/pdf/2307.15818",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "vil",
-    "benchmark",
-    "generalization"
-   ],
-   "abstract": "We study how vision-language models trained on Internet-scale data can be incorporated directly into end-to-end robotic control to boost generalization and enable emergent semantic reasoning. Our goal is to enable a single end-to-end trained model to both learn to map robot observations to actions and enjoy the benefits of large-scale pretraining on language and vision-language data from the web. To this end, we propose to co-fine-tune state-of-the-art vision-language models on both robotic trajectory data and Internet-scale vision-language tasks, such as visual question answering. In contrast to other approaches, we propose a simple, general recipe to achieve this goal: in order to fit both natural language responses and robotic actions into the same format, we express the actions as text tokens and incorporate them directly into the training set of the model in the same way as natural language tokens. We refer to such category of models as vision-language-action models (VLA) and instantiate an example of such a model, which we call RT-2. Our extensive evaluation (6k evaluation trials) shows that our approach leads to performant robotic policies and enables RT-2 to obtain a range of emergent capabilities from Internet-scale training. This includes significantly improved generalization to novel objects, the ability to interpret commands not present in the robot training data (such as placing an object onto a particular number or icon), and the ability to perform rudimentary reasoning in response to user commands (such as picking up the smallest or largest object, or the one closest to another object). We further show that incorporating chain of thought reasoning allows RT-2 to perform multi-stage semantic reasoning, for example figuring out which object to pick up for use as an improvised hammer (a rock), or which type of drink is best suited for someone who is tired (an energy drink).",
-   "abstractChars": 1918,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2310.08864",
-   "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
-   "authors": [
-    "Open X-Embodiment Collaboration",
-    "Abby O'Neill",
-    "Abdul Rehman",
-    "Abhinav Gupta",
-    "Abhiram Maddukuri",
-    "others"
-   ],
-   "year": 2023,
-   "venue": "arXiv",
-   "arxiv": "2310.08864",
-   "url": "https://arxiv.org/abs/2310.08864",
-   "pdf": "https://arxiv.org/pdf/2310.08864",
-   "project": "https://robotics-transformer-x.github.io",
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "manipulation"
-   ],
-   "abstract": "Large, high-capacity models trained on diverse datasets have shown remarkable successes on efficiently tackling downstream applications. In domains from NLP to Computer Vision, this has led to a consolidation of pretrained models, with general pretrained backbones serving as a starting point for many applications. Can such a consolidation happen in robotics? Conventionally, robotic learning methods train a separate model for every application, every robot, and even every environment. Can we instead train generalist X-robot policy that can be adapted efficiently to new robots, tasks, and environments? In this paper, we provide datasets in standardized data formats and models to make it possible to explore this possibility in the context of robotic manipulation, alongside experimental results that provide an example of effective X-robot policies. We assemble a dataset from 22 different robots collected through a collaboration between 21 institutions, demonstrating 527 skills (160266 tasks). We show that a high-capacity model trained on this data, which we call RT-X, exhibits positive transfer and improves the capabilities of multiple robots by leveraging experience from other platforms. More details can be found on the project website https://robotics-transformer-x.github.io.",
-   "abstractChars": 1294,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2312.13139",
-   "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
-   "authors": [
-    "Hongtao Wu",
-    "Ya Jing",
-    "Chilam Cheang",
-    "Guangzeng Chen",
-    "Jiafeng Xu",
-    "others"
-   ],
-   "year": 2023,
-   "venue": "arXiv",
-   "arxiv": "2312.13139",
-   "url": "https://arxiv.org/abs/2312.13139",
-   "pdf": "https://arxiv.org/pdf/2312.13139",
-   "project": "https://GR1-Manipulation.github.io",
-   "primaryClass": "cs.RO",
-   "category": "wam",
-   "labels": [
-    "verification",
-    "benchmark",
-    "sim2real",
-    "manipulation"
-   ],
-   "abstract": "Generative pre-trained models have demonstrated remarkable effectiveness in language and vision domains by learning useful representations. In this paper, we extend the scope of this effectiveness by showing that visual robot manipulation can significantly benefit from large-scale video generative pre-training. We introduce GR-1, a straightforward GPT-style model designed for multi-task language-conditioned visual robot manipulation. GR-1 takes as inputs a language instruction, a sequence of observation images, and a sequence of robot states. It predicts robot actions as well as future images in an end-to-end manner. Thanks to a flexible design, GR-1 can be seamlessly finetuned on robot data after pre-trained on a large-scale video dataset. We perform extensive experiments on the challenging CALVIN benchmark and a real robot. On CALVIN benchmark, our method outperforms state-of-the-art baseline methods and improves the success rate from 88.9% to 94.9%. In the setting of zero-shot unseen scene generalization, GR-1 improves the success rate from 53.3% to 85.4%. In real robot experiments, GR-1 also outperforms baseline methods and shows strong potentials in generalization to unseen scenes and objects. We provide inaugural evidence that a unified GPT-style transformer, augmented with large-scale video generative pre-training, exhibits remarkable generalization to multi-task visual robot manipulation. Project page: https://GR1-Manipulation.github.io",
-   "abstractChars": 1468,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2403.12945",
-   "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
-   "authors": [
-    "Alexander Khazatsky",
-    "Karl Pertsch",
-    "Suraj Nair",
-    "Ashwin Balakrishna",
-    "Sudeep Dasari",
-    "others"
-   ],
-   "year": 2024,
-   "venue": "arXiv",
-   "arxiv": "2403.12945",
-   "url": "https://arxiv.org/abs/2403.12945",
-   "pdf": "https://arxiv.org/pdf/2403.12945",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "manipulation",
-    "generalization"
-   ],
-   "abstract": "The creation of large, diverse, high-quality robot manipulation datasets is an important stepping stone on the path toward more capable and robust robotic manipulation policies. However, creating such datasets is challenging: collecting robot manipulation data in diverse environments poses logistical and safety challenges and requires substantial investments in hardware and human labour. As a result, even the most general robot manipulation policies today are mostly trained on data collected in a small number of environments with limited scene and task diversity. In this work, we introduce DROID (Distributed Robot Interaction Dataset), a diverse robot manipulation dataset with 76k demonstration trajectories or 350 hours of interaction data, collected across 564 scenes and 84 tasks by 50 data collectors in North America, Asia, and Europe over the course of 12 months. We demonstrate that training with DROID leads to policies with higher performance and improved generalization ability. We open source the full dataset, policy learning code, and a detailed guide for reproducing our robot hardware setup.",
-   "abstractChars": 1115,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2405.12213",
-   "title": "Octo: An Open-Source Generalist Robot Policy",
-   "authors": [
-    "Octo Model Team",
-    "Dibya Ghosh",
-    "Homer Walke",
-    "Karl Pertsch",
-    "Kevin Black",
-    "others"
-   ],
-   "year": 2024,
-   "venue": "arXiv",
-   "arxiv": "2405.12213",
-   "url": "https://arxiv.org/abs/2405.12213",
-   "pdf": "https://arxiv.org/pdf/2405.12213",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "manipulation",
-    "generalization"
-   ],
-   "abstract": "Large policies pretrained on diverse robot datasets have the potential to transform robotic learning: instead of training new policies from scratch, such generalist robot policies may be finetuned with only a little in-domain data, yet generalize broadly. However, to be widely applicable across a range of robotic learning scenarios, environments, and tasks, such policies need to handle diverse sensors and action spaces, accommodate a variety of commonly used robotic platforms, and finetune readily and efficiently to new domains. In this work, we aim to lay the groundwork for developing open-source, widely applicable, generalist policies for robotic manipulation. As a first step, we introduce Octo, a large transformer-based policy trained on 800k trajectories from the Open X-Embodiment dataset, the largest robot manipulation dataset to date. It can be instructed via language commands or goal images and can be effectively finetuned to robot setups with new sensory inputs and action spaces within a few hours on standard consumer GPUs. In experiments across 9 robotic platforms, we demonstrate that Octo serves as a versatile policy initialization that can be effectively finetuned to new observation and action spaces. We also perform detailed ablations of design decisions for the Octo model, from architecture to training data, to guide future research on building generalist robot models.",
-   "abstractChars": 1404,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2406.09246",
-   "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
-   "authors": [
-    "Moo Jin Kim",
-    "Karl Pertsch",
-    "Siddharth Karamcheti",
-    "Ted Xiao",
-    "Ashwin Balakrishna",
-    "others"
-   ],
-   "year": 2024,
-   "venue": "arXiv",
-   "arxiv": "2406.09246",
-   "url": "https://arxiv.org/abs/2406.09246",
-   "pdf": "https://arxiv.org/pdf/2406.09246",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "verification",
-    "vil",
-    "diffusion",
-    "manipulation"
-   ],
-   "abstract": "Large policies pretrained on a combination of Internet-scale vision-language data and diverse robot demonstrations have the potential to change how we teach robots new skills: rather than training new behaviors from scratch, we can fine-tune such vision-language-action (VLA) models to obtain robust, generalizable policies for visuomotor control. Yet, widespread adoption of VLAs for robotics has been challenging as 1) existing VLAs are largely closed and inaccessible to the public, and 2) prior work fails to explore methods for efficiently fine-tuning VLAs for new tasks, a key component for adoption. Addressing these challenges, we introduce OpenVLA, a 7B-parameter open-source VLA trained on a diverse collection of 970k real-world robot demonstrations. OpenVLA builds on a Llama 2 language model combined with a visual encoder that fuses pretrained features from DINOv2 and SigLIP. As a product of the added data diversity and new model components, OpenVLA demonstrates strong results for generalist manipulation, outperforming closed models such as RT-2-X (55B) by 16.5% in absolute task success rate across 29 tasks and multiple robot embodiments, with 7x fewer parameters. We further show that we can effectively fine-tune OpenVLA for new settings, with especially strong generalization results in multi-task environments involving multiple objects and strong language grounding abilities, and outperform expressive from-scratch imitation learning methods such as Diffusion Policy by 20.4%. We also explore compute efficiency; as a separate contribution, we show that OpenVLA can be fine-tuned on consumer GPUs via modern low-rank adaptation methods and served efficiently via quantization without a hit to downstream success rate. Finally, we release model checkpoints, fine-tuning notebooks, and our PyTorch codebase with built-in support for training VLAs at scale on Open X-Embodiment datasets.",
-   "abstractChars": 1910,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
    "id": "2409.01652",
    "title": "ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation",
    "authors": [
@@ -603,211 +270,6 @@
    ],
    "abstract": "Representing robotic manipulation tasks as constraints that associate the robot and the environment is a promising way to encode desired robot behaviors. However, it remains unclear how to formulate the constraints such that they are 1) versatile to diverse tasks, 2) free of manual labeling, and 3) optimizable by off-the-shelf solvers to produce robot actions in real-time. In this work, we introduce Relational Keypoint Constraints (ReKep), a visually-grounded representation for constraints in robotic manipulation. Specifically, ReKep is expressed as Python functions mapping a set of 3D keypoints in the environment to a numerical cost. We demonstrate that by representing a manipulation task as a sequence of Relational Keypoint Constraints, we can employ a hierarchical optimization procedure to solve for robot actions (represented by a sequence of end-effector poses in SE(3)) with a perception-action loop at a real-time frequency. Furthermore, in order to circumvent the need for manual specification of ReKep for each new task, we devise an automated procedure that leverages large vision models and vision-language models to produce ReKep from free-form language instructions and RGB-D observations. We present system implementations on a wheeled single-arm platform and a stationary dual-arm platform that can perform a large variety of manipulation tasks, featuring multi-stage, in-the-wild, bimanual, and reactive behaviors, all without task-specific data or environment models. Website at https://rekep-robot.github.io/.",
    "abstractChars": 1538,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2410.24164",
-   "title": "$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control",
-   "authors": [
-    "Kevin Black",
-    "Noah Brown",
-    "Danny Driess",
-    "Adnan Esmail",
-    "Michael Equi",
-    "others"
-   ],
-   "year": 2024,
-   "venue": "arXiv",
-   "arxiv": "2410.24164",
-   "url": "https://arxiv.org/abs/2410.24164",
-   "pdf": "https://arxiv.org/pdf/2410.24164",
-   "project": null,
-   "primaryClass": "cs.LG",
-   "category": "vla",
-   "labels": [
-    "vil",
-    "flow-matching",
-    "benchmark",
-    "dexterity"
-   ],
-   "abstract": "Robot learning holds tremendous promise to unlock the full potential of flexible, general, and dexterous robot systems, as well as to address some of the deepest questions in artificial intelligence. However, bringing robot learning to the level of generality required for effective real-world systems faces major obstacles in terms of data, generalization, and robustness. In this paper, we discuss how generalist robot policies (i.e., robot foundation models) can address these challenges, and how we can design effective generalist robot policies for complex and highly dexterous tasks. We propose a novel flow matching architecture built on top of a pre-trained vision-language model (VLM) to inherit Internet-scale semantic knowledge. We then discuss how this model can be trained on a large and diverse dataset from multiple dexterous robot platforms, including single-arm robots, dual-arm robots, and mobile manipulators. We evaluate our model in terms of its ability to perform tasks in zero shot after pre-training, follow language instructions from people and from a high-level VLM policy, and its ability to acquire new skills via fine-tuning. Our results cover a wide variety of tasks, such as laundry folding, table cleaning, and assembling boxes.",
-   "abstractChars": 1260,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2502.19417",
-   "title": "Hi Robot: Open-Ended Instruction Following with Hierarchical Vision-Language-Action Models",
-   "authors": [
-    "Lucy Xiaoyang Shi",
-    "others"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "arxiv": "2502.19417",
-   "url": "https://arxiv.org/abs/2502.19417",
-   "pdf": "https://arxiv.org/pdf/2502.19417",
-   "project": "https://www.pi.website/research/hirobot",
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "vil",
-    "benchmark"
-   ],
-   "abstract": "Generalist robots that can perform a range of different tasks in open-world settings must be able to not only reason about the steps needed to accomplish their goals, but also process complex instructions, prompts, and even feedback during task execution. Intricate instructions (e.g., \"Could you make me a vegetarian sandwich?\" or \"I don't like that one\") require not just the ability to physically perform the individual steps, but the ability to situate complex commands and feedback in the physical world. In this work, we describe a system that uses vision-language models in a hierarchical structure, first reasoning over complex prompts and user feedback to deduce the most appropriate next step to fulfill the task, and then performing that step with low-level actions. In contrast to direct instruction following methods that can fulfill simple commands (\"pick up the cup\"), our system can reason through complex prompts and incorporate situated feedback during task execution (\"that's not trash\"). We evaluate our system across three robotic platforms, including single-arm, dual-arm, and dual-arm mobile robots, demonstrating its ability to handle tasks such as cleaning messy tables, making sandwiches, and grocery shopping. Videos are available at https://www.pi.website/research/hirobot",
-   "abstractChars": 1300,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2504.16054",
-   "title": "$\\pi_0.5$: a Vision-Language-Action Model with Open-World Generalization",
-   "authors": [
-    "Physical Intelligence",
-    "Kevin Black",
-    "Noah Brown",
-    "James Darpinian",
-    "Karan Dhabalia",
-    "others"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "arxiv": "2504.16054",
-   "url": "https://arxiv.org/abs/2504.16054",
-   "pdf": "https://arxiv.org/pdf/2504.16054",
-   "project": null,
-   "primaryClass": "cs.LG",
-   "category": "vla",
-   "labels": [
-    "vil",
-    "dexterity",
-    "manipulation",
-    "generalization"
-   ],
-   "abstract": "In order for robots to be useful, they must perform practically relevant tasks in the real world, outside of the lab. While vision-language-action (VLA) models have demonstrated impressive results for end-to-end robot control, it remains an open question how far such models can generalize in the wild. We describe $π_{0.5}$, a new model based on $π_{0}$ that uses co-training on heterogeneous tasks to enable broad generalization. $π_{0.5}$\\ uses data from multiple robots, high-level semantic prediction, web data, and other sources to enable broadly generalizable real-world robotic manipulation. Our system uses a combination of co-training and hybrid multi-modal examples that combine image observations, language commands, object detections, semantic subtask prediction, and low-level actions. Our experiments show that this kind of knowledge transfer is essential for effective generalization, and we demonstrate for the first time that an end-to-end learning-enabled robotic system can perform long-horizon and dexterous manipulation skills, such as cleaning a kitchen or bedroom, in entirely new homes.",
-   "abstractChars": 1111,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2505.12705",
-   "title": "DreamGen: Unlocking Generalization in Robot Learning through Video World Models",
-   "authors": [
-    "Joel Jang",
-    "Seonghyeon Ye",
-    "Zongyu Lin",
-    "Jiannan Xiang",
-    "Johan Bjorck",
-    "others"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "arxiv": "2505.12705",
-   "url": "https://arxiv.org/abs/2505.12705",
-   "pdf": "https://arxiv.org/pdf/2505.12705",
-   "project": "https://github.com/NVIDIA/GR00T-Dreams",
-   "primaryClass": "cs.RO",
-   "category": "wam",
-   "labels": [
-    "recovery",
-    "world-model",
-    "benchmark",
-    "manipulation"
-   ],
-   "abstract": "We introduce DreamGen, a simple yet highly effective 4-stage pipeline for training robot policies that generalize across behaviors and environments through neural trajectories - synthetic robot data generated from video world models. DreamGen leverages state-of-the-art image-to-video generative models, adapting them to the target robot embodiment to produce photorealistic synthetic videos of familiar or novel tasks in diverse environments. Since these models generate only videos, we recover pseudo-action sequences using either a latent action model or an inverse-dynamics model (IDM). Despite its simplicity, DreamGen unlocks strong behavior and environment generalization: a humanoid robot can perform 22 new behaviors in both seen and unseen environments, while requiring teleoperation data from only a single pick-and-place task in one environment. To evaluate the pipeline systematically, we introduce DreamGen Bench, a video generation benchmark that shows a strong correlation between benchmark performance and downstream policy success. Our work establishes a promising new axis for scaling robot learning well beyond manual data collection. Code available at https://github.com/NVIDIA/GR00T-Dreams.",
-   "abstractChars": 1212,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2508.05635",
-   "title": "Genie Envisioner: A Unified World Foundation Platform for Robotic Manipulation",
-   "authors": [
-    "Yue Liao",
-    "Pengfei Zhou",
-    "Siyuan Huang",
-    "Donglin Yang",
-    "Shengcong Chen",
-    "others"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "arxiv": "2508.05635",
-   "url": "https://arxiv.org/abs/2508.05635",
-   "pdf": "https://arxiv.org/pdf/2508.05635",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "wam",
-   "labels": [
-    "diffusion",
-    "benchmark",
-    "manipulation",
-    "generalization"
-   ],
-   "abstract": "We introduce Genie Envisioner (GE), a unified world foundation platform for robotic manipulation that integrates policy learning, evaluation, and simulation within a single video-generative framework. At its core, GE-Base is a large-scale, instruction-conditioned video diffusion model that captures the spatial, temporal, and semantic dynamics of real-world robotic interactions in a structured latent space. Built upon this foundation, GE-Act maps latent representations to executable action trajectories through a lightweight, flow-matching decoder, enabling precise and generalizable policy inference across diverse embodiments with minimal supervision. To support scalable evaluation and training, GE-Sim serves as an action-conditioned neural simulator, producing high-fidelity rollouts for closed-loop policy development. The platform is further equipped with EWMBench, a standardized benchmark suite measuring visual fidelity, physical consistency, and instruction-action alignment. Together, these components establish Genie Envisioner as a scalable and practical foundation for instruction-driven, general-purpose embodied intelligence. All code, models, and benchmarks will be released publicly.",
-   "abstractChars": 1206,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2510.03342",
-   "title": "Gemini Robotics 1.5: Pushing the Frontier of Generalist Robots with Advanced Embodied Reasoning, Thinking, and Motion Transfer",
-   "authors": [
-    "Gemini Robotics Team",
-    "others"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "arxiv": "2510.03342",
-   "url": "https://arxiv.org/abs/2510.03342",
-   "pdf": "https://arxiv.org/pdf/2510.03342",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "vla",
-   "labels": [
-    "vil",
-    "dexterity"
-   ],
-   "abstract": "General-purpose robots need a deep understanding of the physical world, advanced reasoning, and general and dexterous control. This report introduces the latest generation of the Gemini Robotics model family: Gemini Robotics 1.5, a multi-embodiment Vision-Language-Action (VLA) model, and Gemini Robotics-ER 1.5, a state-of-the-art Embodied Reasoning (ER) model. We are bringing together three major innovations. First, Gemini Robotics 1.5 features a novel architecture and a Motion Transfer (MT) mechanism, which enables it to learn from heterogeneous, multi-embodiment robot data and makes the VLA more general. Second, Gemini Robotics 1.5 interleaves actions with a multi-level internal reasoning process in natural language. This enables the robot to \"think before acting\" and notably improves its ability to decompose and execute complex, multi-step tasks, and also makes the robot's behavior more interpretable to the user. Third, Gemini Robotics-ER 1.5 establishes a new state-of-the-art for embodied reasoning, i.e., for reasoning capabilities that are critical for robots, such as visual and spatial understanding, task planning, and progress estimation. Together, this family of models takes us a step towards an era of physical agents-enabling robots to perceive, think and then act so they can solve complex multi-step tasks.",
-   "abstractChars": 1337,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2511.14759",
-   "title": "$\\pi^*_0.6$: a VLA That Learns From Experience",
-   "authors": [
-    "Physical Intelligence",
-    "Ali Amin",
-    "Raichelle Aniceto",
-    "Ashwin Balakrishna",
-    "Kevin Black",
-    "others"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "arxiv": "2511.14759",
-   "url": "https://arxiv.org/abs/2511.14759",
-   "pdf": "https://arxiv.org/pdf/2511.14759",
-   "project": null,
-   "primaryClass": "cs.LG",
-   "category": "vla",
-   "labels": [
-    "recovery",
-    "vil",
-    "latency",
-    "reinforcement-learning"
-   ],
-   "abstract": "We study how vision-language-action (VLA) models can improve through real-world deployments via reinforcement learning (RL). We present a general-purpose method, RL with Experience and Corrections via Advantage-conditioned Policies (RECAP), that provides for RL training of VLAs via advantage conditioning. Our method incorporates heterogeneous data into the self-improvement process, including demonstrations, data from on-policy collection, and expert teleoperated interventions provided during autonomous execution. RECAP starts by pre-training a generalist VLA with offline RL, which we call $π^{*}_{0.6}$, that can then be specialized to attain high performance on downstream tasks through on-robot data collection. We show that the $π^{*}_{0.6}$ model trained with the full RECAP method can fold laundry in real homes, reliably assemble boxes, and make espresso drinks using a professional espresso machine. On some of the hardest tasks, RECAP more than doubles task throughput and roughly halves the task failure rate.",
-   "abstractChars": 1025,
    "thumb": null,
    "thumbKind": "typographic",
    "video": null
@@ -838,37 +300,6 @@
    ],
    "abstract": "Large Language Models (LLMs) have recently empowered agentic frameworks to exhibit advanced reasoning and planning capabilities. However, their integration in robotic control pipelines remains limited in two aspects: (1) prior \\ac{llm}-based approaches often lack modular, agentic execution mechanisms, limiting their ability to plan, reflect on outcomes, and revise actions in a closed-loop manner; and (2) existing benchmarks for manipulation tasks focus on low-level control and do not systematically evaluate multistep reasoning and linguistic variation. In this paper, we propose Agentic LLM for Robot Manipulation (ALRM), an LLM-driven agentic framework for robotic manipulation. ALRM integrates policy generation with agentic execution through a ReAct-style reasoning loop, supporting two complementary modes: Code-asPolicy (CaP) for direct executable control code generation, and Tool-as-Policy (TaP) for iterative planning and tool-based action execution. To enable systematic evaluation, we also introduce a novel simulation benchmark comprising 56 tasks across multiple environments, capturing linguistically diverse instructions. Experiments with ten LLMs demonstrate that ALRM provides a scalable, interpretable, and modular approach for bridging natural language reasoning with reliable robotic execution. Results reveal Claude-4.1-Opus as the top closed-source model and Falcon-H1-7B as the top open-source model under CaP.",
    "abstractChars": 1438,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2602.15922",
-   "title": "World Action Models are Zero-shot Policies",
-   "authors": [
-    "Seonghyeon Ye",
-    "Yunhao Ge",
-    "Kaiyuan Zheng",
-    "Shenyuan Gao",
-    "Sihyun Yu",
-    "others"
-   ],
-   "year": 2026,
-   "venue": "arXiv",
-   "arxiv": "2602.15922",
-   "url": "https://arxiv.org/abs/2602.15922",
-   "pdf": "https://arxiv.org/pdf/2602.15922",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "wam",
-   "labels": [
-    "vil",
-    "diffusion",
-    "sim2real",
-    "latency"
-   ],
-   "abstract": "State-of-the-art Vision-Language-Action (VLA) models excel at semantic generalization but struggle to generalize to unseen physical motions in novel environments. We introduce DreamZero, a World Action Model (WAM) built upon a pretrained video diffusion backbone. Unlike VLAs, WAMs learn physical dynamics by predicting future world states and actions, using video as a dense representation of how the world evolves. By jointly modeling video and action, DreamZero learns diverse skills effectively from heterogeneous robot data without relying on repetitive demonstrations. This results in over 2x improvement in generalization to new tasks and environments compared to state-of-the-art VLAs in real robot experiments. Crucially, through model and system optimizations, we enable a 14B autoregressive video diffusion model to perform real-time closed-loop control at 7Hz. Finally, we demonstrate two forms of cross-embodiment transfer: video-only demonstrations from other robots or humans yield a relative improvement of over 42% on unseen task performance with just 10-20 minutes of data. More surprisingly, DreamZero enables few-shot embodiment adaptation, transferring to a new embodiment with only 30 minutes of play data while retaining zero-shot generalization.",
-   "abstractChars": 1269,
    "thumb": null,
    "thumbKind": "typographic",
    "video": null
@@ -1767,33 +1198,6 @@
    ],
    "abstract": "Multimodal agents (MMAs) sustain interaction through reasoning, memory, tools, and feedback, most visibly as computer-use agents, while robotic systems (RSs) couple sensing and actuation under physical dynamics. We define multimodal embodied agents (MMEAs) as goal-directed systems that couple multimodal task reasoning with physical action and revise decisions from the resulting feedback. This raises a central question: what changes when a multimodal agent moves from computer-use to robot-use? We introduce PAPAV, a unified capability-centric framework of five recurring functions: Perceive the current state, Anticipate action effects, Plan a feasible course, Act through an interface or body, and Verify the outcome. Defined by function rather than architecture, these capabilities let PAPAV identify what all three share and then compare MMEAs with MMAs and with RSs. Five physical constraints, from partial observability to unverifiable outcomes, leave fewer choices fixed in advance and less room to reverse errors. Across 64 benchmarks, explicit evaluation centers on Act; only 5 assess Anticipate and 3 assess Verify, leaving both largely hidden behind task success. These constraints also frame the open challenges we identify. PAPAV therefore provides a common basis for designing reliable physical agents and measuring progress across all five capabilities rather than task success alone.",
    "abstractChars": 1402,
-   "thumb": null,
-   "thumbKind": "typographic",
-   "video": null
-  },
-  {
-   "id": "2610.30136",
-   "title": "Agentic World Action Models",
-   "authors": [
-    "Zhuoyang Liu",
-    "others"
-   ],
-   "year": 2026,
-   "venue": "arXiv",
-   "arxiv": "2610.30136",
-   "url": "https://arxiv.org/abs/2610.30136",
-   "pdf": "https://arxiv.org/pdf/2610.30136",
-   "project": null,
-   "primaryClass": "cs.RO",
-   "category": "wam",
-   "labels": [
-    "code-generation",
-    "world-model",
-    "benchmark",
-    "manipulation"
-   ],
-   "abstract": "Recent world action models provide visual foresight and future prediction for robot manipulation, but lack explicit mechanisms for compositional skill reuse. Agentic robotics combines code-based planning and reasoning with reusable skills, but often lacks predictive grounding in physical dynamics. We introduce AW-0, an agentic world action model framework that integrates code-based planning with joint video and action prediction. We jointly model code, future video, and robot actions as three coupled generative streams within a unified mixture-of-transformers architecture. Within this architecture a code expert generates parameterized skill routines and control logic while video and action experts generate future visual states and low-level motor commands. Code serves two complementary roles: it structures multi-step prediction and control within the world model and represents skills as reusable programs for subsequent agentic execution. We further introduce an automated curation pipeline that labels robot and human video trajectories with aligned programs and consolidates recurring routines into reusable skill libraries. Evaluations on RoboTwin 2.0 and physical bimanual manipulation tasks show improved task performance over VLA and WAM baselines, alongside gains in language following, semantic reasoning and robustness, demonstrating that agentic code enables connection between planning, prediction and execution within WAMs.",
-   "abstractChars": 1448,
    "thumb": null,
    "thumbKind": "typographic",
    "video": null
@@ -3577,37 +2981,7 @@
  "links": [
   {
    "source": "2603.22435",
-   "target": "2611.08209",
-   "kind": "see-also",
-   "weight": 1.0
-  },
-  {
-   "source": "2603.22435",
-   "target": "2610.10409",
-   "kind": "see-also",
-   "weight": 1.0
-  },
-  {
-   "source": "2603.22435",
-   "target": "2610.00854",
-   "kind": "see-also",
-   "weight": 1.0
-  },
-  {
-   "source": "2603.22435",
-   "target": "2610.26848",
-   "kind": "see-also",
-   "weight": 1.0
-  },
-  {
-   "source": "2603.22435",
-   "target": "2609.39507",
-   "kind": "see-also",
-   "weight": 1.0
-  },
-  {
-   "source": "2603.22435",
-   "target": "2612.02930",
+   "target": "2612.02012",
    "kind": "see-also",
    "weight": 1.0
   },
@@ -3619,7 +2993,37 @@
   },
   {
    "source": "2603.22435",
-   "target": "2612.02012",
+   "target": "2610.26848",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2611.11438",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2610.34649",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2610.00854",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2610.10409",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2603.22435",
+   "target": "2609.39507",
    "kind": "see-also",
    "weight": 1.0
   },
@@ -3631,25 +3035,25 @@
   },
   {
    "source": "2209.07753",
-   "target": "2209.11302",
-   "kind": "see-also",
-   "weight": 1.0
-  },
-  {
-   "source": "2209.07753",
    "target": "2201.07207",
    "kind": "see-also",
    "weight": 1.0
   },
   {
    "source": "2209.07753",
-   "target": "2204.01691",
+   "target": "2209.11302",
    "kind": "see-also",
    "weight": 1.0
   },
   {
    "source": "2209.07753",
    "target": "2207.05608",
+   "kind": "see-also",
+   "weight": 1.0
+  },
+  {
+   "source": "2209.07753",
+   "target": "2204.01691",
    "kind": "see-also",
    "weight": 1.0
   },
@@ -3738,42 +3142,6 @@
    "weight": 0.6
   },
   {
-   "source": "2204.01691",
-   "target": "2212.06817",
-   "kind": "shared-author",
-   "weight": 0.6
-  },
-  {
-   "source": "2204.01691",
-   "target": "2307.15818",
-   "kind": "shared-author",
-   "weight": 0.6
-  },
-  {
-   "source": "2204.01691",
-   "target": "2410.24164",
-   "kind": "shared-author",
-   "weight": 0.6
-  },
-  {
-   "source": "2204.01691",
-   "target": "2504.16054",
-   "kind": "shared-author",
-   "weight": 0.6
-  },
-  {
-   "source": "2303.03378",
-   "target": "2410.24164",
-   "kind": "shared-author",
-   "weight": 0.6
-  },
-  {
-   "source": "2207.05608",
-   "target": "2406.09246",
-   "kind": "shared-author",
-   "weight": 0.6
-  },
-  {
    "source": "2610.26848",
    "target": "2611.41846",
    "kind": "shared-author",
@@ -3792,6 +3160,12 @@
    "weight": 0.6
   },
   {
+   "source": "2201.07207",
+   "target": "2303.03378",
+   "kind": "shared-class",
+   "weight": 0.3
+  },
+  {
    "source": "2606.19980",
    "target": "2612.00384",
    "kind": "shared-class",
@@ -3802,18 +3176,6 @@
    "target": "2612.01225",
    "kind": "shared-class",
    "weight": 0.3
-  },
-  {
-   "source": "2109.12098",
-   "target": "2504.16054",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2109.12098",
-   "target": "2307.05973",
-   "kind": "shared-label",
-   "weight": 0.4
   },
   {
    "source": "2201.07207",
@@ -3852,24 +3214,6 @@
    "weight": 0.4
   },
   {
-   "source": "2210.02747",
-   "target": "2508.05635",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2212.06817",
-   "target": "2612.04415",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2212.06817",
-   "target": "2611.11438",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
    "source": "2303.03378",
    "target": "2611.34778",
    "kind": "shared-label",
@@ -3882,80 +3226,14 @@
    "weight": 0.4
   },
   {
-   "source": "2303.04137",
-   "target": "2303.03378",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2303.04137",
-   "target": "2611.34778",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2307.05973",
-   "target": "2504.16054",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
    "source": "2307.05973",
    "target": "2610.07621",
    "kind": "shared-label",
    "weight": 0.4
   },
   {
-   "source": "2307.15818",
-   "target": "2611.02497",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2307.15818",
-   "target": "2502.19417",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2312.13139",
-   "target": "2612.02930",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2312.13139",
-   "target": "2612.02290",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2403.12945",
-   "target": "2607.11119",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2403.12945",
-   "target": "2405.12213",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2405.12213",
-   "target": "2607.11119",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2406.09246",
-   "target": "2612.02981",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2406.09246",
-   "target": "2603.11558",
+   "source": "2307.05973",
+   "target": "2611.18298",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -3972,84 +3250,6 @@
    "weight": 0.4
   },
   {
-   "source": "2410.24164",
-   "target": "2611.41846",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2410.24164",
-   "target": "2611.18298",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2502.19417",
-   "target": "2612.04896",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2502.19417",
-   "target": "2611.02497",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2504.16054",
-   "target": "2610.07621",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2505.12705",
-   "target": "2611.08209",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2505.12705",
-   "target": "2609.39507",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2508.05635",
-   "target": "2612.02290",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2508.05635",
-   "target": "2610.26848",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2510.03342",
-   "target": "2610.07621",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2510.03342",
-   "target": "2611.41846",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2511.14759",
-   "target": "2612.04896",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2511.14759",
-   "target": "2610.30587",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
    "source": "2601.19510",
    "target": "2609.39018",
    "kind": "shared-label",
@@ -4057,19 +3257,7 @@
   },
   {
    "source": "2601.19510",
-   "target": "2610.30136",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2602.15922",
-   "target": "2409.01652",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2602.15922",
-   "target": "2612.03729",
+   "target": "2611.39431",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -4158,14 +3346,26 @@
    "weight": 0.4
   },
   {
-   "source": "2607.18060",
-   "target": "2502.19417",
+   "source": "2607.11119",
+   "target": "2611.01560",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.11119",
+   "target": "2612.02557",
    "kind": "shared-label",
    "weight": 0.4
   },
   {
    "source": "2607.18060",
    "target": "2612.04896",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2607.18060",
+   "target": "2611.02497",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -4231,13 +3431,13 @@
   },
   {
    "source": "2609.30249",
-   "target": "2312.13139",
+   "target": "2610.12424",
    "kind": "shared-label",
    "weight": 0.4
   },
   {
    "source": "2609.39018",
-   "target": "2610.30136",
+   "target": "2611.39431",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -4357,13 +3557,13 @@
   },
   {
    "source": "2610.25287",
-   "target": "2502.19417",
+   "target": "2612.04896",
    "kind": "shared-label",
    "weight": 0.4
   },
   {
    "source": "2610.25287",
-   "target": "2612.04896",
+   "target": "2611.11438",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -4416,8 +3616,8 @@
    "weight": 0.4
   },
   {
-   "source": "2611.01560",
-   "target": "2607.11119",
+   "source": "2611.02497",
+   "target": "2612.04896",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -4538,18 +3738,6 @@
   {
    "source": "2611.38632",
    "target": "2612.06252",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2611.39431",
-   "target": "2609.39018",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2611.39431",
-   "target": "2601.19510",
    "kind": "shared-label",
    "weight": 0.4
   },
@@ -4694,18 +3882,6 @@
   {
    "source": "2612.06301",
    "target": "2609.29389",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2304.13705",
-   "target": "2109.12098",
-   "kind": "shared-label",
-   "weight": 0.4
-  },
-  {
-   "source": "2310.08864",
-   "target": "2109.12098",
    "kind": "shared-label",
    "weight": 0.4
   },

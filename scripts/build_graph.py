@@ -48,14 +48,11 @@ CATEGORY_ORDER = [
     ("cap", "Code as Policies and Programmatic Control"),
     ("verify", "Verification, Recovery, and Retention"),
     ("bench", "Benchmarks and Audits"),
-    ("wam", "World Models and World Action Models"),
-    ("vla", "Learned Policies: VLA, Diffusion, and Flow-Matching"),
     ("foundations", "Foundations and Early Bridges"),
 ]
 CATEGORY_COLOR = {
     "tutorials": "#6c5aab", "talks": "#2e6f91", "rua": "#245bb9", "cap": "#dc4825",
-    "verify": "#507557", "bench": "#b63127", "wam": "#c27824", "vla": "#8c4b6e",
-    "foundations": "#6b6b64",
+    "verify": "#507557", "bench": "#b63127", "foundations": "#6b6b64",
 }
 
 # Controlled vocabulary for labels: deterministic, auditable, no invention.
