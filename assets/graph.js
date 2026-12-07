@@ -27,6 +27,7 @@
     stage: document.querySelector(".stage"),
     svg: document.getElementById("graph-svg"),
     status: document.getElementById("graph-status"),
+    hint: document.getElementById("graph-hint"),
     searchInput: document.getElementById("search-input"),
     resetBtn: document.getElementById("reset-view"),
     catPicker: document.getElementById("category-picker"),
@@ -401,7 +402,10 @@
     const width = rect.width || window.innerWidth;
     const height = rect.height || window.innerHeight - 64;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const n of state.nodes.filter((d) => state.activeCategory === "all" || d.category === state.activeCategory)) {
+    const points = state.activeCategory === "all"
+      ? state.hubs.data().map((category) => state.clusterCenter.get(category.id))
+      : state.nodes.filter((node) => node.category === state.activeCategory);
+    for (const n of points) {
       if (n.x == null || n.y == null) continue;
       if (n.x < minX) minX = n.x;
       if (n.x > maxX) maxX = n.x;
@@ -442,6 +446,11 @@
   function selectNode(nodeId, { focus = false } = {}) {
     const node = state.nodes.find((n) => n.id === nodeId);
     if (!node) return;
+    if (state.activeCategory !== "all" && node.category !== state.activeCategory) {
+      state.searchQuery = "";
+      els.searchInput.value = "";
+      setCategory(node.category);
+    }
     state.selectedId = node.id;
     openCard(node);
     updateHighlight();
@@ -452,52 +461,44 @@
 
   function updateHighlight() {
     if (!nodeSel || !linkSel) return;
-    state.hubs?.attr("display", state.activeCategory === "all" && !state.searchQuery.trim() ? null : "none");
+    const overview = state.activeCategory === "all";
+    const matches = state.nodes.filter(matchesFilters);
+    const matchingCategories = new Set(matches.map((node) => node.category));
+    const visibleIds = new Set(overview ? [] : matches.map((node) => node.id));
+    const showCategory = (category) => overview && matchingCategories.has(category.id);
+    state.hubs
+      .attr("display", (category) => showCategory(category) ? null : "none")
+      .attr("tabindex", (category) => showCategory(category) ? 0 : null);
 
     const focusId = state.hoveredId || state.selectedId;
     const neighborSet = focusId ? new Set([focusId, ...getNeighbors(focusId).keys()]) : null;
-    const hasFilter = state.activeCategory !== "all" || state.searchQuery.trim().length > 0;
-    const zoomedIn = state.zoomScale >= 1.18;
 
-    let visibleCount = 0;
     nodeSel
+      .attr("display", (d) => visibleIds.has(d.id) ? null : "none")
+      .attr("tabindex", (d) => visibleIds.has(d.id) ? 0 : null)
       .classed("selected", (d) => d.id === state.selectedId)
       .classed("neighbor", (d) => Boolean(neighborSet && neighborSet.has(d.id)))
-      .classed("dimmed", (d) => {
-        const match = matchesFilters(d);
-        if (match) visibleCount += 1;
-        if (!match) return true;
-        if (neighborSet && !neighborSet.has(d.id)) return true;
-        return false;
-      })
-      .classed("label-visible", (d) => {
-        if (!matchesFilters(d)) return false;
-        if (hasFilter || zoomedIn) return true;
-        return d._isHub;
-      });
+      .classed("dimmed", (d) => Boolean(neighborSet && !neighborSet.has(d.id)))
+      .classed("label-visible", (d) => visibleIds.has(d.id));
 
+    let visibleLinkCount = 0;
     linkSel
-      .style("display", (l) => (state.activeEdgeKinds.has(l.kind) ? null : "none"))
-      .classed("highlighted", (l) => {
-        if (!focusId) return false;
-        const s = linkEndpointId(l.source);
-        const t = linkEndpointId(l.target);
-        return s === focusId || t === focusId;
-      })
-      .classed("dimmed", (l) => {
-        const s = linkEndpointId(l.source);
-        const t = linkEndpointId(l.target);
-        if (focusId && s !== focusId && t !== focusId) return true;
-        if (hasFilter) {
-          const sn = state.nodes.find((n) => n.id === s);
-          const tn = state.nodes.find((n) => n.id === t);
-          if (!sn || !tn || !matchesFilters(sn) || !matchesFilters(tn)) return true;
-        }
-        return false;
+      .attr("display", (link) => {
+        const visible = state.activeEdgeKinds.has(link.kind)
+          && visibleIds.has(linkEndpointId(link.source))
+          && visibleIds.has(linkEndpointId(link.target));
+        if (visible) visibleLinkCount += 1;
+        return visible ? null : "none";
       });
+    const touchesFocus = (link) =>
+      linkEndpointId(link.source) === focusId || linkEndpointId(link.target) === focusId;
+    linkSel.classed("highlighted", touchesFocus)
+      .classed("dimmed", (link) => Boolean(focusId && !touchesFocus(link)));
 
-    const activeLinksCount = getVisibleLinks().length;
-    els.status.textContent = `${visibleCount} / ${state.nodes.length} nodes · ${activeLinksCount} edges`;
+    els.status.textContent = overview
+      ? `${matchingCategories.size} ${matchingCategories.size === 1 ? "category" : "categories"}`
+      : `${visibleIds.size} ${visibleIds.size === 1 ? "item" : "items"} · ${visibleLinkCount} ${visibleLinkCount === 1 ? "edge" : "edges"}`;
+    els.hint.textContent = overview ? "Choose a category to expand it" : "Choose an item to open its details";
   }
 
   /* ── Force Graph Initialization ─────────────────────────────────────────── */
@@ -519,19 +520,11 @@
       degree.set(t, (degree.get(t) || 0) + 1);
     }
 
-    // Show clean hub labels at rest (top 3 hubs per category) to prevent label clutter
     const byCat = new Map();
     for (const n of state.nodes) {
-      n._degree = degree.get(n.id) || 0;
-      n._radius = isVideoNode(n) ? 6.5 : Math.min(11.5, 4.8 + Math.sqrt(n._degree) * 1.35);
+      n._radius = isVideoNode(n) ? 6.5 : Math.min(11.5, 4.8 + Math.sqrt(degree.get(n.id) || 0) * 1.35);
       if (!byCat.has(n.category)) byCat.set(n.category, []);
       byCat.get(n.category).push(n);
-    }
-    for (const arr of byCat.values()) {
-      arr.sort((a, b) => b._degree - a._degree);
-      arr.forEach((n, i) => {
-        n._isHub = i < 3;
-      });
     }
 
     renderCategoryPicker();
@@ -542,14 +535,16 @@
 
     const cats = [...(data.categories || [])].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
     const clusterCenter = new Map();
-    const ringR = Math.min(width, height) * 0.25;
+    const ringX = Math.min(width * 0.32, height * 0.42);
+    const ringY = Math.min(height * 0.3, width * 0.48);
     cats.forEach((c, idx) => {
       const angle = (idx / Math.max(1, cats.length)) * Math.PI * 2 - Math.PI / 2;
       clusterCenter.set(c.id, {
-        x: width / 2 + Math.cos(angle) * ringR,
-        y: height / 2 + Math.sin(angle) * ringR,
+        x: width / 2 + Math.cos(angle) * ringX,
+        y: height / 2 + Math.sin(angle) * ringY,
       });
     });
+    state.clusterCenter = clusterCenter;
 
     const svg = d3.select(els.svg);
     svg.selectAll("*").remove();
@@ -563,11 +558,7 @@
       .scaleExtent([0.28, 4])
       .on("zoom", (event) => {
         rootG.attr("transform", event.transform);
-        const prevZoomed = state.zoomScale >= 1.18;
         state.zoomScale = event.transform.k;
-        if ((state.zoomScale >= 1.18) !== prevZoomed) {
-          updateHighlight();
-        }
       });
     state.zoomBehavior = zoom;
     svg.call(zoom);
@@ -632,6 +623,7 @@
       .attr("dx", (d) => d._radius + 6)
       .attr("dy", "0.35em")
       .text((d) => shortLabel(d));
+    nodeSel.append("title").text((d) => cleanMath(d.title));
 
     const categoryLabels = {
       tutorials: "Guides", talks: "Talks", rua: "Robot-use", cap: "Code policies",
@@ -641,7 +633,7 @@
     const hubs = rootG.append("g").attr("class", "category-icons").selectAll("g")
       .data(cats.filter((c) => byCat.has(c.id))).join("g")
       .attr("class", "category-icon").attr("role", "button").attr("tabindex", 0)
-      .attr("aria-label", (d) => d.label)
+      .attr("aria-label", (d) => `Expand ${d.label}`)
       .attr("transform", (d) => {
         const point = clusterCenter.get(d.id);
         return `translate(${point.x},${point.y})`;
@@ -651,6 +643,8 @@
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
           setCategory(d.id);
+          const firstItem = nodeSel.filter((node) => matchesFilters(node)).node();
+          (firstItem || els.catTrigger).focus();
         }
       });
     hubs.append("circle").attr("r", 21).attr("fill", (d) => d.color);
