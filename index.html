@@ -86,12 +86,13 @@
 
   <main class="stage">
     <div id="graph-container" class="graph-container" role="region" aria-label="Interactive literature graph">
-      <svg id="graph-svg" aria-label="Force-directed citation and topic graph"></svg>
+      <svg id="graph-svg" aria-label="Rotatable 3D literature globe"></svg>
 
+      <button id="back-to-globe" class="micro-btn globe-back" type="button" hidden>← All categories</button>
       <div class="hud-bottom-left">
         <span id="graph-status" class="mono-readout" aria-live="polite">Loading graph…</span>
         <span class="hud-sep" aria-hidden="true">·</span>
-        <span class="hud-keys">Click node · Drag · <kbd>Tab</kbd> cycle · <kbd>Esc</kbd> close</span>
+        <span class="hud-keys">Drag to rotate · Click a category to open papers</span>
       </div>
 
       <div class="hud-bottom-right" role="group" aria-label="Zoom controls">

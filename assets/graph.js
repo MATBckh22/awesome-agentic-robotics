@@ -17,10 +17,7 @@
     selectedId: null,
     hoveredId: null,
     zoomScale: 1,
-    simulation: null,
-    zoomBehavior: null,
-    svg: null,
-    rootG: null,
+    rotation: [-12, -12],
   };
 
   const els = {
@@ -41,6 +38,7 @@
     zoomIn: document.getElementById("zoom-in"),
     zoomOut: document.getElementById("zoom-out"),
     zoomFit: document.getElementById("zoom-fit"),
+    back: document.getElementById("back-to-globe"),
     card: document.getElementById("detail-card"),
     cardEyebrow: document.getElementById("card-eyebrow"),
     cardBody: document.getElementById("card-body"),
@@ -49,6 +47,11 @@
 
   let linkSel = null;
   let nodeSel = null;
+  let hubSel, outline, graticule;
+  const sphere = { type: "Sphere" };
+  const grid = d3.geoGraticule().step([30, 20])();
+  const projection = d3.geoOrthographic().clipAngle(90);
+  const path = d3.geoPath(projection);
 
   function cleanMath(str) {
     return String(str ?? "")
@@ -187,10 +190,7 @@
     els.catMenu.innerHTML = opts.join("");
     els.catMenu.querySelectorAll(".picker-option").forEach((btn) => {
       btn.addEventListener("click", () => {
-        state.activeCategory = btn.dataset.cat;
-        renderCategoryPicker();
-        closeAllPickers();
-        updateHighlight();
+        setCategory(btn.dataset.cat);
       });
     });
   }
@@ -378,53 +378,107 @@
 
   /* ── Viewport Zoom & Focus ──────────────────────────────────────────────── */
 
-  function fitToViewport(duration = 450) {
-    if (!state.svg || !state.zoomBehavior || !state.nodes.length) return;
-    const rect = els.svg.getBoundingClientRect();
-    const width = rect.width || window.innerWidth;
-    const height = rect.height || window.innerHeight - 64;
-    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-    for (const n of state.nodes) {
-      if (n.x == null || n.y == null) continue;
-      if (n.x < minX) minX = n.x;
-      if (n.x > maxX) maxX = n.x;
-      if (n.y < minY) minY = n.y;
-      if (n.y > maxY) maxY = n.y;
+  function renderGlobe() {
+    if (!nodeSel) return;
+    const width = els.svg.clientWidth;
+    const categoryMode = state.activeCategory !== "all";
+    const filtered = categoryMode ? state.nodes.filter(matchesFilters) : [];
+    const columns = width >= 1050 ? 3 : width >= 680 ? 2 : 1;
+    const rows = Math.ceil(filtered.length / columns);
+    const rowHeight = 74;
+    els.svg.style.minHeight = categoryMode ? `${rows * rowHeight + 120}px` : "";
+    const height = els.svg.clientHeight;
+    const center = [width / 2, height / 2];
+    const radius = Math.max(50, Math.min(width * 0.44, height * 0.42));
+    projection.translate(center).scale(radius * state.zoomScale).rotate(state.rotation);
+    outline.attr("d", path(sphere));
+    graticule.attr("d", path(grid));
+    const origin = projection.invert(center);
+    const front = (coordinates) => d3.geoDistance(origin, coordinates) < Math.PI / 2;
+    const positions = new Map();
+    const pitch = (width - 48) / columns;
+
+    if (categoryMode) {
+      filtered.forEach((node, index) => {
+        const column = index % columns;
+        const row = Math.floor(index / columns);
+        positions.set(node.id, [30 + column * pitch, 77 + row * rowHeight]);
+      });
     }
-    if (!isFinite(minX)) return;
-    const padX = 85;
-    const padY = 65;
-    const bw = Math.max(120, maxX - minX + padX * 2);
-    const bh = Math.max(120, maxY - minY + padY * 2);
-    const scale = Math.min(1.02, Math.min(width / bw, height / bh));
-    const cx = (minX + maxX) / 2;
-    const cy = (minY + maxY) / 2;
-    const tx = width / 2 - cx * scale;
-    const ty = height / 2 - cy * scale;
-    state.svg
-      .transition()
-      .duration(duration)
-      .ease(d3.easeCubicOut)
-      .call(state.zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+    nodeSel
+      .attr("display", (d) => positions.has(d.id) ? null : "none")
+      .attr("tabindex", (d) => positions.has(d.id) ? 0 : -1)
+      .attr("transform", (d) => positions.has(d.id) ? `translate(${positions.get(d.id)})` : null);
+    if (categoryMode) {
+      nodeSel.filter((d) => positions.has(d.id)).select(".node-label").each(function (d) {
+        const label = d3.select(this);
+        const left = d._radius + 9;
+        const maxWidth = pitch - left - 12;
+        label.text(null).attr("dx", null).attr("dy", null);
+        let line = "";
+        let tspan = label.append("tspan").attr("x", left).attr("y", 0);
+        for (const word of cleanMath(d.title).split(/\s+/)) {
+          const next = line ? line + " " + word : word;
+          tspan.text(next);
+          if (line && tspan.node().getComputedTextLength() > maxWidth) {
+            tspan.text(line);
+            tspan = label.append("tspan").attr("x", left).attr("dy", "1.18em").text(word);
+            line = word;
+          } else {
+            line = next;
+          }
+        }
+      });
+    }
+
+    hubSel
+      .attr("display", (d) => categoryMode || !front(d.coords) || !state.nodes.some(n => n.category === d.id && matchesFilters(n)) ? "none" : null)
+      .attr("transform", (d) => `translate(${projection(d.coords)})`);
+    linkSel
+      .attr("d", (d) => {
+        if (categoryMode) {
+          const a = positions.get(linkEndpointId(d.source));
+          const b = positions.get(linkEndpointId(d.target));
+          return a && b ? `M${a}L${b}` : null;
+        }
+        return null;
+      });
+  }
+
+  function fitToViewport() {
+    state.rotation = [-12, -12];
+    state.zoomScale = 1;
+    updateHighlight();
   }
 
   function focusNodeOnCanvas(node) {
-    if (!state.svg || !state.zoomBehavior || node.x == null || node.y == null) return;
-    const rect = els.svg.getBoundingClientRect();
-    const offsetX = els.card.classList.contains("open") && rect.width > 760 ? -195 : 0;
-    const scale = Math.max(1.25, Math.min(1.5, state.zoomScale));
-    const tx = rect.width / 2 + offsetX - node.x * scale;
-    const ty = rect.height / 2 - node.y * scale;
-    state.svg
-      .transition()
-      .duration(400)
-      .ease(d3.easeCubicOut)
-      .call(state.zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
+    renderGlobe();
+    if (state.activeCategory !== "all") {
+      nodeSel.filter((d) => d.id === node.id).node()?.scrollIntoView({ block: "nearest" });
+    }
+  }
+
+  function setCategory(category) {
+    state.activeCategory = category;
+    els.back.hidden = category === "all";
+    els.svg.parentElement.classList.toggle("category-focus", category !== "all");
+    els.svg.parentElement.scrollTop = 0;
+    closeCard();
+    closeAllPickers();
+    renderCategoryPicker();
+    fitToViewport();
+    requestAnimationFrame(renderGlobe);
+  }
+
+  function zoomBy(factor) {
+    state.zoomScale = Math.max(0.65, Math.min(2.2, state.zoomScale * factor));
+    updateHighlight();
   }
 
   function selectNode(nodeId, { focus = false } = {}) {
     const node = state.nodes.find((n) => n.id === nodeId);
     if (!node) return;
+    if (state.activeCategory !== node.category) setCategory(node.category);
     state.selectedId = node.id;
     openCard(node);
     updateHighlight();
@@ -478,6 +532,7 @@
         return false;
       });
 
+    renderGlobe();
     const activeLinksCount = getVisibleLinks().length;
     els.status.textContent = `${visibleCount} / ${state.nodes.length} nodes · ${activeLinksCount} edges`;
   }
@@ -518,55 +573,51 @@
 
     renderCategoryPicker();
 
-    const rect = els.svg.getBoundingClientRect();
-    const width = rect.width || window.innerWidth;
-    const height = rect.height || window.innerHeight - 64;
-
-    const cats = [...(data.categories || [])].sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
-    const clusterCenter = new Map();
-    const ringR = Math.min(width, height) * 0.25;
-    cats.forEach((c, idx) => {
-      const angle = (idx / Math.max(1, cats.length)) * Math.PI * 2 - Math.PI / 2;
-      clusterCenter.set(c.id, {
-        x: width / 2 + Math.cos(angle) * ringR,
-        y: height / 2 + Math.sin(angle) * ringR,
-      });
-    });
+    const cats = [...(data.categories || [])]
+      .filter((c) => byCat.has(c.id))
+      .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+    const iconLabels = {
+      tutorials: "Guides", talks: "Talks", rua: "Robot-use", cap: "Code policies",
+      verify: "Verification", bench: "Benchmarks", wam: "World models",
+      vla: "Learned policies", foundations: "Foundations",
+    };
+    const positions = [[-42, 27], [4, 42], [47, 23], [-48, -19], [0, -1],
+      [48, -23], [121, 26], [163, -19], [-125, -24]];
+    const hubs = cats.map((category, i) => ({
+      ...category, coords: positions[i] || [i * 137.5, 0],
+      iconLabel: iconLabels[category.id] || category.label,
+      count: byCat.get(category.id).length,
+    }));
 
     const svg = d3.select(els.svg);
     svg.selectAll("*").remove();
-    state.svg = svg;
+    const fill = svg.append("defs").append("radialGradient")
+      .attr("id", "globe-surface").attr("cx", "34%").attr("cy", "28%").attr("r", "74%");
+    fill.append("stop").attr("offset", "0%").attr("stop-color", "#fffef9");
+    fill.append("stop").attr("offset", "75%").attr("stop-color", "#eeeee4");
+    fill.append("stop").attr("offset", "100%").attr("stop-color", "#d7d9cc");
+    outline = svg.append("path").attr("class", "globe-surface");
+    graticule = svg.append("path").attr("class", "globe-grid");
+    linkSel = svg.append("g").attr("class", "links-layer").selectAll("path")
+      .data(state.links).join("path").attr("class", (d) => `link kind-${d.kind}`);
+    const nodeG = svg.append("g").attr("class", "nodes-layer");
 
-    const rootG = svg.append("g").attr("class", "zoom-layer");
-    state.rootG = rootG;
-
-    const zoom = d3
-      .zoom()
-      .scaleExtent([0.28, 4])
-      .on("zoom", (event) => {
-        rootG.attr("transform", event.transform);
-        const prevZoomed = state.zoomScale >= 1.18;
-        state.zoomScale = event.transform.k;
-        if ((state.zoomScale >= 1.18) !== prevZoomed) {
-          updateHighlight();
-        }
-      });
-    state.zoomBehavior = zoom;
-    svg.call(zoom);
-
+    svg.call(d3.drag().clickDistance(5).on("drag", (event) => {
+      if (state.activeCategory !== "all") return;
+      const speed = 65 / Math.max(85, projection.scale());
+      state.rotation[0] += event.dx * speed;
+      state.rotation[1] = Math.max(-85, Math.min(85, state.rotation[1] - event.dy * speed));
+      renderGlobe();
+    }).filter(() => state.activeCategory === "all"));
+    svg.on("wheel.globe", (event) => {
+      if (state.activeCategory !== "all") return;
+      event.preventDefault();
+      zoomBy(Math.exp(Math.max(-120, Math.min(120, -event.deltaY)) * 0.002));
+    }, { passive: false });
     svg.on("click", (event) => {
       closeAllPickers();
-      if (event.target === els.svg) closeCard();
+      if (event.target === els.svg || event.target === outline.node()) closeCard();
     });
-
-    const linkG = rootG.append("g").attr("class", "links-layer");
-    const nodeG = rootG.append("g").attr("class", "nodes-layer");
-
-    linkSel = linkG
-      .selectAll("line")
-      .data(state.links)
-      .join("line")
-      .attr("class", (d) => `link kind-${d.kind}`);
 
     nodeSel = nodeG
       .selectAll("g")
@@ -615,73 +666,32 @@
       .attr("dy", "0.35em")
       .text((d) => shortLabel(d));
 
-    const simulation = d3
-      .forceSimulation(state.nodes)
-      .force(
-        "link",
-        d3
-          .forceLink(state.links)
-          .id((d) => d.id)
-          .distance((l) => (l.kind === "see-also" ? 88 : l.kind === "shared-author" ? 115 : 150))
-          .strength((l) => (l.kind === "see-also" ? 0.32 : l.kind === "shared-author" ? 0.14 : 0.05))
-      )
-      .force("charge", d3.forceManyBody().strength(-165))
-      .force("collide", d3.forceCollide().radius((d) => d._radius + 11))
-      .force(
-        "x",
-        d3.forceX((d) => (clusterCenter.get(d.category) || { x: width / 2 }).x).strength(0.13)
-      )
-      .force(
-        "y",
-        d3.forceY((d) => (clusterCenter.get(d.category) || { y: height / 2 }).y).strength(0.13)
-      )
-      .on("tick", () => {
-        linkSel
-          .attr("x1", (d) => d.source.x)
-          .attr("y1", (d) => d.source.y)
-          .attr("x2", (d) => d.target.x)
-          .attr("y2", (d) => d.target.y);
-        nodeSel.attr("transform", (d) => `translate(${d.x},${d.y})`);
+    nodeSel.append("title").text((d) => cleanMath(d.title));
+    hubSel = svg.append("g").attr("class", "category-markers").selectAll("g")
+      .data(hubs).join("g").attr("class", "category-marker")
+      .attr("role", "button").attr("tabindex", 0)
+      .attr("aria-label", (d) => `${d.label}, ${d.count} items`)
+      .on("click", (event, d) => { event.stopPropagation(); setCategory(d.id); })
+      .on("keydown", (event, d) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          setCategory(d.id);
+        }
       });
-
-    state.simulation = simulation;
-
-    nodeSel.call(
-      d3
-        .drag()
-        .on("start", (event, d) => {
-          if (!event.active) simulation.alphaTarget(0.22).restart();
-          d.fx = d.x;
-          d.fy = d.y;
-        })
-        .on("drag", (event, d) => {
-          d.fx = event.x;
-          d.fy = event.y;
-        })
-        .on("end", (event, d) => {
-          if (!event.active) simulation.alphaTarget(0);
-          d.fx = null;
-          d.fy = null;
-        })
-    );
-
-    // Pre-settle synchronously so first paint is crisp and centered
-    for (let i = 0; i < 180; i += 1) simulation.tick();
-    linkSel
-      .attr("x1", (d) => d.source.x)
-      .attr("y1", (d) => d.source.y)
-      .attr("x2", (d) => d.target.x)
-      .attr("y2", (d) => d.target.y);
-    nodeSel.attr("transform", (d) => `translate(${d.x},${d.y})`);
-    simulation.alpha(0.05).restart();
+    hubSel.append("circle").attr("r", 23).attr("fill", (d) => d.color || "#245bb9");
+    hubSel.append("text").attr("class", "category-count").attr("dy", "0.34em").text((d) => d.count);
+    hubSel.append("text").attr("class", "category-marker-label").attr("y", 40).text((d) => d.iconLabel);
+    hubSel.append("title").text((d) => d.label);
+    new ResizeObserver(renderGlobe).observe(els.svg.parentElement);
 
     updateHighlight();
-    fitToViewport(0);
+    fitToViewport();
     window.__graph = { selectNode, closeCard, fitToViewport, state };
   }
 
   function wireControls() {
     els.cardClose.addEventListener("click", closeCard);
+    els.back.addEventListener("click", () => setCategory("all"));
 
     els.catTrigger.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -699,6 +709,11 @@
       }
     });
 
+    els.searchInput.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter") return;
+      const match = state.nodes.find(matchesFilters);
+      if (match) selectNode(match.id, { focus: true });
+    });
     els.searchInput.addEventListener("input", () => {
       state.searchQuery = els.searchInput.value;
       updateHighlight();
@@ -714,22 +729,14 @@
       });
     });
 
-    els.zoomIn.addEventListener("click", () => {
-      if (state.svg && state.zoomBehavior) {
-        state.svg.transition().duration(240).call(state.zoomBehavior.scaleBy, 1.32);
-      }
-    });
-
-    els.zoomOut.addEventListener("click", () => {
-      if (state.svg && state.zoomBehavior) {
-        state.svg.transition().duration(240).call(state.zoomBehavior.scaleBy, 0.76);
-      }
-    });
-
-    els.zoomFit.addEventListener("click", () => fitToViewport(350));
+    els.zoomIn.addEventListener("click", () => zoomBy(1.22));
+    els.zoomOut.addEventListener("click", () => zoomBy(1 / 1.22));
+    els.zoomFit.addEventListener("click", fitToViewport);
 
     els.resetBtn.addEventListener("click", () => {
       state.activeCategory = "all";
+      els.back.hidden = true;
+      els.svg.parentElement.classList.remove("category-focus");
       state.searchQuery = "";
       els.searchInput.value = "";
       state.activeEdgeKinds = new Set(["see-also", "shared-author", "shared-label", "shared-class"]);
@@ -740,7 +747,7 @@
       closeAllPickers();
       closeCard();
       renderCategoryPicker();
-      fitToViewport(380);
+      fitToViewport();
       updateHighlight();
     });
 
@@ -753,15 +760,7 @@
         event.preventDefault();
         closeAllPickers();
         els.searchInput.focus();
-      } else if (event.key === "Tab" && state.nodes.length && document.activeElement !== els.searchInput) {
-        const visible = state.nodes.filter(matchesFilters);
-        if (!visible.length) return;
-        event.preventDefault();
-        const idx = visible.findIndex((n) => n.id === state.selectedId);
-        const nextIdx = event.shiftKey
-          ? (idx <= 0 ? visible.length - 1 : idx - 1)
-          : (idx + 1) % visible.length;
-        selectNode(visible[nextIdx].id, { focus: true });
+
       }
     });
   }
