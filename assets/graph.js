@@ -31,8 +31,16 @@
     cardClose: document.getElementById("card-close"),
   };
 
-  function escapeHtml(str) {
+  function cleanMath(str) {
     return String(str ?? "")
+      .replace(/\$\\pi\^\{?\*\}?_\{?0\.6\}?\$/g, "π*₀.₆")
+      .replace(/\$\\pi_\{?0\.5\}?\$/g, "π₀.₅")
+      .replace(/\$\\pi_\{?0\}?\$/g, "π₀")
+      .replace(/\$\^2\$/g, "²");
+  }
+
+  function escapeHtml(str) {
+    return cleanMath(str)
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -42,7 +50,7 @@
 
   function shortLabel(node) {
     if (node.shortTitle) return node.shortTitle;
-    const t = node.title || node.id;
+    const t = cleanMath(node.title || node.id);
     const colon = t.indexOf(":");
     if (colon > 2 && colon <= 28) return t.slice(0, colon);
     return t.length > 26 ? t.slice(0, 25) + "…" : t;
@@ -207,7 +215,7 @@
       .filter((x) => x.node)
       .slice(0, 8);
 
-    const abstractText = (node.abstract || "No abstract available yet.").replace(/^[\s—–-]+/, "");
+    const abstractText = (node.abstract || "No abstract available yet.").replace(/^[\s—–-]+/, "").replace(/\*([^*]+)\*/g, "$1");
     const needsExpand = abstractText.length > 340;
 
     els.cardBody.innerHTML = `
@@ -296,6 +304,46 @@
     els.card.classList.remove("open", "switching");
     els.card.setAttribute("aria-hidden", "true");
     updateHighlight();
+    // Run initial warm-up ticks synchronously so the graph opens settled & cleanly framed
+    for (let i = 0; i < 160; i += 1) simulation.tick();
+    linkSel
+      .attr("x1", (d) => d.source.x)
+      .attr("y1", (d) => d.source.y)
+      .attr("x2", (d) => d.target.x)
+      .attr("y2", (d) => d.target.y);
+    nodeSel.attr("transform", (d) => `translate(${d.x},${d.y})`);
+    simulation.alpha(0.08).restart();
+    fitToViewport(0);
+    window.__graph = { selectNode, closeCard, fitToViewport, state };
+  }
+
+  function fitToViewport(duration = 500) {
+    if (!state.svg || !state.zoomBehavior || !state.nodes.length) return;
+    const rect = els.svg.getBoundingClientRect();
+    const width = rect.width || window.innerWidth;
+    const height = rect.height || window.innerHeight - 100;
+    let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+    for (const n of state.nodes) {
+      if (n.x == null || n.y == null) continue;
+      if (n.x < minX) minX = n.x;
+      if (n.x > maxX) maxX = n.x;
+      if (n.y < minY) minY = n.y;
+      if (n.y > maxY) maxY = n.y;
+    }
+    if (!isFinite(minX)) return;
+    const padX = 90, padY = 65;
+    const bw = Math.max(100, maxX - minX + padX * 2);
+    const bh = Math.max(100, maxY - minY + padY * 2);
+    const scale = Math.min(1.05, Math.min(width / bw, height / bh));
+    const cx = (minX + maxX) / 2;
+    const cy = (minY + maxY) / 2;
+    const tx = width / 2 - cx * scale;
+    const ty = height / 2 - cy * scale;
+    state.svg
+      .transition()
+      .duration(duration)
+      .ease(d3.easeCubicOut)
+      .call(state.zoomBehavior.transform, d3.zoomIdentity.translate(tx, ty).scale(scale));
   }
 
   function focusNodeOnCanvas(node) {
@@ -526,6 +574,17 @@
     );
 
     updateHighlight();
+    // Run initial warm-up ticks synchronously so the graph opens settled & cleanly framed
+    for (let i = 0; i < 160; i += 1) simulation.tick();
+    linkSel
+      .attr("x1", (d) => d.source.x)
+      .attr("y1", (d) => d.source.y)
+      .attr("x2", (d) => d.target.x)
+      .attr("y2", (d) => d.target.y);
+    nodeSel.attr("transform", (d) => `translate(${d.x},${d.y})`);
+    simulation.alpha(0.08).restart();
+    fitToViewport(0);
+    window.__graph = { selectNode, closeCard, fitToViewport, state };
   }
 
   function wireControls() {
@@ -551,9 +610,7 @@
       els.searchInput.value = "";
       closeCard();
       renderCategoryBar();
-      if (state.svg && state.zoomBehavior) {
-        state.svg.transition().duration(360).call(state.zoomBehavior.transform, d3.zoomIdentity);
-      }
+      fitToViewport(380);
       updateHighlight();
     });
 

@@ -172,7 +172,8 @@ body {
   background: rgba(13, 17, 26, 0.85);
   border-bottom: 1px solid var(--border);
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
   z-index: 15;
 }
 
@@ -446,6 +447,10 @@ body {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.card-body > * {
+  flex-shrink: 0;
 }
 
 .preview-box {
@@ -735,3 +740,7 @@ body {
     bottom: 12px;
   }
 }
+
+.category-bar::-webkit-scrollbar { display: none; }
+.card-body::-webkit-scrollbar { width: 6px; }
+.card-body::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.28); border-radius: 999px; }
