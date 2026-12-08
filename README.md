@@ -152,6 +152,7 @@ Explore all 87 robotics papers and 22 CoRL/ICRA workshops & talks as an interact
 | **RAPID: Robot Agentic Programming from Demonstrations**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.30249) | 2026-09-24 |
 | **RACaP: Agentic Reasoning, Acting, and Coding as Policies for Evolvable Robot Learning**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2609.29394) | 2026-09-24 |
 | **GaP: A Graph-as-Policy Multi-Agent Self-Learning Harness For Variational Automation Tasks**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.05369) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://graph-robots.github.io/gap) | 2026-07-06 |
+| **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2606.19980) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://research.nvidia.com/labs/gear/enpire/) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/NVlabs/ENPIRE) | 2026-06-18 |
 | **CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2603.22435) (See also: [Benchmarks and Audits](#benchmarks-and-audits)) | 2026-03-23 |
 | **ALRM: Agentic LLM for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2601.19510) | 2026-01-27 |
 | **ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2409.01652) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://rekep-robot.github.io/) | 2024-09-03 |
@@ -183,7 +184,8 @@ Explore all 87 robotics papers and 22 CoRL/ICRA workshops & talks as an interact
 | **RoboRSI: Stable, efficient, and reusable robot self-evolution in complex real-world environments**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2610.12424) | 2026-10-08 |
 | **Zetta $ζ$: An Efficient Closed-Loop Embodied Harness for Self-Evolving Physical Intelligence**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2608.16590) | 2026-08-17 |
 | **ASPIRE: Agentic /Skills Discovery for Robotics**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2607.00272) | 2026-06-30 |
-| **ENPIRE: Agentic Robot Policy Self-Improvement in the Real World**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2606.19980) | 2026-06-18 |
+
+- *See also:* **ENPIRE** in [Code as Policies and Programmatic Control](#code-as-policies-and-programmatic-control) for a harness that resets physical experiments, checks outcomes, and uses the results to refine robot policies.
 
 ---
 
