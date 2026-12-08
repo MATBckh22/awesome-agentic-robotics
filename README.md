@@ -12,7 +12,7 @@ Much of this field currently moves faster in **conference workshops and tutorial
 
 ## Interactive Literature Graph
 
-Explore all 86 robotics papers and 22 CoRL/ICRA workshops & talks as an interactive literature graph — click any category icon to expand its items, then click a node to slide open its detail card (Page-1 cover or YouTube thumbnail, abstract, labels, arXiv/PDF/project links, and 1-hop neighbors):
+Explore all 87 robotics papers and 22 CoRL/ICRA workshops & talks as an interactive literature graph — click any category icon to expand its items, then click a node to slide open its detail card (Page-1 cover or YouTube thumbnail, abstract, labels, arXiv/PDF/project links, and 1-hop neighbors):
 
 - **Live site (GitHub Pages):** **[https://matbckh22.github.io/awesome-agentic-robotics/](https://matbckh22.github.io/awesome-agentic-robotics/)**
 
@@ -155,6 +155,7 @@ Explore all 86 robotics papers and 22 CoRL/ICRA workshops & talks as an interact
 | **CaP-X: A Framework for Benchmarking and Improving Coding Agents for Robot Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2603.22435) (See also: [Benchmarks and Audits](#benchmarks-and-audits)) | 2026-03-23 |
 | **ALRM: Agentic LLM for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2601.19510) | 2026-01-27 |
 | **ReKep: Spatio-Temporal Reasoning of Relational Keypoint Constraints for Robotic Manipulation**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2409.01652) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://rekep-robot.github.io/) | 2024-09-03 |
+| **Eureka: Human-Level Reward Design via Coding Large Language Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2310.12931) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://eureka-research.github.io/) [![Code](https://img.shields.io/badge/Code-343941?style=flat-square)](https://github.com/eureka-research/Eureka) | 2023-10-19 |
 | **VoxPoser: Composable 3D Value Maps for Robotic Manipulation with Language Models**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2307.05973) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://voxposer.github.io) | 2023-07-12 |
 | **Code as Policies: Language Model Programs for Embodied Control**<br>[![arXiv](https://img.shields.io/badge/arXiv-b31b1b?style=flat-square)](https://arxiv.org/abs/2209.07753) [![Project page](https://img.shields.io/badge/Project%20page-2867a0?style=flat-square)](https://code-as-policies.github.io) (See also: [Foundations and Early Bridges](#foundations-and-early-bridges)) | 2022-09-16 |
 
