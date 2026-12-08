@@ -1,6 +1,6 @@
 # Awesome Agentic Robotics [![Awesome](https://awesome.re/badge.svg)](https://awesome.re) [![License: CC0-1.0](https://img.shields.io/badge/License-CC0_1.0-lightgrey.svg)](http://creativecommons.org/publicdomain/zero/1.0/) [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-> **Robotics is going into an agentic phase** — moving beyond monolithic, data-hungry end-to-end policies toward closed-loop, tool-using, self-verifying systems where AI for Software Engineering (AI4SE) converges with AI for Robotics (AI4R).
+> **Robotics is going into an agentic phase** — moving beyond monolithic, data-hungry end-to-end policies toward closed-loop, tool-using, self-verifying systems.
 
 Instead of relying solely on ever-larger teleoperation datasets to learn every long-horizon behavior from scratch, modern agentic robotics wraps frontier reasoning, vision-language, and coding models inside structured **robot-use harnesses**: perception augmentation, skill libraries, executable code generation, self-verification loops, and evolutionary memory sitting atop visuomotor (VLA / diffusion / flow) and world-model substrates. This repository curates the foundational papers, 2026 agentic-robotics breakthroughs, CoRL workshops, and research talks defining this transition.
 
