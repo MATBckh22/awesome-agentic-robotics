@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "source": "https://github.com/MATBckh22/awesome-agentic-robotics",
  "counts": {
-  "nodes": 108,
-  "papers": 86,
+  "nodes": 109,
+  "papers": 87,
   "talks": 22,
-  "links": 173
+  "links": 175
  },
  "categories": [
   {
@@ -244,6 +244,40 @@
    ],
    "abstract": "Large language models (LLMs) are shown to possess a wealth of actionable knowledge that can be extracted for robot manipulation in the form of reasoning and planning. Despite the progress, most still rely on pre-defined motion primitives to carry out the physical interactions with the environment, which remains a major bottleneck. In this work, we aim to synthesize robot trajectories, i.e., a dense sequence of 6-DoF end-effector waypoints, for a large variety of manipulation tasks given an open-set of instructions and an open-set of objects. We achieve this by first observing that LLMs excel at inferring affordances and constraints given a free-form language instruction. More importantly, by leveraging their code-writing capabilities, they can interact with a vision-language model (VLM) to compose 3D value maps to ground the knowledge into the observation space of the agent. The composed value maps are then used in a model-based planning framework to zero-shot synthesize closed-loop robot trajectories with robustness to dynamic perturbations. We further demonstrate how the proposed framework can benefit from online experiences by efficiently learning a dynamics model for scenes that involve contact-rich interactions. We present a large-scale study of the proposed method in both simulated and real-robot environments, showcasing the ability to perform a large variety of everyday manipulation tasks specified in free-form natural language. Videos and code at https://voxposer.github.io",
    "abstractChars": 1505,
+   "thumb": null,
+   "thumbKind": "typographic",
+   "video": null
+  },
+  {
+   "id": "2310.12931",
+   "title": "Eureka: Human-Level Reward Design via Coding Large Language Models",
+   "authors": [
+    "Yecheng Jason Ma",
+    "William Liang",
+    "Guanzhi Wang",
+    "De-An Huang",
+    "Osbert Bastani",
+    "Dinesh Jayaraman",
+    "Yuke Zhu",
+    "Linxi Fan",
+    "Anima Anandkumar"
+   ],
+   "year": 2024,
+   "venue": "ICLR",
+   "arxiv": "2310.12931",
+   "url": "https://arxiv.org/abs/2310.12931",
+   "pdf": "https://arxiv.org/pdf/2310.12931",
+   "project": "https://eureka-research.github.io/",
+   "primaryClass": "cs.RO",
+   "category": "cap",
+   "labels": [
+    "code-generation",
+    "benchmark",
+    "dexterity",
+    "reinforcement-learning"
+   ],
+   "abstract": "Eureka uses code generation and evolutionary search to design reward functions for reinforcement learning. An LLM proposes executable rewards from the simulator's source code and refines them using feedback from policy training. The authors evaluated 29 simulated tasks and reported that their generated rewards outperformed expert-designed rewards on 83% of them. The paper also demonstrates simulated dexterous pen spinning using curriculum learning.",
+   "abstractChars": 452,
    "thumb": null,
    "thumbKind": "typographic",
    "video": null
@@ -4014,6 +4048,18 @@
   {
    "source": "yt:PLSN0qpDfUvTM",
    "target": "yt:6YnLB0XbTnI",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2310.12931",
+   "target": "2611.39431",
+   "kind": "shared-label",
+   "weight": 0.4
+  },
+  {
+   "source": "2310.12931",
+   "target": "2609.39018",
    "kind": "shared-label",
    "weight": 0.4
   }
