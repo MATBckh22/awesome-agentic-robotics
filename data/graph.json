@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-09",
  "source": "https://github.com/MATBckh22/awesome-agentic-robotics",
  "counts": {
   "nodes": 109,
@@ -432,16 +432,27 @@
     "Tonghe Zhang",
     "Haotian Lin",
     "Letian \"Max\" Fu",
-    "others"
+    "Haoru Xue",
+    "Jalen Lu",
+    "Yi Yang",
+    "Cunxi Dai",
+    "Zi Wang",
+    "Jimmy Wu",
+    "Guanzhi Wang",
+    "S. Shankar Sastry",
+    "Ken Goldberg",
+    "Linxi \"Jim\" Fan",
+    "Yuke Zhu",
+    "Guanya Shi"
    ],
    "year": 2026,
    "venue": "arXiv",
    "arxiv": "2606.19980",
    "url": "https://arxiv.org/abs/2606.19980",
    "pdf": "https://arxiv.org/pdf/2606.19980",
-   "project": null,
+   "project": "https://research.nvidia.com/labs/gear/enpire/",
    "primaryClass": "cs.AI",
-   "category": "verify",
+   "category": "cap",
    "labels": [
     "harness",
     "verification",
