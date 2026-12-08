@@ -15,7 +15,6 @@ Much of this field currently moves faster in **conference workshops and tutorial
 Explore all 86 robotics papers and 22 CoRL/ICRA workshops & talks as an interactive literature graph — click any category icon to expand its items, then click a node to slide open its detail card (Page-1 cover or YouTube thumbnail, abstract, labels, arXiv/PDF/project links, and 1-hop neighbors):
 
 - **Live site (GitHub Pages):** **[https://matbckh22.github.io/awesome-agentic-robotics/](https://matbckh22.github.io/awesome-agentic-robotics/)**
-- **Full HD recording:** [`assets/demo.mp4`](assets/demo.mp4)
 
 [![Interactive Literature Graph Demo](assets/demo.gif)](https://matbckh22.github.io/awesome-agentic-robotics/)
 
